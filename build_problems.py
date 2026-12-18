@@ -158,6 +158,8 @@ def node_page(c, traj, dirs, papers, by_id):
     anim = ANIM / f"{c['id']}.html"
     if anim.exists():
         toc.insert(1, ("how", "How it works"))
+    for i, x in enumerate(t.get("sections", [])):
+        toc.insert(1 + i, (x["id"], x["title"]))
     if t.get("derivation"):
         toc.insert(1, ("derivation", "Derivation"))
     if t.get("equations"):
@@ -196,6 +198,16 @@ def node_page(c, traj, dirs, papers, by_id):
                 out.append(f'<p>{esc(d["after"])}</p>')
             out.append('</li>')
         out.append('</ol></section>')
+
+    for x in t.get("sections", []):
+        out.append(f'<section id="{esc(x["id"])}"><h2>{esc(x["title"])}</h2>')
+        out += [f"<p>{esc(p)}</p>" for p in x.get("paras", [])]
+        if x.get("table"):
+            tb = x["table"]
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in tb["head"]) +
+                       '</tr></thead><tbody>' + "".join("<tr>" + "".join(f"<td>{esc(v)}</td>" for v in row) + "</tr>"
+                                                        for row in tb["rows"]) + '</tbody></table></div>')
+        out.append('</section>')
 
     if anim.exists():
         out.append(f'<section id="how"><h2>How it works</h2>\n{anim.read_text()}</section>')
@@ -433,6 +445,11 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
 .deriv li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;text-align:center;line-height:24px;font-family:var(--f-mono);font-size:12px;color:var(--accent)}
 .deriv h3{margin:2px 0 6px}
 .deriv p{margin:6px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--f-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tbl td:nth-child(2){white-space:nowrap;font-weight:600}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:9px}
 @media (max-width:600px){.traj li{grid-template-columns:44px 18px minmax(0,1fr)}.traj li::before{left:61px}}
 """

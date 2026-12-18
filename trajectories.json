@@ -169,7 +169,69 @@
     "status": "established"
    }
   ],
-  "outlook": "Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials."
+  "outlook": "Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials.",
+  "sections": [
+   {
+    "id": "kind",
+    "title": "Classical, semi-classical or quantum?",
+    "paras": [
+     "London electrodynamics is none of these cleanly. It is a phenomenological theory: classical Maxwell equations plus one constitutive relation, the second London equation, chosen to match experiment. Its equations contain no Planck constant, and nothing in them is quantized. Yet the relation it adds cannot be justified classically, and its only known justification is quantum mechanical.",
+     "The first London equation is classical. It describes charges that accelerate freely in an electric field, the Drude model of a metal with the collision time taken to infinity. On its own it gives a perfect conductor, which keeps whatever field it held when it became superconducting.",
+     "The second London equation is where classical physics fails. The Bohr-van Leeuwen theorem shows that classical statistical mechanics gives charged particles in thermal equilibrium no magnetization at all. A material that expels a field in equilibrium, whatever its history, therefore cannot be described by a classical theory of its carriers. Fritz London read the equation as a sign that the carriers share a single rigid quantum state, with canonical momentum \\(\\mathbf{p} = m\\mathbf{v} + q\\mathbf{A}\\) whose average stays zero in a field. BCS theory later derived the equation in the limit of slowly varying fields, with \\(n_s\\) fixed by the microscopic theory.",
+     "Calling it semi-classical is defensible in one narrow sense: the electromagnetic field stays classical while the matter behaves as a quantum condensate. But the theory does not use that condensate's wavefunction. The quantum version, with the supercurrent written as \\(\\mathbf{J} = (n_sq/m)(\\hbar\\nabla\\theta - q\\mathbf{A})\\), adds a phase \\(\\theta\\). That phase leads to effects the plain equations cannot give, such as flux quantization in rings. London predicted that effect with a flux quantum of \\(h/e\\). The value measured in 1961 was \\(h/2e\\), evidence that the carriers are pairs.",
+     "The table below sorts each ingredient. The rows marked as assumptions are where the theory stops working, and other pages on this map take over."
+    ],
+    "table": {
+     "head": [
+      "Ingredient",
+      "Kind",
+      "Comment"
+     ],
+     "rows": [
+      [
+       "Maxwell's equations",
+       "Classical",
+       "Fields are treated classically, which is accurate at these field strengths and frequencies."
+      ],
+      [
+       "First London equation, \\(\\partial\\mathbf{J}/\\partial t = \\mathbf{E}/(\\mu_0\\lambda^2)\\)",
+       "Classical",
+       "Collision-free charges: a perfect conductor."
+      ],
+      [
+       "Second London equation, \\(\\nabla\\times\\mathbf{J} = -\\mathbf{B}/(\\mu_0\\lambda^2)\\)",
+       "Phenomenological, quantum in origin",
+       "Chosen to match the Meissner effect. No classical justification exists. The rigid-wavefunction argument and BCS theory supply it."
+      ],
+      [
+       "Carrier density \\(n_s\\) and \\(\\lambda\\)",
+       "Empirical input",
+       "Not predicted by the theory. Its temperature dependence, such as the two-fluid formula used in the animation, is a further addition."
+      ],
+      [
+       "Small fields and currents",
+       "Assumption",
+       "Terms such as \\(q\\mathbf{v}\\times\\mathbf{B}\\) are dropped, so the theory is linear. Strong currents bring nonlinear corrections and eventually destroy superconductivity."
+      ],
+      [
+       "Local response",
+       "Assumption",
+       "Current depends on the field at the same point. This fails when the coherence length \\(\\xi\\) exceeds \\(\\lambda\\), as Pippard showed for clean metals."
+      ],
+      [
+       "Uniform \\(n_s\\)",
+       "Assumption",
+       "The density of superconducting carriers cannot vary, so vortex cores, interfaces and the region near \\(T_c\\) need Ginzburg-Landau theory."
+      ],
+      [
+       "Low frequency",
+       "Assumption",
+       "Valid far below the gap frequency \\(2\\Delta/h\\). Above it, light breaks pairs and normal carriers must be included."
+      ]
+     ]
+    }
+   }
+  ]
  },
  "ginzburg-landau-from-bcs": {
   "overview": "Ginzburg-Landau theory describes superconductors with an order parameter that varies in space, and it is the working tool for vortices and devices. It was introduced as phenomenology and later connected to BCS theory. Modern work has turned that connection into a theorem.",
