@@ -1,6 +1,106 @@
 {
  "london-electrodynamics": {
   "overview": "In 1933 superconductors were found to expel magnetic fields, which zero resistance alone could not explain. Two years later Fritz and Heinz London proposed a second equation that ties the supercurrent to the magnetic field itself. The problem they solved is how to describe zero resistance and field expulsion together, without yet knowing what carries the current.",
+  "context": [
+   "Superconductivity was discovered in Leiden in 1911, when Heike Kamerlingh Onnes found that the resistance of mercury vanishes near \\(4.2\\) K. For two decades it was taken to be perfect conduction and nothing more. Electrons that accelerate freely in an electric field would carry current without loss, and theories of the early 1930s worked out the consequences of that picture.",
+   "That picture makes a clear prediction about magnetic fields. Inside a perfect conductor the field cannot change, \\(\\partial \\mathbf{B}/\\partial t = 0\\), so the state of the sample depends on its history. In 1933 Walther Meissner and Robert Ochsenfeld tested this and found otherwise. Tin and lead cooled in a field pushed the field out as they became superconducting. The final state, \\(\\mathbf{B} = 0\\) in the bulk, is the same whichever way it is reached, so superconductivity is a true thermodynamic phase.",
+   "The London brothers, who had left Germany and were working in Oxford, published their equations in 1935. They kept the equation for lossless acceleration and added one that fixes the current by the field. The theory is phenomenological: it describes what the supercurrent does and leaves open why it exists. Fritz London suggested that the electrons share one rigid quantum state, an idea that BCS theory made precise in 1957.",
+   "The equations are local: the current at a point depends on the field at that point. This works well when the penetration depth \\(\\lambda\\) is much longer than the coherence length \\(\\xi\\), as in the cuprates and most alloys. In clean elemental metals the current responds to the field averaged over a region, which Pippard showed in 1953. London theory also takes the density of superconducting electrons as uniform, so it cannot describe the core of a vortex. Ginzburg-Landau theory removes that restriction."
+  ],
+  "equations": [
+   {
+    "tex": "\\frac{\\partial \\mathbf{J}}{\\partial t} = \\frac{\\mathbf{E}}{\\mu_0\\lambda^2}",
+    "text": "First London equation. An electric field accelerates the supercurrent, so a steady current needs no field. This is zero resistance, and a perfect conductor obeys it too."
+   },
+   {
+    "tex": "\\nabla\\times\\mathbf{J} = -\\frac{\\mathbf{B}}{\\mu_0\\lambda^2}",
+    "text": "Second London equation. The supercurrent is fixed by the magnetic field itself, whatever happened earlier. This is the new step, and it gives flux expulsion."
+   },
+   {
+    "tex": "\\nabla^2\\mathbf{B} = \\frac{\\mathbf{B}}{\\lambda^2}",
+    "text": "Combined with Ampère's law: a magnetic field can exist only within about \\(\\lambda\\) of the surface."
+   }
+  ],
+  "symbols": [
+   [
+    "\\mathbf{J}",
+    "supercurrent density"
+   ],
+   [
+    "\\mathbf{E},\\ \\mathbf{B}",
+    "electric and magnetic field inside the material"
+   ],
+   [
+    "\\mu_0,\\ \\varepsilon_0",
+    "magnetic and electric constants, with \\(\\mu_0\\varepsilon_0 = 1/c^2\\)"
+   ],
+   [
+    "n_s,\\ q,\\ m",
+    "density, charge and mass of the superconducting carriers"
+   ],
+   [
+    "\\lambda",
+    "London penetration depth, \\(\\lambda = \\sqrt{m/(\\mu_0 n_s q^2)}\\); typically tens to a few hundred nanometres"
+   ]
+  ],
+  "derivation": [
+   {
+    "title": "Start from Maxwell's equations",
+    "text": "Inside the material the fields obey Maxwell's equations with the charge density \\(\\rho\\) and current density \\(\\mathbf{J}\\) of the carriers. Everything below follows from these four equations and two statements about the carriers.",
+    "tex": [
+     "\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}, \\qquad \\nabla\\cdot\\mathbf{B} = 0, \\qquad \\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}, \\qquad \\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}"
+    ]
+   },
+   {
+    "title": "Carriers that never scatter",
+    "text": "Take carriers of density \\(n_s\\), charge \\(q\\) and mass \\(m\\) that feel the electric field and nothing else, with no collisions. For small currents the magnetic force \\(q\\mathbf{v}\\times\\mathbf{B}\\) and the convective term \\((\\mathbf{v}\\cdot\\nabla)\\mathbf{v}\\) are second order in the fields and are dropped. With \\(\\mathbf{J} = n_sq\\mathbf{v}\\), Newton's law gives the first London equation.",
+    "tex": [
+     "m\\frac{\\partial\\mathbf{v}}{\\partial t} = q\\mathbf{E} \\quad\\Longrightarrow\\quad \\frac{\\partial\\mathbf{J}}{\\partial t} = \\frac{n_sq^2}{m}\\,\\mathbf{E} = \\frac{\\mathbf{E}}{\\mu_0\\lambda^2}, \\qquad \\lambda^2 \\equiv \\frac{m}{\\mu_0n_sq^2}"
+    ],
+    "after": "The combination defining \\(\\lambda\\) has units of length squared. Its value depends only on \\(n_s q^2/m\\), so it is the same whether the carriers are counted as electrons or as pairs of charge \\(2e\\), mass \\(2m_e\\) and half the density."
+   },
+   {
+    "title": "Use Faraday's law",
+    "text": "Take the curl of the first London equation and replace \\(\\nabla\\times\\mathbf{E}\\) by Faraday's law.",
+    "tex": [
+     "\\frac{\\partial}{\\partial t}\\left(\\nabla\\times\\mathbf{J}\\right) = \\frac{1}{\\mu_0\\lambda^2}\\nabla\\times\\mathbf{E} = -\\frac{1}{\\mu_0\\lambda^2}\\frac{\\partial\\mathbf{B}}{\\partial t} \\quad\\Longrightarrow\\quad \\frac{\\partial}{\\partial t}\\left(\\nabla\\times\\mathbf{J} + \\frac{\\mathbf{B}}{\\mu_0\\lambda^2}\\right) = 0"
+    ],
+    "after": "This is all that a perfect conductor implies. The bracket is conserved at every point, so it keeps whatever value it had when the material became superconducting. A field present at that moment is frozen in."
+   },
+   {
+    "title": "The London hypothesis",
+    "text": "Meissner and Ochsenfeld found that the field is expelled on cooling, whatever its history. The Londons therefore required the conserved quantity to be zero, not merely constant. This is the second London equation, and it is an assumption fixed by experiment, not a consequence of Maxwell's equations.",
+    "tex": [
+     "\\nabla\\times\\mathbf{J} + \\frac{\\mathbf{B}}{\\mu_0\\lambda^2} = 0 \\quad\\Longleftrightarrow\\quad \\nabla\\times\\mathbf{J} = -\\frac{\\mathbf{B}}{\\mu_0\\lambda^2}"
+    ],
+    "after": "Fritz London gave it a quantum reading. The canonical momentum of a carrier is \\(\\mathbf{p} = m\\mathbf{v} + q\\mathbf{A}\\). If the carriers share one rigid ground state with \\(\\langle\\mathbf{p}\\rangle = 0\\), then \\(\\mathbf{J} = -\\mathbf{A}/(\\mu_0\\lambda^2)\\) in the gauge with \\(\\nabla\\cdot\\mathbf{A} = 0\\) and no normal component of \\(\\mathbf{A}\\) at the surface. Its curl is the second equation, and its time derivative, with \\(\\mathbf{E} = -\\partial\\mathbf{A}/\\partial t\\) when the scalar potential is uniform, is the first."
+   },
+   {
+    "title": "Use Ampère's law",
+    "text": "For static or slowly varying fields the displacement current is negligible (the last step checks when), so \\(\\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}\\). Take its curl, use the vector identity \\(\\nabla\\times(\\nabla\\times\\mathbf{B}) = \\nabla(\\nabla\\cdot\\mathbf{B}) - \\nabla^2\\mathbf{B}\\) with \\(\\nabla\\cdot\\mathbf{B} = 0\\), and insert the second London equation.",
+    "tex": [
+     "-\\nabla^2\\mathbf{B} = \\mu_0\\nabla\\times\\mathbf{J} = -\\frac{\\mathbf{B}}{\\lambda^2} \\quad\\Longrightarrow\\quad \\nabla^2\\mathbf{B} = \\frac{\\mathbf{B}}{\\lambda^2}"
+    ],
+    "after": "The same steps applied to the second London equation, with \\(\\nabla\\cdot\\mathbf{J} = 0\\) for steady currents, give \\(\\nabla^2\\mathbf{J} = \\mathbf{J}/\\lambda^2\\). The current is confined to the same surface layer as the field."
+   },
+   {
+    "title": "Solve at a flat surface",
+    "text": "Let the superconductor fill \\(x > 0\\), with a field \\(B_0\\hat{\\mathbf{z}}\\) applied outside. By symmetry \\(\\mathbf{B} = B(x)\\,\\hat{\\mathbf{z}}\\), and the equation becomes an ordinary one. The solution that stays finite deep inside, and matches the field at the surface, decays exponentially.",
+    "tex": [
+     "\\frac{d^2B}{dx^2} = \\frac{B}{\\lambda^2} \\quad\\Longrightarrow\\quad B(x) = B_0\\,e^{-x/\\lambda}",
+     "\\mu_0J_y = (\\nabla\\times\\mathbf{B})_y = -\\frac{dB}{dx} \\quad\\Longrightarrow\\quad J_y(x) = \\frac{B_0}{\\mu_0\\lambda}\\,e^{-x/\\lambda}"
+    ],
+    "after": "The total current per unit length of surface is \\(\\int_0^\\infty J_y\\,dx = B_0/\\mu_0\\), exactly the sheet current that cancels the applied field inside. For \\(n_s = 10^{28}\\ \\text{m}^{-3}\\) carriers with the electron's charge and mass, \\(\\lambda \\approx 53\\) nm."
+   },
+   {
+    "title": "Check the neglected displacement current",
+    "text": "Keep every term. Take the curl of Faraday's law, use the full Ampère-Maxwell law and the first London equation, and restrict to transverse fields with \\(\\nabla\\cdot\\mathbf{E} = 0\\).",
+    "tex": [
+     "\\nabla^2\\mathbf{E} = \\frac{\\mathbf{E}}{\\lambda^2} + \\frac{1}{c^2}\\frac{\\partial^2\\mathbf{E}}{\\partial t^2} \\quad\\Longrightarrow\\quad \\omega^2 = c^2k^2 + \\omega_p^2, \\qquad \\omega_p = \\frac{c}{\\lambda} = \\sqrt{\\frac{n_sq^2}{\\varepsilon_0m}}"
+    ],
+    "after": "Below \\(\\omega_p\\) the wavevector is imaginary, and fields decay over \\(\\lambda/\\sqrt{1-\\omega^2/\\omega_p^2}\\). For \\(\\lambda = 53\\) nm the plasma frequency is about \\(900\\) THz, so at any frequency far below this, including all static and microwave fields, the decay length is \\(\\lambda\\) and dropping the displacement current was justified. The minimum frequency \\(\\omega_p\\) is the photon mass of the Anderson-Higgs mechanism. The derivation also stops being valid above the gap frequency \\(2\\Delta/h\\), where light breaks pairs, which this classical picture does not contain."
+   }
+  ],
   "steps": [
    {
     "year": 1933,
@@ -69,13 +169,7 @@
     "status": "established"
    }
   ],
-  "outlook": "Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials.",
-  "context": [
-   "Superconductivity was discovered in Leiden in 1911, when Heike Kamerlingh Onnes found that the resistance of mercury vanishes near \\(4.2\\) K. For two decades it was taken to be perfect conduction and nothing more. Electrons that accelerate freely in an electric field would carry current without loss, and theories of the early 1930s worked out the consequences of that picture.",
-   "That picture makes a clear prediction about magnetic fields. Inside a perfect conductor the field cannot change, \\(\\partial \\mathbf{B}/\\partial t = 0\\), so the state of the sample depends on its history. In 1933 Walther Meissner and Robert Ochsenfeld tested this and found otherwise. Tin and lead cooled in a field pushed the field out as they became superconducting. The final state, \\(\\mathbf{B} = 0\\) in the bulk, is the same whichever way it is reached, so superconductivity is a true thermodynamic phase.",
-   "The London brothers, who had left Germany and were working in Oxford, published their equations in 1935. They kept the equation for lossless acceleration and added one that fixes the current by the field. The theory is phenomenological: it describes what the supercurrent does and leaves open why it exists. Fritz London suggested that the electrons share one rigid quantum state, an idea that BCS theory made precise in 1957.",
-   "The equations are local: the current at a point depends on the field at that point. This works well when the penetration depth \\(\\lambda\\) is much longer than the coherence length \\(\\xi\\), as in the cuprates and most alloys. In clean elemental metals the current responds to the field averaged over a region, which Pippard showed in 1953. London theory also takes the density of superconducting electrons as uniform, so it cannot describe the core of a vortex. Ginzburg-Landau theory removes that restriction."
-  ]
+  "outlook": "Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials."
  },
  "ginzburg-landau-from-bcs": {
   "overview": "Ginzburg-Landau theory describes superconductors with an order parameter that varies in space, and it is the working tool for vortices and devices. It was introduced as phenomenology and later connected to BCS theory. Modern work has turned that connection into a theorem.",

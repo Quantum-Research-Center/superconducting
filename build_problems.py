@@ -158,6 +158,8 @@ def node_page(c, traj, dirs, papers, by_id):
     anim = ANIM / f"{c['id']}.html"
     if anim.exists():
         toc.insert(1, ("how", "How it works"))
+    if t.get("derivation"):
+        toc.insert(1, ("derivation", "Derivation"))
     if t.get("equations"):
         toc.insert(1, ("equations", "Key equations"))
     if t.get("context"):
@@ -184,6 +186,16 @@ def node_page(c, traj, dirs, papers, by_id):
             out += [f'<dt>\\({esc(k)}\\)</dt><dd>{esc(v)}</dd>' for k, v in t["symbols"]]
             out.append('</dl>')
         out.append('</section>')
+
+    if t.get("derivation"):
+        out.append('<section id="derivation"><h2>Derivation</h2><ol class="deriv">')
+        for d in t["derivation"]:
+            out.append(f'<li><h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p>')
+            out += [f'\\[{esc(x)}\\]' for x in d.get("tex", [])]
+            if d.get("after"):
+                out.append(f'<p>{esc(d["after"])}</p>')
+            out.append('</li>')
+        out.append('</ol></section>')
 
     if anim.exists():
         out.append(f'<section id="how"><h2>How it works</h2>\n{anim.read_text()}</section>')
@@ -277,7 +289,7 @@ def node_page(c, traj, dirs, papers, by_id):
         out.append('</ul></section>')
 
     out.append('</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from '
-               'general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not '
+               'general knowledge of the field, with work found up to December 2026. Context, equation and derivation sections are background from general knowledge. Research directions are suggestions drawn from those sources, not '
                'results. Nothing here re-derives proofs or re-runs simulations.</footer>')
     out.append('</body>\n</html>\n')
     return "\n".join(out)
@@ -416,6 +428,11 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
 .eqs mjx-container[display="true"]{margin:4px 0 0!important;text-align:left!important}
 .defs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0;font-size:14px}
 .defs dt{text-align:right}.defs dd{margin:0}
+.deriv{list-style:none;margin:0;padding:0;counter-reset:s}
+.deriv li{position:relative;padding:0 0 6px 40px;counter-increment:s;min-width:0}
+.deriv li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;text-align:center;line-height:24px;font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.deriv h3{margin:2px 0 6px}
+.deriv p{margin:6px 0}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:9px}
 @media (max-width:600px){.traj li{grid-template-columns:44px 18px minmax(0,1fr)}.traj li::before{left:61px}}
 """

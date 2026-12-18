@@ -29,22 +29,7 @@
   <div class="ctl"><button type="button">Play</button><input type="range" autocomplete="off" min="0" max="1000" value="0" aria-label="Position in the animation"><span class="num">\(T/T_c =\) <span></span> · applied field <span></span>%</span></div>
 </figure>
 
-<h3>The two equations</h3>
-<div class="eqs">
-  <div>\[\frac{\partial \mathbf{J}}{\partial t} = \frac{\mathbf{E}}{\mu_0\lambda^2}\]An electric field accelerates the supercurrent, so a steady current needs no field. This is zero resistance, and a perfect conductor obeys it too.</div>
-  <div>\[\nabla\times\mathbf{J} = -\frac{\mathbf{B}}{\mu_0\lambda^2}\]The supercurrent is fixed by the magnetic field itself, whatever happened earlier. This is the new step, and it gives flux expulsion.</div>
-</div>
-<dl class="defs">
-  <dt>\(\mathbf{J}\)</dt><dd>supercurrent density</dd>
-  <dt>\(\mathbf{E},\ \mathbf{B}\)</dt><dd>electric and magnetic field inside the material</dd>
-  <dt>\(\mu_0\)</dt><dd>magnetic constant</dd>
-  <dt>\(\lambda\)</dt><dd>penetration depth, \(\lambda = \sqrt{m/(\mu_0 n_s q^2)}\), for carriers of mass \(m\), charge \(q\) and density \(n_s\); typically tens to a few hundred nanometres</dd>
-</dl>
-<p>Taking the curl of the first equation and using Faraday's law \(\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t\) gives</p>
-\[\frac{\partial}{\partial t}\left(\nabla\times\mathbf{J} + \frac{\mathbf{B}}{\mu_0\lambda^2}\right) = 0 .\]
-<p>So for a perfect conductor the bracket keeps whatever value it started with, which freezes the field in place. The Londons set the bracket to zero. With Ampère's law \(\nabla\times\mathbf{B} = \mu_0\mathbf{J}\) and \(\nabla\cdot\mathbf{B} = 0\), this becomes</p>
-\[\nabla^2\mathbf{B} = \frac{\mathbf{B}}{\lambda^2}, \qquad\text{and at a flat surface}\qquad B(x) = B_0\,e^{-x/\lambda} .\]
-<p>The field dies away with depth \(x\) over the distance \(\lambda\), as the next figure shows.</p>
+<p>The second figure zooms in on the surface, where the field decays as \(B(x) = B_0\,e^{-x/\lambda}\), derived above, and the screening current flows in the same layer.</p>
 
 <figure class="anim" id="lon2">
   <div class="plot"><canvas role="img" aria-label="Field near a superconductor surface. The field falls exponentially with depth, and a screening current flows along the surface in the same layer. The layer widens as temperature approaches the critical temperature."></canvas><span>\(B = B_0/e\)</span><span style="background:none">\(\lambda\)</span></div>
