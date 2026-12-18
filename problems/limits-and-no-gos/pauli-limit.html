@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pauli limit · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=pauli-limit">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; no-gos</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; no-gos</div>
+<h1>Pauli limit</h1>
+<p class="claim">A magnetic field breaks spin-singlet pairs once the spin energy gained exceeds the pairing energy.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">A field acts on electron spins as well as on their orbits. Opposite spins in a pair lose out when the field is strong enough to align them. Exceeding this limit has become the standard first sign that a superconductor is unusual.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Clogston and Chandrasekhar showed that singlet superconductivity cannot survive above a field of about 1.84 tesla per kelvin of critical temperature, in the weak-coupling limit. Spin-orbit coupling, triplet pairing or finite-momentum pairing can evade it.</p>
+<blockquote>Clogston (1962) and Chandrasekhar (1962) derive the limit independently.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1957</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>BCS pairs have opposite spins, so the paired state cannot gain spin energy.</p>
+<div class="src">Bardeen, Cooper, Schrieffer (1957). <a href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener"><i>Theory of Superconductivity</i></a>. Physical Review 108, 1175-1204 (1957)</div>
+</div></li>
+<li>
+<div class="yr">1962</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>The limiting field was derived from the balance of condensation and spin energy.</p>
+<div class="src">Clogston (1962). <a href="https://doi.org/10.1103/PhysRevLett.9.266" target="_blank" rel="noopener"><i>Upper Limit for the Critical Field in Hard Superconductors</i></a>. Physical Review Letters 9, 266-267 (1962)</div>
+</div></li>
+<li>
+<div class="yr">1964</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Pairs with finite momentum were shown to survive somewhat beyond the limit.</p>
+<div class="src">Fulde, Ferrell (1964). <a href="https://doi.org/10.1103/PhysRev.135.A550" target="_blank" rel="noopener"><i>Superconductivity in a Strong Spin-Exchange Field</i></a>. Physical Review 135, A550-A563 (1964)</div>
+</div></li>
+<li>
+<div class="yr">2016</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>Atomically thin \(\ce{NbSe2}\) exceeded the limit because spins are locked out of the plane.</p>
+<div class="src">Xi, Wang, Zhao et al. (2016). <a href="https://arxiv.org/abs/1507.08731" target="_blank" rel="noopener"><i>Evidence of Ising pairing in superconducting \(\ce{NbSe2}\) atomic layers</i></a>. Nature Physics 12, 139-143 (2016) · arXiv:1507.08731</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>\(\ce{UTe2}\) exceeded it by a wide margin, suggesting triplet pairing.</p>
+<div class="src">Ran, Eckberg, Ding et al. (2019). <a href="https://arxiv.org/abs/1811.11808" target="_blank" rel="noopener"><i>Spontaneously polarized half-gapped superconductivity</i></a>. Science 365, 684-687 (2019) · arXiv:1811.11808</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> The limit is settled. Care is needed in applying it when spin-orbit or strong coupling changes the prefactor.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The limit is settled. Work should focus on applying it correctly when claims of unusual pairing rest on it.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>When a violation means something</h3><span class=kind>Synthesis</span></div>
+<p>Set out corrections from strong coupling, spin-orbit scattering and g-factor, with worked examples, before triplet pairing is inferred.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.9.266" target="_blank" rel="noopener">Paramagnetic limit (Clogston)</a> (1962); <a href="https://arxiv.org/abs/1507.08731" target="_blank" rel="noopener">Ising pairing in \(\ce{NbSe2}\)</a> (2016)</div>
+</li>
+<li>
+<div class="dhead"><h3>Independent measurement of the g-factor</h3><span class=kind>Experiment</span></div>
+<p>Measure spin susceptibility on the same crystals used for critical fields.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1811.11808" target="_blank" rel="noopener">\(\ce{UTe2}\) discovery</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Limit in multi-gap superconductors</h3><span class=kind>Theory</span></div>
+<p>Derive the critical field when several bands have different gaps and spin splittings.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.9.266" target="_blank" rel="noopener">Paramagnetic limit (Clogston)</a> (1962)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../pairing-and-phases/ising-pairing.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Ising superconductivity</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../pairing-and-phases/finite-momentum-pairing.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Finite-momentum pairing</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../material-families/ute2.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>\(\ce{UTe2}\)</span><small>Material families</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Clogston (1962). <a href="https://doi.org/10.1103/PhysRevLett.9.266" target="_blank" rel="noopener"><i>Upper Limit for the Critical Field in Hard Superconductors</i></a>. Physical Review Letters 9, 266-267 (1962)</li>
+<li>Chandrasekhar (1962). <a href="https://doi.org/10.1063/1.1777362" target="_blank" rel="noopener"><i>A note on the maximum critical field of high-field superconductors</i></a>. Applied Physics Letters 1, 7-8 (1962)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

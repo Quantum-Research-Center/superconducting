@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal structure search · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=crystal-structure-search">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Discovery methods</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Discovery methods</div>
+<h1>Crystal structure search</h1>
+<p class="claim">Stable structures can be found from composition and pressure alone.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">No critical temperature can be computed without knowing where the atoms are. At high pressure, experiments often cannot locate hydrogen, so theory has to. Structure search became the first step in nearly every hydride prediction.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Random searching and particle-swarm optimization find low-energy crystal structures by relaxing many trial structures from first principles. Surveys of binary hydrides have used them across the periodic table and found dozens of candidates above 100 K.</p>
+<blockquote>Abstracts of the AIRSS and CALYPSO papers and of Shipley et al. (2021).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2010</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Particle-swarm optimization was applied to crystals with the CALYPSO method.</p>
+<div class="src">Wang, Lv, Zhu, Ma (2010). <a href="https://arxiv.org/abs/1008.3601" target="_blank" rel="noopener"><i>Crystal Structure Prediction via Particle Swarm Optimization</i></a>. Phys. Rev. B 82, 094116 (2010) · arXiv:1008.3601</div>
+</div></li>
+<li>
+<div class="yr">2011</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Random structure searching was described as a simple and reliable alternative.</p>
+<div class="src">Pickard, Needs (2011). <a href="https://arxiv.org/abs/1101.3987" target="_blank" rel="noopener"><i>Ab initio Random Structure Searching</i></a>. J. Phys.: Condens. Matter 23, 053201 (2011) · arXiv:1101.3987</div>
+</div></li>
+<li>
+<div class="yr">2014</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>Structure search led to the predicted hydrogen-sulfur superconductor.</p>
+<div class="src">Duan, Liu, Tian et al. (2014). <a href="https://doi.org/10.1038/srep06968" target="_blank" rel="noopener"><i>Pressure-induced metallization of dense \(\ce{(H2S)2H2}\) with high-\(T_c\) superconductivity</i></a>. Scientific Reports 4, 6968 (2014)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>A high-throughput survey of binary hydrides found 36 dynamically stable candidates above 100 K.</p>
+<div class="src">Shipley, Hutcheon, Needs, Pickard (2021). <a href="https://arxiv.org/abs/2105.02296" target="_blank" rel="noopener"><i>High-throughput discovery of high-temperature conventional superconductors</i></a>. Phys. Rev. B 104, 054501 (2021) · arXiv:2105.02296</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Search cost rises steeply with the number of elements and atoms. Most searches neglect temperature and quantum motion of nuclei.</p>
+<p class="note"><span class="lbl">What would move it</span> Machine-learned potentials now make searches with more elements affordable, and free energy can be included.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Search works for small cells. The next gains come from learned potentials, more elements and realistic free energies.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Search on the free-energy surface</h3><span class=kind>Computation</span></div>
+<p>Combine learned potentials with quantum and thermal corrections so that ranking reflects synthesis conditions.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1101.3987" target="_blank" rel="noopener">AIRSS structure searching</a> (2011); <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020)</div>
+</li>
+<li>
+<div class="dhead"><h3>Quantify missed structures</h3><span class=kind>Computation</span></div>
+<p>Estimate from repeated runs the probability that the true ground state was not found.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1101.3987" target="_blank" rel="noopener">AIRSS structure searching</a> (2011); <a href="https://arxiv.org/abs/1008.3601" target="_blank" rel="noopener">CALYPSO structure prediction</a> (2010)</div>
+</li>
+<li>
+<div class="dhead"><h3>Open archive of relaxed structures</h3><span class=kind>Synthesis</span></div>
+<p>Share all low-energy structures from past searches to prevent repeated work and train better models.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2105.02296" target="_blank" rel="noopener">Hydride survey</a> (2021)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../discovery-methods/hydride-prediction.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Prediction before synthesis</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/quantum-nuclei.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Quantum nuclei in hydrides</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/generative-design.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Generative inverse design</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Wang, Lv, Zhu, Ma (2010). <a href="https://arxiv.org/abs/1008.3601" target="_blank" rel="noopener"><i>Crystal Structure Prediction via Particle Swarm Optimization</i></a>. Phys. Rev. B 82, 094116 (2010) · arXiv:1008.3601</li>
+<li>Pickard, Needs (2011). <a href="https://arxiv.org/abs/1101.3987" target="_blank" rel="noopener"><i>Ab initio Random Structure Searching</i></a>. J. Phys.: Condens. Matter 23, 053201 (2011) · arXiv:1101.3987</li>
+<li>Shipley, Hutcheon, Needs, Pickard (2021). <a href="https://arxiv.org/abs/2105.02296" target="_blank" rel="noopener"><i>High-throughput discovery of high-temperature conventional superconductors</i></a>. Phys. Rev. B 104, 054501 (2021) · arXiv:2105.02296</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

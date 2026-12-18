@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bound from fundamental constants · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=fundamental-constants-bound">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; no-gos</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; no-gos</div>
+<h1>Bound from fundamental constants</h1>
+<p class="claim">Fundamental constants cap the critical temperature at the order of 100 to 1000 K.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Atoms cannot vibrate arbitrarily fast, because bond strength and nuclear mass come from fundamental constants. Hydrogen gives the highest frequency. The argument explains why room temperature is neither excluded nor easy.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>The highest possible phonon frequency is set by the electron and proton masses and the Rydberg energy. Combined with optimal electron-phonon coupling, this gives an upper limit on the critical temperature between about 100 and 1000 K.</p>
+<blockquote>Abstract of Trachenko et al. (2025): the range of 100 to 1000 K.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1968</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Ashcroft argued that light ions make metallic hydrogen favourable.</p>
+<div class="src">Ashcroft (1968). <a href="https://doi.org/10.1103/PhysRevLett.21.1748" target="_blank" rel="noopener"><i>Metallic Hydrogen: A High-Temperature Superconductor?</i></a>. Physical Review Letters 21, 1748-1749 (1968)</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>A bound on phonon frequency was turned into a range for the maximum critical temperature.</p>
+<div class="src">Trachenko, Monserrat, Hutcheon, Pickard (2025). <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener"><i>Upper bounds on the highest phonon frequency and superconducting temperature from fundamental physical constants</i></a>. arXiv:2406.08129</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A lattice-instability argument reached a compatible view: only hydrogen compounds can reach room temperature through phonons.</p>
+<div class="src">Semenok, Altshuler, Yuzbashyan (2025). <a href="https://arxiv.org/abs/2407.12922" target="_blank" rel="noopener"><i>Fundamental limits on the electron-phonon coupling and superconducting \(T_c\)</i></a>. Adv. Mater. 2025, 2507013 · arXiv:2407.12922</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The result is an order-of-magnitude estimate for phonon pairing. It does not constrain other mechanisms and leaves room temperature allowed.</p>
+<p class="note"><span class="lbl">What would move it</span> A sharper prefactor would make the argument predictive rather than indicative.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The estimate is plausible but broad. Tightening the prefactor is the useful next step.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Tighten the prefactor</h3><span class=kind>Theory</span></div>
+<p>Combine the frequency bound with the stability limit on coupling to give one number with stated assumptions.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener">Bound from fundamental constants</a> (2025); <a href="https://arxiv.org/abs/2407.12922" target="_blank" rel="noopener">Limits from lattice instability</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Check across computed hydrides</h3><span class=kind>Computation</span></div>
+<p>Compare the bound with the maximum phonon frequencies in existing electron-phonon databases.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener">Bound from fundamental constants</a> (2025); <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener">Ceiling for ambient conventional \(T_c\)</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Analogue for electronic mechanisms</h3><span class=kind>Theory</span></div>
+<p>Ask whether exchange energies have a comparable bound from constants, and what it implies for the cuprates.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener">Bound from fundamental constants</a> (2025); <a href="https://arxiv.org/abs/1207.4093" target="_blank" rel="noopener">A common thread</a> (2012)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-no-gos/phonon-tc-bound.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Phonon bound on \(T_c\)</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../limits-and-no-gos/ambient-conventional-ceiling.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Ambient conventional ceiling</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../limits-and-no-gos/room-temperature-ambient.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Room temperature at ambient pressure</span><small>Limits &amp; no-gos</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Trachenko, Monserrat, Hutcheon, Pickard (2025). <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener"><i>Upper bounds on the highest phonon frequency and superconducting temperature from fundamental physical constants</i></a>. arXiv:2406.08129</li>
+<li>Semenok, Altshuler, Yuzbashyan (2025). <a href="https://arxiv.org/abs/2407.12922" target="_blank" rel="noopener"><i>Fundamental limits on the electron-phonon coupling and superconducting \(T_c\)</i></a>. Adv. Mater. 2025, 2507013 · arXiv:2407.12922</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

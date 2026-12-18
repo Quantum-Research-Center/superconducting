@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London electrodynamics · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=london-electrodynamics">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>London electrodynamics</h1>
+<p class="claim">Two linear equations for the supercurrent account for zero resistance and flux expulsion together.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#how">How it works</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">In 1933 superconductors were found to expel magnetic fields, which zero resistance alone could not explain. Two years later Fritz and Heinz London proposed a second equation that ties the supercurrent to the magnetic field itself. The problem they solved is how to describe zero resistance and field expulsion together, without yet knowing what carries the current.</p></section>
+<section id="context"><h2>Context</h2>
+<p>Superconductivity was discovered in Leiden in 1911, when Heike Kamerlingh Onnes found that the resistance of mercury vanishes near \(4.2\) K. For two decades it was taken to be perfect conduction and nothing more. Electrons that accelerate freely in an electric field would carry current without loss, and theories of the early 1930s worked out the consequences of that picture.</p>
+<p>That picture makes a clear prediction about magnetic fields. Inside a perfect conductor the field cannot change, \(\partial \mathbf{B}/\partial t = 0\), so the state of the sample depends on its history. In 1933 Walther Meissner and Robert Ochsenfeld tested this and found otherwise. Tin and lead cooled in a field pushed the field out as they became superconducting. The final state, \(\mathbf{B} = 0\) in the bulk, is the same whichever way it is reached, so superconductivity is a true thermodynamic phase.</p>
+<p>The London brothers, who had left Germany and were working in Oxford, published their equations in 1935. They kept the equation for lossless acceleration and added one that fixes the current by the field. The theory is phenomenological: it describes what the supercurrent does and leaves open why it exists. Fritz London suggested that the electrons share one rigid quantum state, an idea that BCS theory made precise in 1957.</p>
+<p>The equations are local: the current at a point depends on the field at that point. This works well when the penetration depth \(\lambda\) is much longer than the coherence length \(\xi\), as in the cuprates and most alloys. In clean elemental metals the current responds to the field averaged over a region, which Pippard showed in 1953. London theory also takes the density of superconducting electrons as uniform, so it cannot describe the core of a vortex. Ginzburg-Landau theory removes that restriction.</p>
+</section>
+<section id="how"><h2>How it works</h2>
+<style>
+.anim{margin:16px 0 26px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.anim canvas{display:block;width:100%}
+.anim .heads{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:13px;font-weight:600;margin-bottom:4px}
+.anim .caps{display:grid;margin:10px 0 8px}
+.anim .caps p{grid-area:1/1;margin:0;max-width:none;visibility:hidden}
+.anim .caps p.on{visibility:visible}
+.anim .plot{position:relative}
+.anim .plot span{position:absolute;font-size:13px;white-space:nowrap;background:var(--panel);padding:0 4px;border-radius:3px}
+.anim .ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px}
+.anim button{font:inherit;min-width:74px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}
+.anim button:hover{border-color:var(--accent)}
+.anim button:focus-visible,.anim input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.anim input[type=range]{flex:1 1 160px;accent-color:var(--accent)}
+.anim .num{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+<p>A superconductor does more than conduct perfectly. Cool it in a magnetic field and it pushes the field out, while an ideal conductor would keep whatever field was already inside.</p>
+
+<figure class="anim" id="lon1">
+  <div class="heads"><span>Perfect conductor</span><span>Superconductor</span></div>
+  <canvas role="img" aria-label="Magnetic field lines around two cylinders seen end on. On cooling, the perfect conductor keeps the field inside it and the superconductor expels it. When the applied field is removed, the perfect conductor holds trapped flux and the superconductor holds none."></canvas>
+  <div class="caps">
+    <p>1. Warm, in a field. Both cylinders are above the critical temperature, and the field passes straight through them.</p>
+    <p>2. Cooling. The superconductor pushes the field out as screening currents build up at its surface. In the perfect conductor the field was not changing, so nothing drives a current and the field stays.</p>
+    <p>3. Cold, in the same field. The two materials now differ, although both have zero resistance.</p>
+    <p>4. Switching the field off. Currents start up in the perfect conductor to keep its field from changing. The screening currents in the superconductor fade with the applied field.</p>
+    <p>5. Field off. The perfect conductor holds trapped flux and remembers its history. The superconductor holds none, as it would on any other route to this point.</p>
+  </div>
+  <div class="ctl"><button type="button">Play</button><input type="range" autocomplete="off" min="0" max="1000" value="0" aria-label="Position in the animation"><span class="num">\(T/T_c =\) <span></span> · applied field <span></span>%</span></div>
+</figure>
+
+<h3>The two equations</h3>
+<div class="eqs">
+  <div>\[\frac{\partial \mathbf{J}}{\partial t} = \frac{\mathbf{E}}{\mu_0\lambda^2}\]An electric field accelerates the supercurrent, so a steady current needs no field. This is zero resistance, and a perfect conductor obeys it too.</div>
+  <div>\[\nabla\times\mathbf{J} = -\frac{\mathbf{B}}{\mu_0\lambda^2}\]The supercurrent is fixed by the magnetic field itself, whatever happened earlier. This is the new step, and it gives flux expulsion.</div>
+</div>
+<dl class="defs">
+  <dt>\(\mathbf{J}\)</dt><dd>supercurrent density</dd>
+  <dt>\(\mathbf{E},\ \mathbf{B}\)</dt><dd>electric and magnetic field inside the material</dd>
+  <dt>\(\mu_0\)</dt><dd>magnetic constant</dd>
+  <dt>\(\lambda\)</dt><dd>penetration depth, \(\lambda = \sqrt{m/(\mu_0 n_s q^2)}\), for carriers of mass \(m\), charge \(q\) and density \(n_s\); typically tens to a few hundred nanometres</dd>
+</dl>
+<p>Taking the curl of the first equation and using Faraday's law \(\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t\) gives</p>
+\[\frac{\partial}{\partial t}\left(\nabla\times\mathbf{J} + \frac{\mathbf{B}}{\mu_0\lambda^2}\right) = 0 .\]
+<p>So for a perfect conductor the bracket keeps whatever value it started with, which freezes the field in place. The Londons set the bracket to zero. With Ampère's law \(\nabla\times\mathbf{B} = \mu_0\mathbf{J}\) and \(\nabla\cdot\mathbf{B} = 0\), this becomes</p>
+\[\nabla^2\mathbf{B} = \frac{\mathbf{B}}{\lambda^2}, \qquad\text{and at a flat surface}\qquad B(x) = B_0\,e^{-x/\lambda} .\]
+<p>The field dies away with depth \(x\) over the distance \(\lambda\), as the next figure shows.</p>
+
+<figure class="anim" id="lon2">
+  <div class="plot"><canvas role="img" aria-label="Field near a superconductor surface. The field falls exponentially with depth, and a screening current flows along the surface in the same layer. The layer widens as temperature approaches the critical temperature."></canvas><span>\(B = B_0/e\)</span><span style="background:none">\(\lambda\)</span></div>
+  <div class="caps">
+    <p>The curve and the shading show the field, which points out of the page. The arrows are the screening current. It flows along the surface in the same thin layer and cancels the field deeper in.</p>
+    <p>Closer to the critical temperature fewer electrons take part in the supercurrent, so \(\lambda\) grows and the field reaches deeper.</p>
+    <p>Near the critical temperature \(\lambda\) grows without limit. The screening weakens until the field fills the material again.</p>
+  </div>
+  <div class="ctl"><button type="button">Play</button><label for="lonT">Temperature</label><input id="lonT" type="range" autocomplete="off" min="0" max="990" value="300"><span class="num">\(T/T_c =\) <span></span> · \(\lambda/\lambda(0) =\) <span></span></span></div>
+</figure>
+<p class="hint">The field lines are contours of the exact London solution for a long cylinder in a transverse field, so closer lines mean a stronger field. Temperature enters through the empirical two-fluid form \(\lambda(T) = \lambda(0)/\sqrt{1-(T/T_c)^4}\), which is an addition to the London equations. The perfect conductor is idealized, with currents only at its surface.</p>
+<script>
+(()=>{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const show=(ps,k)=>ps.forEach((p,i)=>p.classList.toggle("on",i===k));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+// Penetration depth in units of its zero-temperature value (two-fluid form); t = T/Tc.
+const lam=t=>t>=1?Infinity:1/Math.sqrt(1-t**4);
+function setup(cv,h){
+  const c=cv.getContext("2d"),d=devicePixelRatio||1,w=cv.clientWidth;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+"px"}
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return [c,w];
+}
+// Runs step(dt) only while playing and on screen.
+function player(fig,step){
+  const b=fig.querySelector("button");let on=false,vis=false,last=0,id=0;
+  const tick=n=>{id=0;if(!on||!vis)return;step(clamp((n-last)/1000,0,.25));last=n;if(on&&!id)id=requestAnimationFrame(tick)};
+  const kick=()=>{if(on&&vis&&!id){last=performance.now();id=requestAnimationFrame(tick)}};
+  const set=v=>{on=v;b.textContent=v?"Pause":"Play";kick()};
+  new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;kick()},{threshold:.2}).observe(fig);
+  b.addEventListener("click",()=>set(!on));
+  return {set};
+}
+
+// Modified Bessel functions I0, I1 by power series (arguments here stay below 10).
+function bes(z){let a=1,b=z/2,s0=1,s1=b;for(let k=1;k<45;k++){a*=z*z/4/(k*k);b*=z*z/4/(k*(k+1));s0+=a;s1+=b}return [s0,s1]}
+const AL=9; // cylinder radius divided by lambda(0)
+// Radial part f(r) of the vector potential A = f(r) cos(theta), radius 1, applied field Ba.
+function superF(t,Ba){
+  const z=AL/lam(t); if(z<1e-3) return r=>Ba*r;
+  const [i0,i1]=bes(z), q=z*(i0-i1/z)/i1, D=(1-q)/(1+q), tab=[];
+  for(let k=0;k<=60;k++)tab.push((1+D)*bes(z*k/60)[1]/i1);
+  return r=>{if(r>=1)return Ba*(r+D/r);const u=r*60,k=Math.min(59,u|0);return Ba*(tab[k]+(u-k)*(tab[k+1]-tab[k]))};
+}
+// Flux frozen at field 1 inside; outside, applied field plus the dipole of the surface currents.
+const perfectF=Ba=>r=>r<1?r:Ba*r+(1-Ba)/r;
+
+function lines(c,f,x0,y0,w,h,R){
+  const n=76,m=Math.round(n*h/w),dx=w/n,dy=h/m,X=i=>(i*dx-w/2)/R,Y=j=>(j*dy-h/2)/R,g=[];
+  for(let j=0;j<=m;j++){const row=[];for(let i=0;i<=n;i++){const x=X(i),y=Y(j),r=Math.hypot(x,y)||1e-9;row.push(f(r)*x/r)}g.push(row)}
+  c.beginPath();
+  const gap=.25;
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+    const v=[g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]],P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+    const lo=Math.min(...v),hi=Math.max(...v);
+    for(let k=Math.ceil(lo/gap-.5);(k+.5)*gap<hi;k++){
+      const L=(k+.5)*gap,p=[];
+      for(let e=0;e<4;e++){const a=v[e],b=v[(e+1)%4];if((a<L)!==(b<L)){const s=(L-a)/(b-a),A=P[e],B=P[(e+1)%4];p.push([x0+(A[0]+s*(B[0]-A[0]))*dx,y0+(A[1]+s*(B[1]-A[1]))*dy])}}
+      for(let q=0;q+1<p.length;q+=2){c.moveTo(...p[q]);c.lineTo(...p[q+1])}
+    }
+  }
+  c.stroke();
+}
+
+const f1=document.getElementById("lon1"),cv1=f1.querySelector("canvas"),r1=f1.querySelector("input"),cap1=f1.querySelectorAll(".caps p"),n1=f1.querySelectorAll(".num>span");
+const AT=[0,.14,.5,.62,.88]; // start of each caption
+let p1=0;
+function draw1(){
+  const w0=cv1.clientWidth;if(!w0)return;
+  const h=Math.min(300,w0*.56),[c,w]=setup(cv1,h),gapx=12,pw=(w-gapx)/2,R=Math.min(pw,h)*.27;
+  const t=1.1-.8*ease((p1-.14)/.36), Ba=1-ease((p1-.62)/.26);
+  [perfectF(Ba),superF(t,Ba)].forEach((f,i)=>{
+    const x0=i*(pw+gapx);c.save();c.beginPath();c.rect(x0,0,pw,h);c.clip();
+    c.beginPath();c.arc(x0+pw/2,h/2,R,0,7);c.fillStyle=t<1?col("--accent-soft"):col("--bg");c.fill();
+    c.strokeStyle=col("--accent");c.lineWidth=1.5;lines(c,f,x0,0,pw,h,R);
+    c.beginPath();c.arc(x0+pw/2,h/2,R,0,7);c.strokeStyle=col("--ink");c.lineWidth=1.5;c.stroke();c.restore();
+  });
+  show(cap1,AT.filter(x=>p1>=x).length-1);
+  n1[0].textContent=t.toFixed(2);n1[1].textContent=Math.round(Ba*100);r1.value=p1*1000;
+}
+const pl1=player(f1,dt=>{p1=Math.min(1,p1+dt/20);draw1();if(p1>=1)pl1.set(false)});
+f1.querySelector("button").addEventListener("click",()=>{if(p1>=1){p1=0;draw1()}});
+r1.addEventListener("input",()=>{pl1.set(false);p1=r1.value/1000;draw1()});
+
+const f2=document.getElementById("lon2"),cv2=f2.querySelector("canvas"),r2=f2.querySelector("input"),cap2=f2.querySelectorAll(".caps p"),n2=f2.querySelectorAll(".num>span"),[lb,ll]=f2.querySelectorAll(".plot span");
+let ph=0;
+function draw2(){
+  const w0=cv2.clientWidth;if(!w0)return;
+  const h=Math.min(280,Math.max(220,w0*.4)),[c,w]=setup(cv2,h),t=r2.value/1000,l=lam(t),xs=w*.2,U=(w-xs)/8,top=30,bot=h-30,H=bot-top;
+  const B=x=>Math.exp(-x/l),font=(s=12)=>`${s}px ${col("--f-body")}`;
+  c.fillStyle=col("--bg");c.fillRect(xs,top,w-xs,H);
+  // Shading: local field strength.
+  c.fillStyle=col("--accent");c.globalAlpha=.28;c.fillRect(0,top,xs,H);
+  for(let x=xs;x<w;x+=2){c.globalAlpha=.28*B((x-xs)/U);c.fillRect(x,top,2,H)}
+  // Screening current J = B/(mu0 lambda): speed and strength follow the local value.
+  c.fillStyle=col("--ink");
+  for(let i=0;i<16;i++){const x=.25+i*.5,J=B(x)/l;if(J<.015)continue;
+    for(let k=0;k<5;k++){const y=bot-(((k+i*.37)/5+ph*J)%1)*H;c.globalAlpha=clamp(.2+J,0,1);c.beginPath();c.moveTo(xs+x*U,y-5);c.lineTo(xs+x*U+3.5,y+3);c.lineTo(xs+x*U-3.5,y+3);c.fill()}}
+  c.globalAlpha=1;
+  c.beginPath();c.moveTo(xs,top);c.lineTo(xs,bot);c.strokeStyle=col("--ink");c.lineWidth=1.5;c.stroke();
+  c.beginPath();c.moveTo(0,top+8);c.lineTo(xs,top+8);for(let x=xs;x<=w;x+=2)c.lineTo(x,bot-(H-8)*B((x-xs)/U));
+  c.strokeStyle=col("--accent");c.lineWidth=2.5;c.stroke();
+  c.font=font();c.fillStyle=col("--muted");c.textAlign="left";c.fillText("Outside",2,top-10);c.fillText("Superconductor",xs+6,top-10);
+  c.textAlign="right";c.fillText("depth →",w-2,h-10);
+  if(l<7){const x=xs+l*U,y=bot-(H-8)/Math.E;c.setLineDash([4,3]);c.lineWidth=1;c.strokeStyle=col("--muted");c.beginPath();c.moveTo(x,bot);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+    c.fillStyle=col("--accent");c.beginPath();c.arc(x,y,4,0,7);c.fill();
+    const tw=lb.offsetWidth;lb.style.left=(x+tw+14<w?x+9:x-tw-9)+"px";lb.style.top=(y-(x+tw+14<w?24:-6))+"px";
+    ll.style.left=x-ll.offsetWidth/2+"px";ll.style.top=bot+4+"px"}
+  lb.style.visibility=ll.style.visibility=l<7?"visible":"hidden";
+  show(cap2,t<.6?0:t<.93?1:2);
+  n2[0].textContent=t.toFixed(2);n2[1].textContent=l.toFixed(2);
+}
+const pl2=player(f2,dt=>{ph+=dt*.35;draw2()});
+r2.addEventListener("input",draw2);
+
+const all=()=>{draw1();draw2()};
+new ResizeObserver(all).observe(f1);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);
+window.MathJax?.startup?.promise?.then(all);addEventListener("load",()=>setTimeout(all,300));
+all();if(!still){pl1.set(true);pl2.set(true)}
+})();
+</script>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>The London equations tie the supercurrent to the vector potential, so a static magnetic field decays inside a superconductor over the penetration depth. Flux expulsion follows from the equations and is not a consequence of perfect conductivity alone.</p>
+<blockquote>The 1935 paper derives both properties from one pair of field equations (title and main result).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1933</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Becker, Heller and Sauter worked out how current is distributed in a sphere of freely accelerating electrons. This is the perfect-conductor picture, in which a field already inside stays there.</p>
+<div class="src">Becker, Heller, Sauter (1933). <a href="https://doi.org/10.1007/BF01330324" target="_blank" rel="noopener"><i>Über die Stromverteilung in einer supraleitenden Kugel</i></a>. Zeitschrift für Physik 85, 772-787 (1933)</div>
+</div></li>
+<li>
+<div class="yr">1933</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Meissner and Ochsenfeld found that a magnetic field is expelled when a metal becomes superconducting, which perfect conduction does not predict.</p>
+<div class="src">Meissner, Ochsenfeld (1933). <a href="https://doi.org/10.1007/BF01504252" target="_blank" rel="noopener"><i>Ein neuer Effekt bei Eintritt der Supraleitfähigkeit</i></a>. Die Naturwissenschaften 21, 787-788 (1933)</div>
+</div></li>
+<li>
+<div class="yr">1935</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>The London brothers proposed equations in which the supercurrent is set by the electromagnetic field, giving flux expulsion and a characteristic penetration depth.</p>
+<div class="src">F. London, H. London (1935). <a href="https://doi.org/10.1098/rspa.1935.0048" target="_blank" rel="noopener"><i>The electromagnetic equations of the supraconductor</i></a>. Proc. R. Soc. Lond. A 149, 71-88 (1935)</div>
+</div></li>
+<li>
+<div class="yr">1953</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Pippard replaced the local relation with an average over a finite distance, which explained measured penetration depths in clean metals and introduced a coherence length.</p>
+<div class="src">Pippard (1953). <a href="https://doi.org/10.1098/rspa.1953.0040" target="_blank" rel="noopener"><i>An experimental and theoretical study of the relation between magnetic field and current in a superconductor</i></a>. Proc. R. Soc. Lond. A 216, 547-568 (1953)</div>
+</div></li>
+<li>
+<div class="yr">1957</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>BCS theory derived the Meissner effect microscopically and recovered London behaviour in the appropriate limit.</p>
+<div class="src">Bardeen, Cooper, Schrieffer (1957). <a href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener"><i>Theory of Superconductivity</i></a>. Physical Review 108, 1175-1204 (1957)</div>
+</div></li>
+<li>
+<div class="yr">1989</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Penetration-depth measurements became a probe of unconventional superconductors, with muon spin relaxation used to compare superfluid density and critical temperature in cuprates.</p>
+<div class="src">Uemura, Luke, Sternlieb et al. (1989). <a href="https://doi.org/10.1103/PhysRevLett.62.2317" target="_blank" rel="noopener"><i>Universal Correlations between \(T_c\) and \(n_s/m^*\) (Carrier Density over Effective Mass) in High-\(T_c\) Cuprate Superconductors</i></a>. Physical Review Letters 62, 2317-2320 (1989)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The equations are settled; the useful work is in extracting and interpreting the superfluid density in materials where the simple mass-and-density picture fails.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Separate band mass from geometry in the penetration depth</h3><span class=kind>Theory</span></div>
+<p>State which part of a measured penetration depth comes from band dispersion and which from quantum geometry for a realistic multiband model, so that experiments can report both instead of one effective mass.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1098/rspa.1935.0048" target="_blank" rel="noopener">London equations</a> (1935); <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener">Flat-band superfluidity</a> (2015)</div>
+</li>
+<li>
+<div class="dhead"><h3>Absolute penetration depth in micrometre-sized samples</h3><span class=kind>Experiment</span></div>
+<p>Extend resonator-based kinetic-inductance measurements to other two-dimensional superconductors where bulk probes fail, with a shared calibration on a conventional film.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2406.13740" target="_blank" rel="noopener">Stiffness of magic-angle graphene</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>A common table of superfluid densities</h3><span class=kind>Synthesis</span></div>
+<p>Collect penetration depths with method, doping and disorder recorded for each sample, which would let scaling relations be tested without mixing incompatible data.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.62.2317" target="_blank" rel="noopener">Uemura relation</a> (1989); <a href="https://doi.org/10.1038/nature19061" target="_blank" rel="noopener">Superfluid density in overdoped cuprates</a> (2016)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../frameworks/ginzburg-landau-from-bcs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Ginzburg-Landau from BCS</span><small>Frameworks</small></a></li>
+<li><a href="../frameworks/anderson-higgs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Anderson-Higgs mechanism</span><small>Frameworks</small></a></li>
+<li><a href="../limits-and-no-gos/phase-stiffness-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Phase-stiffness limit</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../pairing-and-phases/homes-scaling.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Homes scaling</span><small>Pairing &amp; phases</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>F. London, H. London (1935). <a href="https://doi.org/10.1098/rspa.1935.0048" target="_blank" rel="noopener"><i>The electromagnetic equations of the supraconductor</i></a>. Proc. R. Soc. Lond. A 149, 71-88 (1935)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

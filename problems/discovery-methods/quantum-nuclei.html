@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum nuclei in hydrides · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=quantum-nuclei">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Discovery methods</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Discovery methods</div>
+<h1>Quantum nuclei in hydrides</h1>
+<p class="claim">Quantum motion of hydrogen decides which hydride structures are stable.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Hydrogen is light enough that its zero-point motion competes with the energy differences between structures. Treating nuclei as fixed points can therefore give the wrong crystal. Correct treatment widens the stability range of useful phases.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>In \(\ce{LaH10}\) classical calculations predict a distorted lattice below 230 GPa. Including quantum fluctuations of the ions makes the observed cubic structure the ground state, with very strong electron-phonon coupling of about 3.5.</p>
+<blockquote>Abstract of Errea et al. (2020).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Classical structure searches predicted the clathrate hydrides.</p>
+<div class="src">Liu, Naumov, Hoffmann et al. (2017). <a href="https://doi.org/10.1073/pnas.1704505114" target="_blank" rel="noopener"><i>Potential high-\(T_c\) superconducting lanthanum and yttrium hydrides at high pressure</i></a>. Proceedings of the National Academy of Sciences 114, 6990-6995 (2017)</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Quantum fluctuations were shown to stabilize cubic \(\ce{LaH10}\) over the experimental pressure range.</p>
+<div class="src">Errea, Belli, Monacelli et al. (2020). <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener"><i>Quantum Crystal Structure in the 250 K Superconducting Lanthanum Hydride</i></a>. arXiv:1907.11916</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Arguments on maximum phonon frequency renewed attention to anharmonic hydrogen motion.</p>
+<div class="src">Trachenko, Monserrat, Hutcheon, Pickard (2025). <a href="https://arxiv.org/abs/2406.08129" target="_blank" rel="noopener"><i>Upper bounds on the highest phonon frequency and superconducting temperature from fundamental physical constants</i></a>. arXiv:2406.08129</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The calculations are expensive and are applied to few compounds, so many published predictions omit the effect.</p>
+<p class="note"><span class="lbl">What would move it</span> Cheaper methods would allow quantum nuclei in searches from the start.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The effect is established in key cases. It should move from special studies into routine screening.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Quantum corrections at screening cost</h3><span class=kind>Computation</span></div>
+<p>Train a model to predict anharmonic corrections from harmonic data and test it on known hydrides.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020); <a href="https://arxiv.org/abs/2401.16611" target="_blank" rel="noopener">BETE-NET</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Reassess rejected candidates</h3><span class=kind>Computation</span></div>
+<p>Re-examine structures discarded as classically unstable, since quantum motion may stabilize some.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020); <a href="https://arxiv.org/abs/2105.02296" target="_blank" rel="noopener">Hydride survey</a> (2021)</div>
+</li>
+<li>
+<div class="dhead"><h3>Isotope tests of stability</h3><span class=kind>Experiment</span></div>
+<p>Compare the pressure limits of hydrides and deuterides to measure the size of the quantum effect.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020); <a href="https://arxiv.org/abs/1812.01561" target="_blank" rel="noopener">\(\ce{LaH10}\) at 250 K</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../material-families/lah10.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>\(\ce{LaH10}\) at 250 K</span><small>Material families</small></a></li>
+<li><a href="../discovery-methods/crystal-structure-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Crystal structure search</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/electron-phonon-codes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>First-principles electron-phonon methods</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/hydride-prediction.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Prediction before synthesis</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Errea, Belli, Monacelli et al. (2020). <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener"><i>Quantum Crystal Structure in the 250 K Superconducting Lanthanum Hydride</i></a>. arXiv:1907.11916</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

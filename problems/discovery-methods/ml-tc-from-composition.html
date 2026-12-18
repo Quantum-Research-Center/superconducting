@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical temperature from composition · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ml-tc-from-composition">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Discovery methods</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Discovery methods</div>
+<h1>Critical temperature from composition</h1>
+<p class="claim">Machine learning can classify known superconductors from chemical formula alone.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Experimental databases hold decades of critical temperatures, and formulas are easy to learn from. The models capture known trends well. They have been less successful at pointing to new families, which is what matters for discovery.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Models trained on more than 12000 entries of the SuperCon database separate materials above and below 10 K with about 92 percent accuracy. Regression works within families.</p>
+<blockquote>Abstract of Stanev et al. (2018).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1994</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Decades of measurements accumulated in experimental databases.</p>
+<div class="src">Gao, Xue, Chen et al. (1994). <a href="https://doi.org/10.1103/PhysRevB.50.4260" target="_blank" rel="noopener"><i>Superconductivity up to 164 K in \(\ce{HgBa2Ca_{$m-1$}Cu_{$m$}O_{$2m+2+\delta$}}\) (\(m = 1, 2,\) and \(3\)) under quasihydrostatic pressures</i></a>. Physical Review B 50, 4260-4263 (1994)</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Classification and regression on SuperCon showed strong accuracy on held-out entries.</p>
+<div class="src">Stanev, Oses, Kusne et al. (2018). <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener"><i>Machine learning modeling of superconducting critical temperature</i></a>. npj Computational Materials 4, Article number: 29 (2018) · arXiv:1709.02727</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Experimental feedback was added to composition-based models.</p>
+<div class="src">Pogue, New, McElroy et al. (2023). <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener"><i>Closed-loop machine learning for discovery of novel superconductors</i></a>. arXiv:2212.11855</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>A benchmark of predicted materials was proposed because comparisons between models were unreliable.</p>
+<div class="src">Han, Gao, Wang et al. (2025). <a href="https://arxiv.org/abs/2506.03837" target="_blank" rel="noopener"><i>HTSC-2025: A Benchmark Dataset of Ambient-Pressure High-Temperature Superconductors for AI-Driven Critical Temperature Prediction</i></a>. Chinese Physics B 34, 100301 (2025) · arXiv:2506.03837</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Models interpolate. Performance falls for materials unlike the training set, and the database contains few confirmed non-superconductors.</p>
+<p class="note"><span class="lbl">What would move it</span> Tests that hold out whole families would show the real predictive power.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Within-family prediction works. The open problem is extrapolation to new families and cleaner data.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Leave-one-family-out tests</h3><span class=kind>Computation</span></div>
+<p>Train without cuprates, iron-based materials or nickelates and ask if the model would have flagged them.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener">Machine-learned \(T_c\)</a> (2018)</div>
+</li>
+<li>
+<div class="dhead"><h3>A database of negative results</h3><span class=kind>Synthesis</span></div>
+<p>Collect materials tested and found not to superconduct, with lowest temperature reached.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener">Machine-learned \(T_c\)</a> (2018); <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener">Closed-loop discovery</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Add structure and pressure</h3><span class=kind>Computation</span></div>
+<p>Link entries to crystal structures and measure the gain on honest splits.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener">Machine-learned \(T_c\)</a> (2018)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../discovery-methods/eph-machine-learning.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Learning the Eliashberg function</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/closed-loop-discovery.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Closed-loop discovery</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/unconventional-benchmark.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Benchmarks for prediction</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Stanev, Oses, Kusne et al. (2018). <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener"><i>Machine learning modeling of superconducting critical temperature</i></a>. npj Computational Materials 4, Article number: 29 (2018) · arXiv:1709.02727</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

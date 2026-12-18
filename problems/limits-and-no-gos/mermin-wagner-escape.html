@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-range order in two dimensions · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=mermin-wagner-escape">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; no-gos</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; no-gos</div>
+<h1>Long-range order in two dimensions</h1>
+<p class="claim">Conventional long-range superconducting order cannot exist at finite temperature in two dimensions.</p>
+<div class="meta-row"><span class="st st-refuted"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg> No-go</span><span class="hint">Shown impossible, or the naive statement is false.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The theorem seems to forbid superconducting films, which exist. The resolution is that zero resistance does not need true long-range order. Below a transition temperature vortices are bound in pairs and current flows without loss at small drive.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Hohenberg proved the absence of such order in one and two dimensions. Superconductivity in films survives because pair correlations can decay slowly, with a transition driven by vortex unbinding. Nickelate films show resistive transitions of this type.</p>
+<blockquote>Hohenberg (1967) proves the theorem. Kosterlitz and Thouless (1973) describe the alternative transition.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1967</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg></div>
+<div class="body">
+<div class="stage">Origin · No-go</div>
+<p>Hohenberg proved that long-range order is absent at finite temperature in low dimensions.</p>
+<div class="src">Hohenberg (1967). <a href="https://doi.org/10.1103/PhysRev.158.383" target="_blank" rel="noopener"><i>Existence of Long-Range Order in One and Two Dimensions</i></a>. Physical Review 158, 383-386 (1967)</div>
+</div></li>
+<li>
+<div class="yr">1973</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg></div>
+<div class="body">
+<div class="stage">Development · No-go</div>
+<p>Kosterlitz and Thouless found a transition without long-range order, driven by topological defects.</p>
+<div class="src">Kosterlitz, Thouless (1973). <a href="https://doi.org/10.1088/0022-3719/6/7/010" target="_blank" rel="noopener"><i>Ordering, metastability and phase transitions in two-dimensional systems</i></a>. Journal of Physics C: Solid State Physics 6, 1181-1203 (1973)</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · No-go</div>
+<p>Ultrathin nickelate films showed a resistive transition consistent with vortex unbinding near 9 K, far below the onset.</p>
+<div class="src">Zhou, Lv, Wang et al. (2025). <a href="https://arxiv.org/abs/2412.16622" target="_blank" rel="noopener"><i>Ambient-pressure superconductivity onset above 40 K in bilayer nickelate ultrathin films</i></a>. Nature 640, 641-646 (2025) · arXiv:2412.16622</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The charge of the pairs changes the argument at long distance, so the ideal transition is a crossover limited by the screening length. In most films this length is very large.</p>
+<p class="note"><span class="lbl">What would move it</span> The theorem is settled. Its practical form, how far below pairing the vortex transition lies, sets the usefulness of thin superconductors.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The no-go is a theorem. The practical task is to predict and raise the vortex-unbinding temperature in thin films.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Formalize Hohenberg&#x27;s theorem</h3><span class=kind>Theory</span></div>
+<p>Produce a machine-checked proof of the absence of order for a lattice model of bosons or of paired fermions.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRev.158.383" target="_blank" rel="noopener">No order in one and two dimensions</a> (1967)</div>
+</li>
+<li>
+<div class="dhead"><h3>Raise the vortex transition</h3><span class=kind>Experiment</span></div>
+<p>Couple thin films to a conducting layer with high stiffness and measure the change in zero-resistance temperature.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2412.16622" target="_blank" rel="noopener">Nickelate films above 40 K</a> (2025); <a href="https://doi.org/10.1088/0022-3719/6/7/010" target="_blank" rel="noopener">Kosterlitz-Thouless transition</a> (1973)</div>
+</li>
+<li>
+<div class="dhead"><h3>Separate disorder from vortex physics</h3><span class=kind>Computation</span></div>
+<p>Simulate inhomogeneous films to find when a broad transition can be mistaken for vortex unbinding.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2412.16622" target="_blank" rel="noopener">Nickelate films above 40 K</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-no-gos/phase-stiffness-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Phase-stiffness limit</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../material-families/bilayer-nickelate-films.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Nickelate films at ambient pressure</span><small>Material families</small></a></li>
+<li><a href="../frameworks/london-electrodynamics.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>London electrodynamics</span><small>Frameworks</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Hohenberg (1967). <a href="https://doi.org/10.1103/PhysRev.158.383" target="_blank" rel="noopener"><i>Existence of Long-Range Order in One and Two Dimensions</i></a>. Physical Review 158, 383-386 (1967)</li>
+<li>Kosterlitz, Thouless (1973). <a href="https://doi.org/10.1088/0022-3719/6/7/010" target="_blank" rel="noopener"><i>Ordering, metastability and phase transitions in two-dimensional systems</i></a>. Journal of Physics C: Solid State Physics 6, 1181-1203 (1973)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

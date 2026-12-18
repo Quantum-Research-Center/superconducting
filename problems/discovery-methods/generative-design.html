@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative inverse design · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=generative-design">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Discovery methods</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Discovery methods</div>
+<h1>Generative inverse design</h1>
+<p class="claim">Generative models propose new superconducting crystals on demand.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Screening looks through known crystals, while generation creates new ones. The approach is fast and produces plausible structures. Its value for superconductivity depends on experiments that have barely begun.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Diffusion models trained on computed superconductors generate new structures, which are then screened with learned and first-principles methods. One study reduced 3000 generated structures to 61 candidates, and another listed 74 stable materials predicted at 15 K or above.</p>
+<blockquote>Abstracts of Wines et al. (2023) and Han et al. (2025).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2022</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>A database of computed superconductors provided training data.</p>
+<div class="src">Choudhary, Garrity (2022). <a href="https://arxiv.org/abs/2205.00060" target="_blank" rel="noopener"><i>Designing High-\(T_c\) Superconductors with BCS-inspired Screening, Density Functional Theory and Deep-learning</i></a>. arXiv:2205.00060</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>A crystal diffusion model generated candidates that were checked with density functional theory.</p>
+<div class="src">Wines, Xie, Choudhary (2023). <a href="https://arxiv.org/abs/2304.08446" target="_blank" rel="noopener"><i>Inverse Design of Next-generation Superconductors Using Data-driven Deep Generative Models</i></a>. arXiv:2304.08446</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>InvDesFlow combined generation, prediction and first-principles checks.</p>
+<div class="src">Han, Ouyang, Guo et al. (2025). <a href="https://arxiv.org/abs/2409.08065" target="_blank" rel="noopener"><i>InvDesFlow: An AI-driven materials inverse design workflow to explore possible high-temperature superconductors</i></a>. Chin. Phys. Lett. 2025,42(4): 047301 · arXiv:2409.08065</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A pre-registered audit argued that generation should be judged by physical tests and not by stability alone.</p>
+<div class="src">Inácio (2026). <a href="https://arxiv.org/abs/2609.10614" target="_blank" rel="noopener"><i>Generating is not discovering: a pre-registered physics judge for AI-proposed superconductors, calibrated on six known superconductors and one negative control</i></a>. arXiv:2609.10614</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Almost none of the candidates has been made. Predicted stability is not the same as a synthesis route.</p>
+<p class="note"><span class="lbl">What would move it</span> A generated material confirmed as a superconductor by several groups would validate the approach.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Generation is easy and validation is scarce. Effort should move to synthesis and fair evaluation.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Make generated candidates</h3><span class=kind>Experiment</span></div>
+<p>Select candidates with plausible chemistry and report every attempt, including failures.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2304.08446" target="_blank" rel="noopener">Diffusion model for superconductors</a> (2023); <a href="https://arxiv.org/abs/2409.08065" target="_blank" rel="noopener">InvDesFlow</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Compare with simple baselines</h3><span class=kind>Computation</span></div>
+<p>Test whether generative models beat element substitution in known prototypes at equal computing cost.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2304.08446" target="_blank" rel="noopener">Diffusion model for superconductors</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Condition on synthesis</h3><span class=kind>Computation</span></div>
+<p>Include precursor availability and reaction energy in the generation objective.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2409.08065" target="_blank" rel="noopener">InvDesFlow</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../discovery-methods/agentic-discovery.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>AI agents for discovery</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/unconventional-benchmark.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Benchmarks for prediction</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/crystal-structure-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Crystal structure search</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/eph-machine-learning.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Learning the Eliashberg function</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Wines, Xie, Choudhary (2023). <a href="https://arxiv.org/abs/2304.08446" target="_blank" rel="noopener"><i>Inverse Design of Next-generation Superconductors Using Data-driven Deep Generative Models</i></a>. arXiv:2304.08446</li>
+<li>Han, Ouyang, Guo et al. (2025). <a href="https://arxiv.org/abs/2409.08065" target="_blank" rel="noopener"><i>InvDesFlow: An AI-driven materials inverse design workflow to explore possible high-temperature superconductors</i></a>. Chin. Phys. Lett. 2025,42(4): 047301 · arXiv:2409.08065</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

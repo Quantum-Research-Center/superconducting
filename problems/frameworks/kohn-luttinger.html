@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohn-Luttinger instability · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=kohn-luttinger">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Kohn-Luttinger instability</h1>
+<p class="claim">A Fermi liquid with only repulsive interactions can still pair at finite angular momentum.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The result says that no Fermi liquid is stable down to zero temperature in the absence of symmetry breaking. It showed that pairing does not require an attractive force. Lattice versions are now applied to graphene multilayers and other systems with large Fermi-surface structure.</p></section>
+<section id="context"><h2>Context</h2>
+<p>After BCS theory, superconductivity seemed to need an attraction stronger than the Coulomb repulsion. Metals without one would stay normal down to absolute zero. Walter Kohn and Joaquin Luttinger showed in 1965 that this is wrong in principle: a Fermi sea with purely repulsive forces becomes unstable at some temperature.</p>
+<p>The reason is the sharp edge of the Fermi sea. Electrons screen a charge, but they cannot respond smoothly at wavevectors near \(2k_F\), the diameter of the Fermi surface. The screened repulsion therefore oscillates with distance, and it is attractive in some shells. Two electrons with enough angular momentum can stay mostly in those shells.</p>
+<p>The authors estimated that the effect in ordinary metals would appear only at temperatures far too low to observe. It became relevant when systems were found with strong repulsion and favourable band structure. Spin-fluctuation theory can be seen as its amplified form near magnetism, and low-density graphene multilayers are a current testing ground.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[V(r) \sim \frac{\cos(2k_Fr)}{r^3}\]Long-distance form of the screened interaction in three dimensions (Friedel oscillations). It alternates between repulsive and attractive.</div>
+<div>\[V_\ell = \frac{1}{2}\int_{-1}^{1}V(\cos\theta)\,P_\ell(\cos\theta)\,d(\cos\theta), \qquad V_\ell &lt; 0 \ \text{for some large } \ell\]Strength of the interaction in the channel with angular momentum \(\ell\). One negative value is enough for pairing.</div>
+<div>\[k_BT_c \sim E_F\,\exp\left(-\frac{1}{N(0)|V_\ell|}\right)\]The resulting transition temperature. Since \(|V_\ell|\) is very small at large \(\ell\), this is tiny in simple metals.</div>
+</div>
+<dl class="defs">
+<dt>\(k_F,\ E_F\)</dt><dd>Fermi wavevector and Fermi energy</dd>
+<dt>\(\ell\)</dt><dd>angular momentum of the pair; even for singlets, odd for triplets</dd>
+<dt>\(P_\ell\)</dt><dd>Legendre polynomial</dd>
+<dt>\(\theta\)</dt><dd>angle between incoming and outgoing momenta on the Fermi surface</dd>
+<dt>\(N(0)\)</dt><dd>density of states at the Fermi level</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>Screening of the repulsion by the Fermi sea leaves an oscillating interaction that is attractive in some high angular-momentum channel, so the normal state is unstable at low enough temperature.</p>
+<blockquote>Kohn and Luttinger (1965) derive the instability from the sharpness of the Fermi surface.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1957</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>BCS theory needed a net attraction, supplied by phonons.</p>
+<div class="src">Bardeen, Cooper, Schrieffer (1957). <a href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener"><i>Theory of Superconductivity</i></a>. Physical Review 108, 1175-1204 (1957)</div>
+</div></li>
+<li>
+<div class="yr">1965</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Kohn and Luttinger found pairing from the screened repulsion itself.</p>
+<div class="src">Kohn, Luttinger (1965). <a href="https://doi.org/10.1103/PhysRevLett.15.524" target="_blank" rel="noopener"><i>New Mechanism for Superconductivity</i></a>. Physical Review Letters 15, 524-526 (1965)</div>
+</div></li>
+<li>
+<div class="yr">2012</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Spin-fluctuation theory uses the same principle with a strongly enhanced magnetic response.</p>
+<div class="src">Scalapino (2012). <a href="https://arxiv.org/abs/1207.4093" target="_blank" rel="noopener"><i>A Common Thread: the pairing interaction for the unconventional superconductors</i></a>. Rev. Mod. Phys. 84, 1383 (2012) · arXiv:1207.4093</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Superconductivity in rhombohedral graphene renewed interest in purely electronic pairing at low density.</p>
+<div class="src">Han, Lu, Hadjri et al. (2025). <a href="https://arxiv.org/abs/2408.15233" target="_blank" rel="noopener"><i>Signatures of Chiral Superconductivity in Rhombohedral Graphene</i></a>. arXiv:2408.15233</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The predicted temperatures for simple metals are extremely low. How much of the effect operates in lattice systems with realistic bands is model-dependent.</p>
+<p class="note"><span class="lbl">What would move it</span> The theorem-like statement is settled. Useful estimates of critical temperature in real low-density systems are what is missing.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The instability is settled in principle. Work now concerns whether it explains graphene multilayers quantitatively.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Quantitative test in graphene multilayers</h3><span class=kind>Computation</span></div>
+<p>Compute critical temperature against density and displacement field with screened repulsion alone, and compare the shape of the dome with experiment.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.15.524" target="_blank" rel="noopener">Kohn-Luttinger mechanism</a> (1965); <a href="https://arxiv.org/abs/2408.15233" target="_blank" rel="noopener">Chiral superconductivity in graphene</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Change the screening</h3><span class=kind>Experiment</span></div>
+<p>Place a metallic gate at varying distance from the same device. Electronic pairing and phonon pairing should respond differently.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2408.15233" target="_blank" rel="noopener">Chiral superconductivity in graphene</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Rigorous status</h3><span class=kind>Theory</span></div>
+<p>State the precise hypotheses under which the instability is proved, and identify which steps remain perturbative.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.15.524" target="_blank" rel="noopener">Kohn-Luttinger mechanism</a> (1965)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../frameworks/spin-fluctuation-pairing.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Spin-fluctuation pairing</span><small>Frameworks</small></a></li>
+<li><a href="../pairing-and-phases/chiral-graphene-superconductivity.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Chiral superconductivity in graphene</span><small>Pairing &amp; phases</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Kohn, Luttinger (1965). <a href="https://doi.org/10.1103/PhysRevLett.15.524" target="_blank" rel="noopener"><i>New Mechanism for Superconductivity</i></a>. Physical Review Letters 15, 524-526 (1965)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

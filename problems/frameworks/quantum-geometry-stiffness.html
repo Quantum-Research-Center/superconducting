@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum geometry and stiffness · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=quantum-geometry-stiffness">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Quantum geometry and stiffness</h1>
+<p class="claim">In a flat band, supercurrent is carried through the quantum geometry of the band.</p>
+<div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">A flat band has slow electrons, and ordinary theory then predicts no supercurrent. The shape of the Bloch wavefunctions changes that answer, because pairs can move even when single electrons cannot. This makes flat bands a possible route to higher critical temperatures.</p></section>
+<section id="context"><h2>Context</h2>
+<p>Two conditions must hold for a supercurrent: electrons must pair, and the pairs must move together. BCS theory suggests that a flat band is ideal for the first, because a high density of states raises \(T_c\). For the second it looks hopeless. The usual stiffness is the carrier density divided by the mass, and in a flat band the mass is infinite.</p>
+<p>The way out lies in the wavefunctions. If the states of a band change character from one wavevector to another, the interaction can move a pair even though a single electron is stuck. The size of this effect is set by the quantum metric, which measures how quickly the states change. Peotta and Torma derived the result in 2015.</p>
+<p>Three years later magic-angle graphene supplied a superconductor with nearly flat bands, and the question became experimental. The stiffness is hard to measure in a sample a few atoms thick and a few micrometres wide. Recent microwave experiments manage it and find more stiffness than the band velocity can explain.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[\mathbf{j} = -D_s\mathbf{A}, \qquad D_s^{\text{conv}} = \frac{e^2n_s}{m^*}\]The superfluid weight and its conventional value for a parabolic band, which vanishes as \(m^* \to \infty\).</div>
+<div>\[D_s^{\text{geom}} \propto \frac{e^2}{\hbar^2}\,\Delta\int\frac{d^2k}{(2\pi)^2}\,g_{ij}(\mathbf{k}), \qquad g_{ij} = \text{Re}\,\langle\partial_iu_{\mathbf{k}}|\left(1-|u_{\mathbf{k}}\rangle\langle u_{\mathbf{k}}|\right)|\partial_ju_{\mathbf{k}}\rangle\]The geometric part for an isolated flat band in mean-field theory. It grows with the gap, and the constant depends on filling.</div>
+<div>\[\frac{1}{2\pi}\int d^2k\ \text{tr}\,g(\mathbf{k}) \ \ge\ |C|\]A topological band has a minimum amount of quantum metric, so it has a minimum stiffness.</div>
+<div>\[k_BT_{\text{BKT}} = \frac{\pi}{8}\,\frac{\hbar^2}{e^2}\,D_s(T_{\text{BKT}})\]In two dimensions the stiffness sets the temperature at which resistance vanishes.</div>
+</div>
+<dl class="defs">
+<dt>\(D_s\)</dt><dd>superfluid weight, equal to \(1/(\mu_0\lambda^2)\) in a bulk material</dd>
+<dt>\(u_{\mathbf{k}}\)</dt><dd>periodic part of the Bloch wavefunction</dd>
+<dt>\(g_{ij}\)</dt><dd>quantum metric, with \(\partial_i = \partial/\partial k_i\)</dd>
+<dt>\(C\)</dt><dd>Chern number of the band</dd>
+<dt>\(T_{\text{BKT}}\)</dt><dd>Berezinskii-Kosterlitz-Thouless transition temperature</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>Theory shows that the superfluid weight has a geometric term that survives when the band is flat, with a lower bound from the Chern number. Experiments on magic-angle graphene find a stiffness larger than band dispersion alone allows.</p>
+<blockquote>Peotta and Torma (2015) derive the bound. Tanaka et al. (2025) and Tian et al. (2021) report the stiffness measurements.</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2015</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Peotta and Torma derived the geometric contribution and bounded it by the Chern number.</p>
+<div class="src">Peotta, Törmä (2015). <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener"><i>Superfluidity in topologically nontrivial flat bands</i></a>. Nature Communications 6, 8944 (2015) · arXiv:1506.02815</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Partial</div>
+<p>Superconductivity in magic-angle graphene provided a real flat-band superconductor.</p>
+<div class="src">Cao, Fatemi, Fang et al. (2018). <a href="https://arxiv.org/abs/1803.02342" target="_blank" rel="noopener"><i>Magic-angle graphene superlattices: a new platform for unconventional superconductivity</i></a>. Nature 556, p. 43-50 (2018) · arXiv:1803.02342</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Partial</div>
+<p>Transport in twisted bilayer graphene indicated a stiffness set by the gap rather than by the Fermi velocity.</p>
+<div class="src">Tian, Che, Xu et al. (2021). <a href="https://arxiv.org/abs/2112.13401" target="_blank" rel="noopener"><i>Evidence for Flat Band Dirac Superconductor Originating from Quantum Geometry</i></a>. arXiv:2112.13401</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Partial</div>
+<p>A microwave measurement found a stiffness much larger than Fermi-liquid theory gives and comparable to geometric predictions.</p>
+<div class="src">Tanaka, Wang, Dinh et al. (2025). <a href="https://arxiv.org/abs/2406.13740" target="_blank" rel="noopener"><i>Superfluid Stiffness and Flat-Band Superconductivity in Magic-Angle Graphene Probed by cQED</i></a>. arXiv:2406.13740</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The experiments agree with geometric estimates in magnitude but do not isolate the geometric term. The formula relies on mean-field theory and on assumptions about the pairing.</p>
+<p class="note"><span class="lbl">What would move it</span> A measurement in which geometry is varied while dispersion stays fixed would separate the two contributions.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The theory is in place and the magnitude looks right. What is missing is an experiment that varies geometry on its own.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Vary geometry at fixed dispersion</h3><span class=kind>Experiment</span></div>
+<p>Use displacement field or strain in moire devices to change the quantum metric while tracking bandwidth, and follow the stiffness.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2406.13740" target="_blank" rel="noopener">Stiffness of magic-angle graphene</a> (2025); <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener">Flat-band superfluidity</a> (2015)</div>
+</li>
+<li>
+<div class="dhead"><h3>Beyond mean field</h3><span class=kind>Theory</span></div>
+<p>Compute the stiffness of flat-band models with exact methods at finite temperature and compare the transition with the geometric estimate.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener">Flat-band superfluidity</a> (2015)</div>
+</li>
+<li>
+<div class="dhead"><h3>Screen bulk compounds with flat bands</h3><span class=kind>Computation</span></div>
+<p>Add a quantum-metric estimate to high-throughput screening and report where the geometric term would dominate.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener">Flat-band superfluidity</a> (2015); <a href="https://arxiv.org/abs/2512.16945" target="_blank" rel="noopener">Predicted kagome superconductors found</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../material-families/magic-angle-graphene.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Magic-angle graphene</span><small>Material families</small></a></li>
+<li><a href="../limits-and-no-gos/phase-stiffness-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Phase-stiffness limit</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../limits-and-no-gos/no-universal-tc-bound.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg><span>Universal bound on \(T_c\)</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../pairing-and-phases/superconductivity-near-fqah.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Superconductivity near fractional Chern states</span><small>Pairing &amp; phases</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Peotta, Törmä (2015). <a href="https://arxiv.org/abs/1506.02815" target="_blank" rel="noopener"><i>Superfluidity in topologically nontrivial flat bands</i></a>. Nature Communications 6, 8944 (2015) · arXiv:1506.02815</li>
+<li>Tian, Che, Xu et al. (2021). <a href="https://arxiv.org/abs/2112.13401" target="_blank" rel="noopener"><i>Evidence for Flat Band Dirac Superconductor Originating from Quantum Geometry</i></a>. arXiv:2112.13401</li>
+<li>Tanaka, Wang, Dinh et al. (2025). <a href="https://arxiv.org/abs/2406.13740" target="_blank" rel="noopener"><i>Superfluid Stiffness and Flat-Band Superconductivity in Magic-Angle Graphene Probed by cQED</i></a>. arXiv:2406.13740</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

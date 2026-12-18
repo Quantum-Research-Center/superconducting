@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josephson effect · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=josephson-effect">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Josephson effect</h1>
+<p class="claim">A supercurrent tunnels between superconductors, driven by the difference of their phases.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Josephson predicted that pairs can tunnel coherently through a thin barrier. The effect makes the phase of the condensate measurable, and it underlies magnetometers, the voltage standard and superconducting qubits. It also gives the cleanest tests of pairing symmetry.</p></section>
+<section id="context"><h2>Context</h2>
+<p>In 1960 Ivar Giaever measured the energy gap by letting single electrons tunnel from a superconductor through a thin oxide. Pairs were expected to tunnel far more rarely, since two electrons would have to cross together. In 1962 Brian Josephson, then a graduate student in Cambridge, calculated that they cross as easily as single electrons, because the pair moves coherently.</p>
+<p>The prediction was surprising in a second way. A current should flow with no voltage at all, set only by the difference of phase between the two sides. Bardeen at first disputed it. Anderson and Rowell reported the effect at Bell Laboratories in 1963, and Josephson shared the 1973 Nobel Prize.</p>
+<p>The effect turned the phase from an abstract quantity into something an ammeter can read. It links voltage to frequency through fundamental constants alone, which is why it defines the practical volt. In a small junction the phase becomes a quantum variable with discrete energy levels, the basis of superconducting qubits.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[I = I_c\sin\varphi\]The dc effect: a current up to \(I_c\) flows with no voltage.</div>
+<div>\[\frac{d\varphi}{dt} = \frac{2eV}{\hbar}\]The ac effect: a constant voltage makes the current oscillate at \(f = 2eV/h\), about \(483.6\) MHz per microvolt.</div>
+<div>\[U(\varphi) = -E_J\left(\cos\varphi + \frac{I}{I_c}\varphi\right), \qquad E_J = \frac{\hbar I_c}{2e}\]With a bias current \(I\), the phase behaves like a particle in this tilted periodic potential. The 1985 experiment observed it tunnelling out of a well.</div>
+</div>
+<dl class="defs">
+<dt>\(\varphi\)</dt><dd>gauge-invariant phase difference across the junction</dd>
+<dt>\(I_c\)</dt><dd>critical current of the junction</dd>
+<dt>\(V\)</dt><dd>voltage across the junction</dd>
+<dt>\(E_J\)</dt><dd>Josephson energy</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>The current depends on the phase difference and oscillates at a frequency fixed by voltage and fundamental constants. The phase of a junction behaves as a single quantum variable, shown by macroscopic quantum tunnelling in 1985. That experiment is part of the work recognized by the 2025 Nobel Prize in Physics.</p>
+<blockquote>Josephson (1962) predicts the effect. Devoret, Martinis and Clarke (1985) measure tunnelling of the junction phase.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1962</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Josephson predicted dc and ac supercurrents through a tunnel barrier.</p>
+<div class="src">Josephson (1962). <a href="https://doi.org/10.1016/0031-9163(62)91369-0" target="_blank" rel="noopener"><i>Possible new effects in superconductive tunnelling</i></a>. Physics Letters 1, 251-253 (1962)</div>
+</div></li>
+<li>
+<div class="yr">1985</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Escape from the zero-voltage state at low temperature followed quantum tunnelling, showing that the junction phase is a quantum variable.</p>
+<div class="src">Devoret, Martinis, Clarke (1985). <a href="https://doi.org/10.1103/PhysRevLett.55.1908" target="_blank" rel="noopener"><i>Measurements of Macroscopic Quantum Tunneling out of the Zero-Voltage State of a Current-Biased Josephson Junction</i></a>. Physical Review Letters 55, 1908-1911 (1985)</div>
+</div></li>
+<li>
+<div class="yr">1993</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Junctions between YBCO and lead turned the effect into a test of pairing symmetry.</p>
+<div class="src">Wollman, Van Harlingen, Lee et al. (1993). <a href="https://doi.org/10.1103/PhysRevLett.71.2134" target="_blank" rel="noopener"><i>Experimental determination of the superconducting pairing state in YBCO from the phase coherence of YBCO-Pb dc SQUIDs</i></a>. Physical Review Letters 71, 2134-2137 (1993)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Junctions with an unusual barrier were found to pass more supercurrent one way than the other without a magnetic field.</p>
+<div class="src">Wu, Wang, Xu et al. (2022). <a href="https://arxiv.org/abs/2103.15809" target="_blank" rel="noopener"><i>Realization of the field-free Josephson Diode</i></a>. Nature 604, 653-656 (2022) · arXiv:2103.15809</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> The physics is established. Open work concerns junctions with correlated or topological barriers and the materials loss that limits qubits.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The effect is established. Directions concern what junctions can reveal about pairing and how materials limit devices.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Phase-sensitive tests for new superconductors</h3><span class=kind>Experiment</span></div>
+<p>Build junctions between a conventional superconductor and strained nickelate films to test the sign structure of the gap, as was done for the cuprates.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.71.2134" target="_blank" rel="noopener">YBCO-Pb dc SQUIDs</a> (1993); <a href="https://arxiv.org/abs/2305.09586" target="_blank" rel="noopener">\(\ce{La3Ni2O7}\) near 80 K</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Higher harmonics in real junctions</h3><span class=kind>Theory</span></div>
+<p>Determine how much second-harmonic current realistic barriers carry and how this affects rectification and qubit spectra.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1016/0031-9163(62)91369-0" target="_blank" rel="noopener">Josephson effect</a> (1962); <a href="https://arxiv.org/abs/2103.15809" target="_blank" rel="noopener">Field-free Josephson diode</a> (2022)</div>
+</li>
+<li>
+<div class="dhead"><h3>Loss from the materials side</h3><span class=kind>Computation</span></div>
+<p>Combine defect calculations with measured qubit loss to rank which interface defects matter most.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevLett.55.1908" target="_blank" rel="noopener">Macroscopic quantum tunnelling</a> (1985)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../pairing-and-phases/diode-effect.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Superconducting diode effect</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../pairing-and-phases/d-wave-cuprates.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>\(d\)-wave pairing in cuprates</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../pairing-and-phases/majorana-devices.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Majorana modes in devices</span><small>Pairing &amp; phases</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Josephson (1962). <a href="https://doi.org/10.1016/0031-9163(62)91369-0" target="_blank" rel="noopener"><i>Possible new effects in superconductive tunnelling</i></a>. Physics Letters 1, 251-253 (1962)</li>
+<li>Devoret, Martinis, Clarke (1985). <a href="https://doi.org/10.1103/PhysRevLett.55.1908" target="_blank" rel="noopener"><i>Measurements of Macroscopic Quantum Tunneling out of the Zero-Voltage State of a Current-Biased Josephson Junction</i></a>. Physical Review Letters 55, 1908-1911 (1985)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

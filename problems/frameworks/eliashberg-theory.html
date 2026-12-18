@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliashberg theory · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=eliashberg-theory">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Eliashberg theory</h1>
+<p class="claim">Retarded electron-phonon pairing is described quantitatively by the Eliashberg equations and the Allen-Dynes formula.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">BCS theory treats the attraction as instantaneous, while phonons act with a delay. Eliashberg theory keeps the delay and takes the measured or computed phonon spectrum as input. It is the workhorse for predicting critical temperatures in conventional superconductors, including the hydrides.</p></section>
+<section id="context"><h2>Context</h2>
+<p>BCS theory replaces the interaction between electrons by a constant. Real phonons respond slowly: an electron distorts the lattice and moves on, and a second electron is attracted to the distortion later. The delay lets the electrons avoid their Coulomb repulsion, and it matters most in metals such as lead where the coupling is strong.</p>
+<p>Arkady Migdal showed in 1958 that electrons and phonons in a normal metal can be treated accurately even at strong coupling, because ions move much more slowly than electrons. Gerasim Eliashberg extended the treatment to the superconducting state in 1960. Tunnelling experiments on lead in the following years then revealed the phonon spectrum in the structure of the gap, strong evidence that phonons do the pairing.</p>
+<p>The equations take one function from experiment or calculation, the spectral function \(\alpha^2F(\omega)\), and one number for the remaining repulsion, \(\mu^*\). This is the form in which almost every prediction for hydrides is made. Its weak points are the choice of \(\mu^*\) and the assumption that the lattice itself stays stable.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[\lambda = 2\int_0^\infty \frac{\alpha^2F(\omega)}{\omega}\,d\omega\]The dimensionless electron-phonon coupling. Values near \(0.4\) are weak, and some hydrides are calculated to exceed \(2\).</div>
+<div>\[k_BT_c = \frac{\hbar\omega_{\log}}{1.2}\exp\left[-\frac{1.04\,(1+\lambda)}{\lambda - \mu^*(1+0.62\,\lambda)}\right]\]The McMillan formula in the form given by Allen and Dynes, reliable for moderate coupling (\(\lambda\) up to about \(1.5\)).</div>
+<div>\[k_BT_c \to 0.183\,\hbar\sqrt{\lambda\langle\omega^2\rangle} \qquad (\lambda \to \infty,\ \mu^* = 0)\]The strong-coupling limit found by Allen and Dynes. It keeps growing with \(\lambda\), so the equations alone set no maximum \(T_c\).</div>
+</div>
+<dl class="defs">
+<dt>\(\alpha^2F(\omega)\)</dt><dd>phonon density of states weighted by the coupling to electrons</dd>
+<dt>\(\omega_{\log}\)</dt><dd>logarithmic average phonon frequency</dd>
+<dt>\(\langle\omega^2\rangle\)</dt><dd>average squared phonon frequency with the same weighting</dd>
+<dt>\(\mu^*\)</dt><dd>Coulomb pseudopotential, usually taken between \(0.1\) and \(0.15\)</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>The spectral function of the electron-phonon interaction, with a Coulomb pseudopotential, fixes the gap and critical temperature. McMillan gave a fit to numerical solutions and Allen and Dynes corrected it at strong coupling, where the critical temperature keeps rising with coupling.</p>
+<blockquote>McMillan (1968), Allen and Dynes (1975), and the comparison with data in Carbotte (1990).</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span></p>
+<ol class="traj">
+<li>
+<div class="yr">1957</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>BCS theory captured pairing with an instantaneous model interaction.</p>
+<div class="src">Bardeen, Cooper, Schrieffer (1957). <a href="https://doi.org/10.1103/PhysRev.108.1175" target="_blank" rel="noopener"><i>Theory of Superconductivity</i></a>. Physical Review 108, 1175-1204 (1957)</div>
+</div></li>
+<li>
+<div class="yr">1968</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>McMillan solved the strong-coupling equations numerically and summarized the result in a formula widely used since.</p>
+<div class="src">McMillan (1968). <a href="https://doi.org/10.1103/PhysRev.167.331" target="_blank" rel="noopener"><i>Transition Temperature of Strong-Coupled Superconductors</i></a>. Physical Review 167, 331-344 (1968)</div>
+</div></li>
+<li>
+<div class="yr">1975</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Allen and Dynes showed that the apparent maximum in McMillan&#x27;s formula was an artefact and that the critical temperature grows with coupling without saturating.</p>
+<div class="src">Allen, Dynes (1975). <a href="https://doi.org/10.1103/PhysRevB.12.905" target="_blank" rel="noopener"><i>Transition temperature of strong-coupled superconductors reanalyzed</i></a>. Physical Review B 12, 905-922 (1975)</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Setback · Partial</div>
+<p>Quantum Monte Carlo on the Holstein model suggested that the strong-coupling regime is cut off by instabilities that Eliashberg theory does not contain.</p>
+<div class="src">Esterlis, Kivelson, Scalapino (2018). <a href="https://arxiv.org/abs/1806.00488" target="_blank" rel="noopener"><i>A bound on superconducting \(T_c\)&#x27;s</i></a>. npj Quantum Materials 3.1 (2018): 59 · arXiv:1806.00488</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Real-frequency solutions extended the approach to superconductors driven by light.</p>
+<div class="src">Simon, Shi, Kogler et al. (2026). <a href="https://arxiv.org/abs/2603.18182" target="_blank" rel="noopener"><i>Ultrafast dynamics and light-induced superconductivity from first principles</i></a>. arXiv:2603.18182</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The theory neglects vertex corrections and assumes the lattice stays stable as coupling grows. Its validity at very large coupling is debated.</p>
+<p class="note"><span class="lbl">What would move it</span> Knowing exactly where the theory fails as coupling grows would tell whether predicted hydride temperatures can be trusted.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The formalism works for most conventional superconductors. The main open task is to map where it fails and to attach error bars to its predictions.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Map the breakdown at strong coupling</h3><span class=kind>Computation</span></div>
+<p>Compare Eliashberg results with sign-problem-free Monte Carlo for phonon models beyond Holstein, varying band filling and phonon dispersion, to locate the boundary of validity.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1806.00488" target="_blank" rel="noopener">A bound on phonon-mediated \(T_c\)</a> (2018); <a href="https://doi.org/10.1103/PhysRevB.12.905" target="_blank" rel="noopener">Allen-Dynes formula</a> (1975)</div>
+</li>
+<li>
+<div class="dhead"><h3>Uncertainty on predicted critical temperatures</h3><span class=kind>Computation</span></div>
+<p>Report the spread of predicted temperature from smearing, Coulomb pseudopotential and anharmonicity for a fixed set of hydrides, since these choices can shift results considerably.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1604.03525" target="_blank" rel="noopener">EPW code</a> (2016); <a href="https://arxiv.org/abs/2605.29985" target="_blank" rel="noopener">Failed \(\ce{LaSc2H24}\) syntheses</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Vertex corrections in hydrogen-rich metals</h3><span class=kind>Theory</span></div>
+<p>Estimate the leading neglected diagrams when phonon energies approach the electronic energy scale, and say whether they raise or lower the critical temperature.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/RevModPhys.62.1027" target="_blank" rel="noopener">Boson-exchange review</a> (1990); <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../frameworks/bcs-theory.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>BCS theory</span><small>Frameworks</small></a></li>
+<li><a href="../limits-and-no-gos/phonon-tc-bound.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Phonon bound on \(T_c\)</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../frameworks/superconducting-dft.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Superconducting density functional theory</span><small>Frameworks</small></a></li>
+<li><a href="../discovery-methods/electron-phonon-codes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>First-principles electron-phonon methods</span><small>Discovery methods</small></a></li>
+<li><a href="../material-families/h3s.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Hydrogen sulfide at 203 K</span><small>Material families</small></a></li>
+<li><a href="../material-families/lah10.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>\(\ce{LaH10}\) at 250 K</span><small>Material families</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>McMillan (1968). <a href="https://doi.org/10.1103/PhysRev.167.331" target="_blank" rel="noopener"><i>Transition Temperature of Strong-Coupled Superconductors</i></a>. Physical Review 167, 331-344 (1968)</li>
+<li>Allen, Dynes (1975). <a href="https://doi.org/10.1103/PhysRevB.12.905" target="_blank" rel="noopener"><i>Transition temperature of strong-coupled superconductors reanalyzed</i></a>. Physical Review B 12, 905-922 (1975)</li>
+<li>Carbotte (1990). <a href="https://doi.org/10.1103/RevModPhys.62.1027" target="_blank" rel="noopener"><i>Properties of boson-exchange superconductors</i></a>. Reviews of Modern Physics 62, 1027-1157 (1990)</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

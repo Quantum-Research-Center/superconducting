@@ -1,0 +1,3320 @@
+{
+ "london-electrodynamics": {
+  "overview": "In 1933 superconductors were found to expel magnetic fields, which zero resistance alone could not explain. Two years later Fritz and Heinz London proposed a second equation that ties the supercurrent to the magnetic field itself. The problem they solved is how to describe zero resistance and field expulsion together, without yet knowing what carries the current.",
+  "steps": [
+   {
+    "year": 1933,
+    "paper": null,
+    "ref": {
+     "title": "Über die Stromverteilung in einer supraleitenden Kugel",
+     "authors": "Becker, Heller, Sauter",
+     "year": 1933,
+     "venue": "Zeitschrift für Physik 85, 772-787 (1933)",
+     "url": "https://doi.org/10.1007/BF01330324"
+    },
+    "stage": "precursor",
+    "text": "Becker, Heller and Sauter worked out how current is distributed in a sphere of freely accelerating electrons. This is the perfect-conductor picture, in which a field already inside stays there.",
+    "status": null
+   },
+   {
+    "year": 1933,
+    "paper": null,
+    "ref": {
+     "title": "Ein neuer Effekt bei Eintritt der Supraleitfähigkeit",
+     "authors": "Meissner, Ochsenfeld",
+     "year": 1933,
+     "venue": "Die Naturwissenschaften 21, 787-788 (1933)",
+     "url": "https://doi.org/10.1007/BF01504252"
+    },
+    "stage": "precursor",
+    "text": "Meissner and Ochsenfeld found that a magnetic field is expelled when a metal becomes superconducting, which perfect conduction does not predict.",
+    "status": null
+   },
+   {
+    "year": 1935,
+    "paper": "london1935",
+    "ref": null,
+    "stage": "origin",
+    "text": "The London brothers proposed equations in which the supercurrent is set by the electromagnetic field, giving flux expulsion and a characteristic penetration depth.",
+    "status": "established"
+   },
+   {
+    "year": 1953,
+    "paper": null,
+    "ref": {
+     "title": "An experimental and theoretical study of the relation between magnetic field and current in a superconductor",
+     "authors": "Pippard",
+     "year": 1953,
+     "venue": "Proc. R. Soc. Lond. A 216, 547-568 (1953)",
+     "url": "https://doi.org/10.1098/rspa.1953.0040"
+    },
+    "stage": "development",
+    "text": "Pippard replaced the local relation with an average over a finite distance, which explained measured penetration depths in clean metals and introduced a coherence length.",
+    "status": "established"
+   },
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "evidence",
+    "text": "BCS theory derived the Meissner effect microscopically and recovered London behaviour in the appropriate limit.",
+    "status": "established"
+   },
+   {
+    "year": 1989,
+    "paper": "uemura1989",
+    "ref": null,
+    "stage": "current",
+    "text": "Penetration-depth measurements became a probe of unconventional superconductors, with muon spin relaxation used to compare superfluid density and critical temperature in cuprates.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Settled as phenomenology. Work continues on what sets the superfluid density it contains in correlated and flat-band materials.",
+  "context": [
+   "Superconductivity was discovered in Leiden in 1911, when Heike Kamerlingh Onnes found that the resistance of mercury vanishes near \\(4.2\\) K. For two decades it was taken to be perfect conduction and nothing more. Electrons that accelerate freely in an electric field would carry current without loss, and theories of the early 1930s worked out the consequences of that picture.",
+   "That picture makes a clear prediction about magnetic fields. Inside a perfect conductor the field cannot change, \\(\\partial \\mathbf{B}/\\partial t = 0\\), so the state of the sample depends on its history. In 1933 Walther Meissner and Robert Ochsenfeld tested this and found otherwise. Tin and lead cooled in a field pushed the field out as they became superconducting. The final state, \\(\\mathbf{B} = 0\\) in the bulk, is the same whichever way it is reached, so superconductivity is a true thermodynamic phase.",
+   "The London brothers, who had left Germany and were working in Oxford, published their equations in 1935. They kept the equation for lossless acceleration and added one that fixes the current by the field. The theory is phenomenological: it describes what the supercurrent does and leaves open why it exists. Fritz London suggested that the electrons share one rigid quantum state, an idea that BCS theory made precise in 1957.",
+   "The equations are local: the current at a point depends on the field at that point. This works well when the penetration depth \\(\\lambda\\) is much longer than the coherence length \\(\\xi\\), as in the cuprates and most alloys. In clean elemental metals the current responds to the field averaged over a region, which Pippard showed in 1953. London theory also takes the density of superconducting electrons as uniform, so it cannot describe the core of a vortex. Ginzburg-Landau theory removes that restriction."
+  ]
+ },
+ "ginzburg-landau-from-bcs": {
+  "overview": "Ginzburg-Landau theory describes superconductors with an order parameter that varies in space, and it is the working tool for vortices and devices. It was introduced as phenomenology and later connected to BCS theory. Modern work has turned that connection into a theorem.",
+  "context": [
+   "London theory treats the density of superconducting electrons as fixed, so it cannot describe a boundary between normal and superconducting regions. In 1950 Vitaly Ginzburg and Lev Landau removed that restriction. They introduced a complex order parameter \\(\\psi(\\mathbf{r})\\) and wrote the free energy as an expansion in it, using only symmetry and the assumption that \\(\\psi\\) is small near the transition.",
+   "The theory was phenomenological, and its coefficients had no microscopic meaning. Alexei Abrikosov used it to predict the vortex lattice of type-II superconductors, published in 1957. Two years later Lev Gor'kov showed that it follows from BCS theory near \\(T_c\\), with \\(\\psi\\) proportional to the gap and the charge equal to \\(2e\\).",
+   "Gor'kov's argument was a physicist's derivation. The question on this page is when the limit can be proved. The theorem takes fields that are weak and vary slowly, on a length much larger than the size of a pair, and shows that the minimum of the BCS energy is given by Ginzburg-Landau theory up to a controlled error."
+  ],
+  "equations": [
+   {
+    "tex": "F[\\psi,\\mathbf{A}] = \\int \\left[\\alpha|\\psi|^2 + \\frac{\\beta}{2}|\\psi|^4 + \\frac{1}{2m^*}\\left|\\left(-i\\hbar\\nabla - q\\mathbf{A}\\right)\\psi\\right|^2 + \\frac{|\\mathbf{B}|^2}{2\\mu_0}\\right] d^3r",
+    "text": "The free energy relative to the normal state. The coefficient \\(\\alpha\\) changes sign at \\(T_c\\), so a non-zero \\(\\psi\\) lowers the energy below it."
+   },
+   {
+    "tex": "\\xi = \\frac{\\hbar}{\\sqrt{2m^*|\\alpha|}}, \\qquad \\lambda = \\sqrt{\\frac{m^*\\beta}{\\mu_0 q^2|\\alpha|}}",
+    "text": "Two lengths follow: the order parameter recovers over \\(\\xi\\), and the magnetic field decays over \\(\\lambda\\)."
+   },
+   {
+    "tex": "\\kappa = \\frac{\\lambda}{\\xi}, \\qquad \\kappa > \\frac{1}{\\sqrt{2}} \\ \\text{for type II}",
+    "text": "Their ratio decides whether a field enters as vortices (type II) or is kept out until superconductivity fails (type I)."
+   }
+  ],
+  "symbols": [
+   [
+    "\\psi",
+    "order parameter; \\(|\\psi|^2\\) measures the density of pairs"
+   ],
+   [
+    "m^*,\\ q",
+    "effective mass and charge of a pair, with \\(|q| = 2e\\)"
+   ],
+   [
+    "\\mathbf{A}",
+    "vector potential, \\(\\mathbf{B} = \\nabla\\times\\mathbf{A}\\)"
+   ],
+   [
+    "\\alpha,\\ \\beta",
+    "coefficients, with \\(\\alpha \\propto T - T_c\\) and \\(\\beta > 0\\)"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS theory supplied the microscopic free energy from which a macroscopic theory can be derived.",
+    "status": null
+   },
+   {
+    "year": 1994,
+    "paper": "blatter1994",
+    "ref": null,
+    "stage": "development",
+    "text": "The phenomenological theory became the basis for describing vortex matter in high-temperature superconductors.",
+    "status": "established"
+   },
+   {
+    "year": 2023,
+    "paper": "deuchert2023",
+    "ref": null,
+    "stage": "current",
+    "text": "Deuchert, Hainzl and Maier derived the Ginzburg-Landau functional from the BCS functional with general external fields, extending earlier work on a homogeneous magnetic field.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Extending the theorem to unconventional pairing, to time dependence and to the many-body starting point would widen its reach."
+ },
+ "bcs-theory": {
+  "overview": "BCS theory explains superconductivity as the condensation of electron pairs. Once the pairs form a coherent state, breaking one costs a finite energy, and current flows without resistance. It remains the reference against which every other superconductor is described as conventional or not.",
+  "context": [
+   "By 1950 the main facts were known: zero resistance, flux expulsion, a sharp transition in the specific heat and hints of an energy gap. The isotope effect then showed that \\(T_c\\) depends on the mass of the ions, so lattice vibrations had to be involved. Many leading theorists had tried to explain superconductivity without success.",
+   "The difficulty was one of scale. The energy gained in the superconducting state is tiny compared with the Coulomb and kinetic energies of the electrons, and no expansion in a small attraction gives it. Leon Cooper found the way in during 1956: above a filled Fermi sea, two electrons bind however weak their attraction is. John Bardeen, Cooper and Robert Schrieffer built the state of all the electrons from such pairs the following year.",
+   "The result explained existing data and predicted new behaviour, such as the rise of the nuclear relaxation rate just below \\(T_c\\). It brought its authors the 1972 Nobel Prize. The theory assumes a normal state made of well-defined quasiparticles and a weak attraction. Where those assumptions fail, as in the cuprates, the paired state survives but the rest of the argument has to be replaced."
+  ],
+  "equations": [
+   {
+    "tex": "\\Delta_{\\mathbf{k}} = -\\sum_{\\mathbf{k}'} V_{\\mathbf{k}\\mathbf{k}'}\\,\\frac{\\Delta_{\\mathbf{k}'}}{2E_{\\mathbf{k}'}}\\tanh\\frac{E_{\\mathbf{k}'}}{2k_BT}, \\qquad E_{\\mathbf{k}} = \\sqrt{\\xi_{\\mathbf{k}}^2 + |\\Delta_{\\mathbf{k}}|^2}",
+    "text": "The gap equation. The gap must reproduce itself through the interaction, and \\(T_c\\) is the highest temperature with a non-zero solution."
+   },
+   {
+    "tex": "k_BT_c \\approx 1.13\\,\\hbar\\omega_D\\, e^{-1/N(0)V}",
+    "text": "For a constant weak attraction \\(V\\) below the phonon energy. The exponential has no expansion in powers of \\(V\\), which is why perturbation theory failed."
+   },
+   {
+    "tex": "\\frac{2\\Delta(0)}{k_BT_c} \\approx 3.53",
+    "text": "A universal ratio at weak coupling. Larger measured values signal strong coupling."
+   }
+  ],
+  "symbols": [
+   [
+    "\\Delta_{\\mathbf{k}}",
+    "energy gap at wavevector \\(\\mathbf{k}\\)"
+   ],
+   [
+    "\\xi_{\\mathbf{k}}",
+    "normal-state energy measured from the Fermi level"
+   ],
+   [
+    "V_{\\mathbf{k}\\mathbf{k}'}",
+    "pairing interaction, negative when attractive"
+   ],
+   [
+    "\\omega_D",
+    "Debye frequency, the scale of the phonons"
+   ],
+   [
+    "N(0)",
+    "density of states per spin at the Fermi level"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1950,
+    "paper": "maxwell1950",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The isotope effect in mercury pointed to the lattice as part of the mechanism.",
+    "status": null
+   },
+   {
+    "year": 1956,
+    "paper": "cooper1956",
+    "ref": null,
+    "stage": "origin",
+    "text": "Cooper showed that two electrons above a filled Fermi sea bind for an arbitrarily weak attraction.",
+    "status": "established"
+   },
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "development",
+    "text": "Bardeen, Cooper and Schrieffer wrote down the many-body ground state and derived the gap, thermodynamics and electrodynamics.",
+    "status": "established"
+   },
+   {
+    "year": 1990,
+    "paper": "carbotte1990",
+    "ref": null,
+    "stage": "current",
+    "text": "Carbotte's review compared boson-exchange theory with data across many conventional metals, showing where the weak-coupling form holds and where strong-coupling corrections are needed.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Settled for conventional superconductors. The live question is how far the paired-state description carries over when the normal state is not a Fermi liquid."
+ },
+ "eliashberg-theory": {
+  "overview": "BCS theory treats the attraction as instantaneous, while phonons act with a delay. Eliashberg theory keeps the delay and takes the measured or computed phonon spectrum as input. It is the workhorse for predicting critical temperatures in conventional superconductors, including the hydrides.",
+  "context": [
+   "BCS theory replaces the interaction between electrons by a constant. Real phonons respond slowly: an electron distorts the lattice and moves on, and a second electron is attracted to the distortion later. The delay lets the electrons avoid their Coulomb repulsion, and it matters most in metals such as lead where the coupling is strong.",
+   "Arkady Migdal showed in 1958 that electrons and phonons in a normal metal can be treated accurately even at strong coupling, because ions move much more slowly than electrons. Gerasim Eliashberg extended the treatment to the superconducting state in 1960. Tunnelling experiments on lead in the following years then revealed the phonon spectrum in the structure of the gap, strong evidence that phonons do the pairing.",
+   "The equations take one function from experiment or calculation, the spectral function \\(\\alpha^2F(\\omega)\\), and one number for the remaining repulsion, \\(\\mu^*\\). This is the form in which almost every prediction for hydrides is made. Its weak points are the choice of \\(\\mu^*\\) and the assumption that the lattice itself stays stable."
+  ],
+  "equations": [
+   {
+    "tex": "\\lambda = 2\\int_0^\\infty \\frac{\\alpha^2F(\\omega)}{\\omega}\\,d\\omega",
+    "text": "The dimensionless electron-phonon coupling. Values near \\(0.4\\) are weak, and some hydrides are calculated to exceed \\(2\\)."
+   },
+   {
+    "tex": "k_BT_c = \\frac{\\hbar\\omega_{\\log}}{1.2}\\exp\\left[-\\frac{1.04\\,(1+\\lambda)}{\\lambda - \\mu^*(1+0.62\\,\\lambda)}\\right]",
+    "text": "The McMillan formula in the form given by Allen and Dynes, reliable for moderate coupling (\\(\\lambda\\) up to about \\(1.5\\))."
+   },
+   {
+    "tex": "k_BT_c \\to 0.183\\,\\hbar\\sqrt{\\lambda\\langle\\omega^2\\rangle} \\qquad (\\lambda \\to \\infty,\\ \\mu^* = 0)",
+    "text": "The strong-coupling limit found by Allen and Dynes. It keeps growing with \\(\\lambda\\), so the equations alone set no maximum \\(T_c\\)."
+   }
+  ],
+  "symbols": [
+   [
+    "\\alpha^2F(\\omega)",
+    "phonon density of states weighted by the coupling to electrons"
+   ],
+   [
+    "\\omega_{\\log}",
+    "logarithmic average phonon frequency"
+   ],
+   [
+    "\\langle\\omega^2\\rangle",
+    "average squared phonon frequency with the same weighting"
+   ],
+   [
+    "\\mu^*",
+    "Coulomb pseudopotential, usually taken between \\(0.1\\) and \\(0.15\\)"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS theory captured pairing with an instantaneous model interaction.",
+    "status": null
+   },
+   {
+    "year": 1968,
+    "paper": "mcmillan1968",
+    "ref": null,
+    "stage": "origin",
+    "text": "McMillan solved the strong-coupling equations numerically and summarized the result in a formula widely used since.",
+    "status": "established"
+   },
+   {
+    "year": 1975,
+    "paper": "allendynes1975",
+    "ref": null,
+    "stage": "development",
+    "text": "Allen and Dynes showed that the apparent maximum in McMillan's formula was an artefact and that the critical temperature grows with coupling without saturating.",
+    "status": "established"
+   },
+   {
+    "year": 2018,
+    "paper": "esterlis2018",
+    "ref": null,
+    "stage": "setback",
+    "text": "Quantum Monte Carlo on the Holstein model suggested that the strong-coupling regime is cut off by instabilities that Eliashberg theory does not contain.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "simon2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Real-frequency solutions extended the approach to superconductors driven by light.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Knowing exactly where the theory fails as coupling grows would tell whether predicted hydride temperatures can be trusted."
+ },
+ "anderson-higgs": {
+  "overview": "Breaking a continuous symmetry normally leaves a massless excitation. Superconductors avoid this because the phase couples to electromagnetism, and the result is the Meissner effect. Anderson pointed out that the argument applies to gauge theories in general, before it was used in the theory of the weak interaction.",
+  "context": [
+   "When a continuous symmetry is broken, theory predicts an excitation that costs no energy at long wavelength. A crystal has sound waves for this reason. In the BCS state the phase of the condensate is the broken symmetry, so a superconductor seemed to need such a mode. None was seen, and early critics also asked whether the BCS account of the Meissner effect respected gauge invariance.",
+   "Work by Anderson, Nambu and others from 1958 resolved the puzzle. A change of phase moves charge, and moving charge is governed by the long-range Coulomb force. The would-be massless mode is raised to the plasma frequency. In 1963 Anderson pointed out that this is a general way for a gauge field to acquire mass.",
+   "Particle physicists faced the mirror image of the problem: gauge theories of the weak force needed massive carriers. Relativistic versions by Englert and Brout, by Higgs, and by Guralnik, Hagen and Kibble followed in 1964. The remaining amplitude mode is the counterpart of the Higgs boson, and it has its own page on this map."
+  ],
+  "equations": [
+   {
+    "tex": "f = \\frac{\\rho_s}{2}\\left(\\nabla\\theta - \\frac{q}{\\hbar}\\mathbf{A}\\right)^2 + \\frac{|\\nabla\\times\\mathbf{A}|^2}{2\\mu_0}",
+    "text": "Energy density of a condensate with a fixed amplitude. Phase and vector potential appear only in this gauge-invariant combination."
+   },
+   {
+    "tex": "\\mathbf{A}' = \\mathbf{A} - \\frac{\\hbar}{q}\\nabla\\theta \\quad\\Rightarrow\\quad f = \\frac{|\\mathbf{A}'|^2}{2\\mu_0\\lambda^2} + \\frac{|\\nabla\\times\\mathbf{A}'|^2}{2\\mu_0}, \\qquad \\frac{1}{\\lambda^2} = \\frac{\\mu_0 q^2\\rho_s}{\\hbar^2}",
+    "text": "The phase disappears into the vector potential, which gains a term quadratic in itself. That is a mass, and it gives the Meissner effect."
+   },
+   {
+    "tex": "\\omega^2 = \\omega_p^2 + c^2k^2, \\qquad \\omega_p = \\frac{c}{\\lambda}",
+    "text": "Electromagnetic waves inside the superconductor have a minimum frequency. This simple form assumes all carriers are in the condensate."
+   }
+  ],
+  "symbols": [
+   [
+    "\\theta",
+    "phase of the condensate"
+   ],
+   [
+    "\\rho_s",
+    "phase stiffness, the energy cost of twisting the phase"
+   ],
+   [
+    "q",
+    "charge of a pair, with \\(|q| = 2e\\)"
+   ],
+   [
+    "\\omega_p",
+    "plasma frequency"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS theory described the condensate but left open how gauge invariance is respected.",
+    "status": null
+   },
+   {
+    "year": 1963,
+    "paper": "anderson1963",
+    "ref": null,
+    "stage": "origin",
+    "text": "Anderson showed that the phase mode of a charged superconductor merges with the plasmon, leaving no massless excitation.",
+    "status": "established"
+   },
+   {
+    "year": 2013,
+    "paper": "matsunaga2013",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Terahertz pulses excited the remaining amplitude mode directly in NbTiN.",
+    "status": "established"
+   },
+   {
+    "year": 2020,
+    "paper": "shimano2020",
+    "ref": null,
+    "stage": "current",
+    "text": "The amplitude mode is now studied as a spectroscopic probe in conventional and unconventional superconductors.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The mechanism is settled. What remains is to use the associated collective modes as probes."
+ },
+ "josephson-effect": {
+  "overview": "Josephson predicted that pairs can tunnel coherently through a thin barrier. The effect makes the phase of the condensate measurable, and it underlies magnetometers, the voltage standard and superconducting qubits. It also gives the cleanest tests of pairing symmetry.",
+  "context": [
+   "In 1960 Ivar Giaever measured the energy gap by letting single electrons tunnel from a superconductor through a thin oxide. Pairs were expected to tunnel far more rarely, since two electrons would have to cross together. In 1962 Brian Josephson, then a graduate student in Cambridge, calculated that they cross as easily as single electrons, because the pair moves coherently.",
+   "The prediction was surprising in a second way. A current should flow with no voltage at all, set only by the difference of phase between the two sides. Bardeen at first disputed it. Anderson and Rowell reported the effect at Bell Laboratories in 1963, and Josephson shared the 1973 Nobel Prize.",
+   "The effect turned the phase from an abstract quantity into something an ammeter can read. It links voltage to frequency through fundamental constants alone, which is why it defines the practical volt. In a small junction the phase becomes a quantum variable with discrete energy levels, the basis of superconducting qubits."
+  ],
+  "equations": [
+   {
+    "tex": "I = I_c\\sin\\varphi",
+    "text": "The dc effect: a current up to \\(I_c\\) flows with no voltage."
+   },
+   {
+    "tex": "\\frac{d\\varphi}{dt} = \\frac{2eV}{\\hbar}",
+    "text": "The ac effect: a constant voltage makes the current oscillate at \\(f = 2eV/h\\), about \\(483.6\\) MHz per microvolt."
+   },
+   {
+    "tex": "U(\\varphi) = -E_J\\left(\\cos\\varphi + \\frac{I}{I_c}\\varphi\\right), \\qquad E_J = \\frac{\\hbar I_c}{2e}",
+    "text": "With a bias current \\(I\\), the phase behaves like a particle in this tilted periodic potential. The 1985 experiment observed it tunnelling out of a well."
+   }
+  ],
+  "symbols": [
+   [
+    "\\varphi",
+    "gauge-invariant phase difference across the junction"
+   ],
+   [
+    "I_c",
+    "critical current of the junction"
+   ],
+   [
+    "V",
+    "voltage across the junction"
+   ],
+   [
+    "E_J",
+    "Josephson energy"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1962,
+    "paper": "josephson1962",
+    "ref": null,
+    "stage": "origin",
+    "text": "Josephson predicted dc and ac supercurrents through a tunnel barrier.",
+    "status": "established"
+   },
+   {
+    "year": 1985,
+    "paper": "devoret1985",
+    "ref": null,
+    "stage": "development",
+    "text": "Escape from the zero-voltage state at low temperature followed quantum tunnelling, showing that the junction phase is a quantum variable.",
+    "status": "established"
+   },
+   {
+    "year": 1993,
+    "paper": "wollman1993",
+    "ref": null,
+    "stage": "development",
+    "text": "Junctions between YBCO and lead turned the effect into a test of pairing symmetry.",
+    "status": "established"
+   },
+   {
+    "year": 2022,
+    "paper": "wu2022",
+    "ref": null,
+    "stage": "current",
+    "text": "Junctions with an unusual barrier were found to pass more supercurrent one way than the other without a magnetic field.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The physics is established. Open work concerns junctions with correlated or topological barriers and the materials loss that limits qubits."
+ },
+ "spin-fluctuation-pairing": {
+  "overview": "Electrons repel, yet many superconductors appear to pair without help from phonons. Near a magnetic phase, spin fluctuations provide an interaction that is repulsive but structured in momentum, and a gap that changes sign can make use of it. This is the leading weak-coupling account of unconventional superconductivity.",
+  "context": [
+   "In a conventional superconductor magnetism is harmful. Magnetic impurities break pairs, and Berk and Schrieffer argued in 1966 that spin fluctuations suppress ordinary \\(s\\)-wave pairing in nearly ferromagnetic metals. The discovery of superfluid helium-3 in 1972 showed the other side: there, spin fluctuations help to bind pairs with non-zero angular momentum.",
+   "Heavy-fermion and organic superconductors, found around 1980, sat next to antiferromagnetic phases. In 1986 several groups showed that antiferromagnetic fluctuations favour \\(d\\)-wave pairing. This was shortly before the cuprates became the central case, and the later confirmation of \\(d\\)-wave symmetry in them is the best-known success of the idea.",
+   "The mechanism works through the sign of the gap. A repulsion that scatters pairs from one part of the Fermi surface to another lowers the energy if the gap has opposite signs at the two ends. The theory is under control when the repulsion is weak. The cuprates are not in that regime, which is why the status here is partial."
+  ],
+  "equations": [
+   {
+    "tex": "V(\\mathbf{q}) \\approx \\frac{3}{2}U^2\\chi(\\mathbf{q})",
+    "text": "Effective interaction between electrons in a singlet pair. It is repulsive everywhere and largest where the spin response \\(\\chi\\) peaks."
+   },
+   {
+    "tex": "\\Delta_{\\mathbf{k}} = -\\sum_{\\mathbf{k}'}V(\\mathbf{k}-\\mathbf{k}')\\,\\frac{\\Delta_{\\mathbf{k}'}}{2E_{\\mathbf{k}'}}\\tanh\\frac{E_{\\mathbf{k}'}}{2k_BT}",
+    "text": "The BCS gap equation with a positive \\(V\\). The minus sign can be satisfied only if \\(\\Delta\\) changes sign between points joined by strong scattering."
+   },
+   {
+    "tex": "\\Delta_{\\mathbf{k}} = \\frac{\\Delta_0}{2}\\left(\\cos k_xa - \\cos k_ya\\right), \\qquad \\Delta_{\\mathbf{k}+\\mathbf{Q}} = -\\Delta_{\\mathbf{k}}",
+    "text": "The \\(d\\)-wave gap does this for the antiferromagnetic wavevector \\(\\mathbf{Q} = (\\pi/a, \\pi/a)\\) of the copper-oxide plane."
+   }
+  ],
+  "symbols": [
+   [
+    "U",
+    "on-site repulsion between electrons"
+   ],
+   [
+    "\\chi(\\mathbf{q})",
+    "static spin susceptibility at wavevector \\(\\mathbf{q}\\)"
+   ],
+   [
+    "a",
+    "lattice constant of the square lattice"
+   ],
+   [
+    "E_{\\mathbf{k}}",
+    "quasiparticle energy in the superconducting state"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1965,
+    "paper": "kohn1965",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Kohn and Luttinger showed that repulsion alone can produce pairing at finite angular momentum.",
+    "status": null
+   },
+   {
+    "year": 1979,
+    "paper": "steglich1979",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Superconductivity in \\(\\ce{CeCu2Si2}\\) showed that strong magnetism and superconductivity can share the same electrons.",
+    "status": null
+   },
+   {
+    "year": 2000,
+    "paper": "tsuei2000",
+    "ref": null,
+    "stage": "evidence",
+    "text": "The \\(d\\)-wave symmetry established in cuprates matched what spin-fluctuation exchange predicts.",
+    "status": "partial"
+   },
+   {
+    "year": 2012,
+    "paper": "scalapino2012",
+    "ref": null,
+    "stage": "development",
+    "text": "Scalapino argued that a common spin-fluctuation interaction runs through cuprate, iron-based and heavy-fermion superconductors.",
+    "status": "partial"
+   },
+   {
+    "year": 2022,
+    "paper": "omahony2022",
+    "ref": null,
+    "stage": "current",
+    "text": "Atomic-scale measurements in Bi2212 supported pairing through superexchange, a strong-coupling relative of the same idea.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "A quantitative prediction of critical temperature that is confirmed in a new material would be the strongest support."
+ },
+ "doped-mott-insulator": {
+  "overview": "Band theory says the parent cuprates should be metals, but they insulate. Anderson took this as the starting point and asked how pairs could already exist in the insulator. The proposal shaped three decades of theory, though its central spin-liquid state has not been observed in the cuprates.",
+  "context": [
+   "Band theory says that a crystal with an odd number of electrons per cell is a metal. In 1937 de Boer and Verwey pointed out that nickel oxide and similar compounds are insulators, and Nevill Mott explained why: when electrons repel strongly on each atom, they lower their energy by staying put. The parent compounds of the cuprates are insulators of this kind.",
+   "The electrons that stay put still have spins, and these align antiferromagnetically through virtual hops. Within months of the cuprate discovery, Anderson suggested that quantum fluctuations might instead leave the spins in a liquid of singlet pairs. Doping would then free those pairs to carry current. The order is reversed compared with BCS theory, since the pairs exist before the metal does.",
+   "The undoped cuprates turned out to be antiferromagnets, not spin liquids. The idea survives as a description of the doped state, where antiferromagnetic order is gone but short-range singlets may remain. The model used to test it is the \\(t\\)-\\(J\\) model, which keeps only the hopping of holes and the coupling between spins."
+  ],
+  "equations": [
+   {
+    "tex": "H_{tJ} = -t\\sum_{\\langle ij\\rangle\\sigma}P\\left(c^\\dagger_{i\\sigma}c_{j\\sigma} + \\text{h.c.}\\right)P + J\\sum_{\\langle ij\\rangle}\\left(\\mathbf{S}_i\\cdot\\mathbf{S}_j - \\frac{n_in_j}{4}\\right)",
+    "text": "The \\(t\\)-\\(J\\) model. The projector \\(P\\) forbids two electrons on one site."
+   },
+   {
+    "tex": "J = \\frac{4t^2}{U}",
+    "text": "Superexchange, derived from the Hubbard model at large \\(U\\). Neighbouring antiparallel spins gain energy by a virtual hop that parallel spins cannot make."
+   },
+   {
+    "tex": "|s_{ij}\\rangle = \\frac{1}{\\sqrt{2}}\\left(|{\\uparrow_i\\downarrow_j}\\rangle - |{\\downarrow_i\\uparrow_j}\\rangle\\right)",
+    "text": "The singlet bond. A resonating-valence-bond state is a superposition of many ways of covering the lattice with such bonds."
+   }
+  ],
+  "symbols": [
+   [
+    "t",
+    "hopping amplitude between neighbouring sites"
+   ],
+   [
+    "J",
+    "exchange coupling between neighbouring spins"
+   ],
+   [
+    "c^\\dagger_{i\\sigma}",
+    "operator that creates an electron with spin \\(\\sigma\\) on site \\(i\\)"
+   ],
+   [
+    "\\mathbf{S}_i,\\ n_i",
+    "spin and electron number on site \\(i\\)"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1986,
+    "paper": "bednorz1986",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Superconductivity was discovered in a layered copper oxide close to an insulating phase.",
+    "status": null
+   },
+   {
+    "year": 1987,
+    "paper": "rvb1987",
+    "ref": null,
+    "stage": "origin",
+    "text": "Anderson proposed the resonating-valence-bond state as the parent of high-temperature superconductivity.",
+    "status": "conjectured"
+   },
+   {
+    "year": 1988,
+    "paper": "zhangrice1988",
+    "ref": null,
+    "stage": "development",
+    "text": "Zhang and Rice showed how a doped hole forms a singlet with a copper spin, giving an effective one-band model.",
+    "status": "partial"
+   },
+   {
+    "year": 2006,
+    "paper": "leenagaosawen2006",
+    "ref": null,
+    "stage": "development",
+    "text": "The review set out gauge-theory descriptions of the pseudogap and superconducting states.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "lu2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Larger numerical calculations found \\(d\\)-wave superconductivity in the hole-doped \\(t\\)-\\(J\\) model on wide cylinders.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Controlled numerics at realistic parameters, together with a sharp experimental signature of preformed singlets, would decide between this picture and its rivals."
+ },
+ "hubbard-as-cuprate-model": {
+  "overview": "The Hubbard model keeps only hopping and on-site repulsion. Whether that is enough to produce cuprate superconductivity has been asked since 1987. Recent calculations suggest that it is, provided the hopping includes a next-nearest-neighbour term.",
+  "context": [
+   "The Hubbard model was introduced in 1963, by John Hubbard and independently by others, to study magnetism in metals with narrow bands. It has only two ingredients: electrons hop between sites, and two electrons on the same site pay an energy \\(U\\). In one dimension it was solved exactly in 1968. In two dimensions no exact solution is known.",
+   "The copper-oxide plane involves copper and oxygen orbitals, so a one-band model is already a simplification. Zhang and Rice argued in 1988 that a doped hole binds to a copper spin and moves as a single object, which justifies it. Since then the model has been the standard place to ask whether repulsion alone gives high-temperature superconductivity.",
+   "The answer has been hard to obtain because several states lie extremely close in energy. Stripes, uniform superconductivity and their mixtures differ by a small fraction of \\(t\\) per site. Different methods gave conflicting results for years. Agreement between independent methods, now including a next-nearest-neighbour hopping, is what makes the recent results persuasive."
+  ],
+  "equations": [
+   {
+    "tex": "H = -t\\sum_{\\langle ij\\rangle\\sigma}\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\text{h.c.}\\right) - t'\\sum_{\\langle\\langle ij\\rangle\\rangle\\sigma}\\left(c^\\dagger_{i\\sigma}c_{j\\sigma}+\\text{h.c.}\\right) + U\\sum_i n_{i\\uparrow}n_{i\\downarrow}",
+    "text": "Hopping to nearest neighbours, hopping across the diagonal, and repulsion on each site."
+   },
+   {
+    "tex": "\\frac{U}{t}\\approx 8, \\qquad \\frac{t'}{t}\\approx -0.2",
+    "text": "Values often used for hole-doped cuprates. The pure model sets \\(t' = 0\\), and the difference decides whether superconductivity appears."
+   },
+   {
+    "tex": "\\Delta_d = \\frac{1}{\\sqrt{2}}\\left\\langle c_{i\\uparrow}c_{j\\downarrow} - c_{i\\downarrow}c_{j\\uparrow}\\right\\rangle",
+    "text": "The \\(d\\)-wave order parameter on a bond, with opposite sign on \\(x\\) and \\(y\\) bonds. Calculations ask whether it stays non-zero as the system size grows."
+   }
+  ],
+  "symbols": [
+   [
+    "t,\\ t'",
+    "nearest- and next-nearest-neighbour hopping"
+   ],
+   [
+    "U",
+    "on-site repulsion"
+   ],
+   [
+    "n_{i\\sigma}",
+    "number of electrons with spin \\(\\sigma\\) on site \\(i\\)"
+   ],
+   [
+    "\\langle ij\\rangle,\\ \\langle\\langle ij\\rangle\\rangle",
+    "nearest and next-nearest pairs of sites"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1988,
+    "paper": "zhangrice1988",
+    "ref": null,
+    "stage": "origin",
+    "text": "The reduction to one band motivated the Hubbard and \\(t\\)-\\(J\\) models as minimal descriptions of the copper-oxide plane.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2017,
+    "paper": "zheng2017",
+    "ref": null,
+    "stage": "development",
+    "text": "Four numerical approaches agreed on a stripe ground state at one-eighth doping without next-nearest hopping.",
+    "status": "partial"
+   },
+   {
+    "year": 2020,
+    "paper": "qin2020",
+    "ref": null,
+    "stage": "setback",
+    "text": "In the pure model near optimal doping, superconductivity was absent from the ground state.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "xu2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Adding next-nearest-neighbour hopping restored superconductivity, which coexists with partially filled stripes.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Independent confirmation with a different method, and an estimate of the critical temperature, would show whether the model is quantitatively adequate."
+ },
+ "superconducting-dft": {
+  "overview": "Most predictions of critical temperature contain one number, the Coulomb pseudopotential, chosen by hand. Superconducting density functional theory removes it by treating both interactions from first principles. It is one of the two main routes to parameter-free prediction for conventional superconductors.",
+  "context": [
+   "Density functional theory rests on a theorem proved by Hohenberg and Kohn in 1964: the ground-state properties of interacting electrons are determined by their density. It made accurate calculation for real materials possible. The ordinary electron density, however, does not show directly whether a metal superconducts.",
+   "In 1988 Oliveira, Gross and Kohn extended the theorem by adding a second density that is non-zero only in the paired state. Turning this into a working method took more than fifteen years, because the new functional had to include both phonons and the Coulomb repulsion. The 2005 papers gave the first practical versions and tested them on simple metals.",
+   "The attraction of the method is that nothing is fitted. Eliashberg calculations usually choose the Coulomb pseudopotential \\(\\mu^*\\) to suit the material, which weakens any claim to predict. Here the repulsion is calculated along with everything else. The price is that the quality of the result depends on an approximate functional."
+  ],
+  "equations": [
+   {
+    "tex": "n(\\mathbf{r}) = \\sum_\\sigma\\left\\langle\\hat\\psi^\\dagger_\\sigma(\\mathbf{r})\\hat\\psi_\\sigma(\\mathbf{r})\\right\\rangle, \\qquad \\chi(\\mathbf{r},\\mathbf{r}') = \\left\\langle\\hat\\psi_\\uparrow(\\mathbf{r})\\hat\\psi_\\downarrow(\\mathbf{r}')\\right\\rangle",
+    "text": "The electron density and the anomalous density. The second vanishes in the normal state. The full theory also uses the density of the nuclei."
+   },
+   {
+    "tex": "\\Delta_{n\\mathbf{k}} = -\\mathcal{Z}_{n\\mathbf{k}}\\,\\Delta_{n\\mathbf{k}} - \\frac{1}{2}\\sum_{n'\\mathbf{k}'}\\mathcal{K}_{n\\mathbf{k},n'\\mathbf{k}'}\\,\\frac{\\tanh\\left(E_{n'\\mathbf{k}'}/2k_BT\\right)}{E_{n'\\mathbf{k}'}}\\,\\Delta_{n'\\mathbf{k}'}",
+    "text": "A gap equation of BCS form, with kernels derived from the functional. The highest temperature with a non-zero solution is the predicted \\(T_c\\)."
+   }
+  ],
+  "symbols": [
+   [
+    "\\hat\\psi_\\sigma(\\mathbf{r})",
+    "operator that removes an electron with spin \\(\\sigma\\) at \\(\\mathbf{r}\\)"
+   ],
+   [
+    "n\\mathbf{k}",
+    "band index and wavevector"
+   ],
+   [
+    "\\mathcal{Z}",
+    "part of the kernel that renormalizes electrons through phonons"
+   ],
+   [
+    "\\mathcal{K}",
+    "pairing kernel with phonon and Coulomb parts"
+   ],
+   [
+    "E_{n\\mathbf{k}}",
+    "excitation energy, \\(\\sqrt{\\xi_{n\\mathbf{k}}^2+|\\Delta_{n\\mathbf{k}}|^2}\\)"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1975,
+    "paper": "allendynes1975",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Standard formulas left the Coulomb pseudopotential as an adjustable input.",
+    "status": null
+   },
+   {
+    "year": 2005,
+    "paper": "scdft2005",
+    "ref": null,
+    "stage": "origin",
+    "text": "Luders and colleagues set out the formalism and approximate functionals, with applications in a companion paper.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "sanna2024",
+    "ref": null,
+    "stage": "development",
+    "text": "Methods from this line of work were used to predict ambient-pressure hydride superconductors.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "sanna2026",
+    "ref": null,
+    "stage": "current",
+    "text": "The same tools were used to assess thermodynamically stable hydrides from a large database.",
+    "status": "established"
+   }
+  ],
+  "outlook": "A functional that treats magnetic fluctuations reliably would extend the approach beyond conventional superconductors."
+ },
+ "quantum-geometry-stiffness": {
+  "overview": "A flat band has slow electrons, and ordinary theory then predicts no supercurrent. The shape of the Bloch wavefunctions changes that answer, because pairs can move even when single electrons cannot. This makes flat bands a possible route to higher critical temperatures.",
+  "context": [
+   "Two conditions must hold for a supercurrent: electrons must pair, and the pairs must move together. BCS theory suggests that a flat band is ideal for the first, because a high density of states raises \\(T_c\\). For the second it looks hopeless. The usual stiffness is the carrier density divided by the mass, and in a flat band the mass is infinite.",
+   "The way out lies in the wavefunctions. If the states of a band change character from one wavevector to another, the interaction can move a pair even though a single electron is stuck. The size of this effect is set by the quantum metric, which measures how quickly the states change. Peotta and Torma derived the result in 2015.",
+   "Three years later magic-angle graphene supplied a superconductor with nearly flat bands, and the question became experimental. The stiffness is hard to measure in a sample a few atoms thick and a few micrometres wide. Recent microwave experiments manage it and find more stiffness than the band velocity can explain."
+  ],
+  "equations": [
+   {
+    "tex": "\\mathbf{j} = -D_s\\mathbf{A}, \\qquad D_s^{\\text{conv}} = \\frac{e^2n_s}{m^*}",
+    "text": "The superfluid weight and its conventional value for a parabolic band, which vanishes as \\(m^* \\to \\infty\\)."
+   },
+   {
+    "tex": "D_s^{\\text{geom}} \\propto \\frac{e^2}{\\hbar^2}\\,\\Delta\\int\\frac{d^2k}{(2\\pi)^2}\\,g_{ij}(\\mathbf{k}), \\qquad g_{ij} = \\text{Re}\\,\\langle\\partial_iu_{\\mathbf{k}}|\\left(1-|u_{\\mathbf{k}}\\rangle\\langle u_{\\mathbf{k}}|\\right)|\\partial_ju_{\\mathbf{k}}\\rangle",
+    "text": "The geometric part for an isolated flat band in mean-field theory. It grows with the gap, and the constant depends on filling."
+   },
+   {
+    "tex": "\\frac{1}{2\\pi}\\int d^2k\\ \\text{tr}\\,g(\\mathbf{k}) \\ \\ge\\ |C|",
+    "text": "A topological band has a minimum amount of quantum metric, so it has a minimum stiffness."
+   },
+   {
+    "tex": "k_BT_{\\text{BKT}} = \\frac{\\pi}{8}\\,\\frac{\\hbar^2}{e^2}\\,D_s(T_{\\text{BKT}})",
+    "text": "In two dimensions the stiffness sets the temperature at which resistance vanishes."
+   }
+  ],
+  "symbols": [
+   [
+    "D_s",
+    "superfluid weight, equal to \\(1/(\\mu_0\\lambda^2)\\) in a bulk material"
+   ],
+   [
+    "u_{\\mathbf{k}}",
+    "periodic part of the Bloch wavefunction"
+   ],
+   [
+    "g_{ij}",
+    "quantum metric, with \\(\\partial_i = \\partial/\\partial k_i\\)"
+   ],
+   [
+    "C",
+    "Chern number of the band"
+   ],
+   [
+    "T_{\\text{BKT}}",
+    "Berezinskii-Kosterlitz-Thouless transition temperature"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 2015,
+    "paper": "peotta2015",
+    "ref": null,
+    "stage": "origin",
+    "text": "Peotta and Torma derived the geometric contribution and bounded it by the Chern number.",
+    "status": "established"
+   },
+   {
+    "year": 2018,
+    "paper": "cao2018",
+    "ref": null,
+    "stage": "development",
+    "text": "Superconductivity in magic-angle graphene provided a real flat-band superconductor.",
+    "status": "partial"
+   },
+   {
+    "year": 2021,
+    "paper": "tian2021",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Transport in twisted bilayer graphene indicated a stiffness set by the gap rather than by the Fermi velocity.",
+    "status": "partial"
+   },
+   {
+    "year": 2025,
+    "paper": "tanaka2025",
+    "ref": null,
+    "stage": "current",
+    "text": "A microwave measurement found a stiffness much larger than Fermi-liquid theory gives and comparable to geometric predictions.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "A measurement in which geometry is varied while dispersion stays fixed would separate the two contributions."
+ },
+ "kohn-luttinger": {
+  "overview": "The result says that no Fermi liquid is stable down to zero temperature in the absence of symmetry breaking. It showed that pairing does not require an attractive force. Lattice versions are now applied to graphene multilayers and other systems with large Fermi-surface structure.",
+  "context": [
+   "After BCS theory, superconductivity seemed to need an attraction stronger than the Coulomb repulsion. Metals without one would stay normal down to absolute zero. Walter Kohn and Joaquin Luttinger showed in 1965 that this is wrong in principle: a Fermi sea with purely repulsive forces becomes unstable at some temperature.",
+   "The reason is the sharp edge of the Fermi sea. Electrons screen a charge, but they cannot respond smoothly at wavevectors near \\(2k_F\\), the diameter of the Fermi surface. The screened repulsion therefore oscillates with distance, and it is attractive in some shells. Two electrons with enough angular momentum can stay mostly in those shells.",
+   "The authors estimated that the effect in ordinary metals would appear only at temperatures far too low to observe. It became relevant when systems were found with strong repulsion and favourable band structure. Spin-fluctuation theory can be seen as its amplified form near magnetism, and low-density graphene multilayers are a current testing ground."
+  ],
+  "equations": [
+   {
+    "tex": "V(r) \\sim \\frac{\\cos(2k_Fr)}{r^3}",
+    "text": "Long-distance form of the screened interaction in three dimensions (Friedel oscillations). It alternates between repulsive and attractive."
+   },
+   {
+    "tex": "V_\\ell = \\frac{1}{2}\\int_{-1}^{1}V(\\cos\\theta)\\,P_\\ell(\\cos\\theta)\\,d(\\cos\\theta), \\qquad V_\\ell < 0 \\ \\text{for some large } \\ell",
+    "text": "Strength of the interaction in the channel with angular momentum \\(\\ell\\). One negative value is enough for pairing."
+   },
+   {
+    "tex": "k_BT_c \\sim E_F\\,\\exp\\left(-\\frac{1}{N(0)|V_\\ell|}\\right)",
+    "text": "The resulting transition temperature. Since \\(|V_\\ell|\\) is very small at large \\(\\ell\\), this is tiny in simple metals."
+   }
+  ],
+  "symbols": [
+   [
+    "k_F,\\ E_F",
+    "Fermi wavevector and Fermi energy"
+   ],
+   [
+    "\\ell",
+    "angular momentum of the pair; even for singlets, odd for triplets"
+   ],
+   [
+    "P_\\ell",
+    "Legendre polynomial"
+   ],
+   [
+    "\\theta",
+    "angle between incoming and outgoing momenta on the Fermi surface"
+   ],
+   [
+    "N(0)",
+    "density of states at the Fermi level"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS theory needed a net attraction, supplied by phonons.",
+    "status": null
+   },
+   {
+    "year": 1965,
+    "paper": "kohn1965",
+    "ref": null,
+    "stage": "origin",
+    "text": "Kohn and Luttinger found pairing from the screened repulsion itself.",
+    "status": "established"
+   },
+   {
+    "year": 2012,
+    "paper": "scalapino2012",
+    "ref": null,
+    "stage": "development",
+    "text": "Spin-fluctuation theory uses the same principle with a strongly enhanced magnetic response.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "han2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Superconductivity in rhombohedral graphene renewed interest in purely electronic pairing at low density.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The theorem-like statement is settled. Useful estimates of critical temperature in real low-density systems are what is missing."
+ },
+ "topological-superconductor-models": {
+  "overview": "In these models a single electron state is split between two distant places. Information stored in it is protected from local noise. The models define what experiments on nanowires, vortices and triplet superconductors are looking for.",
+  "context": [
+   "In 1937 Ettore Majorana showed that a particle can be its own antiparticle. Excitations of a superconductor are mixtures of electrons and holes, so one at exactly zero energy can have this property. In an ordinary superconductor spin gets in the way. If electrons of only one spin take part, isolated Majorana modes become possible.",
+   "Read and Green described such modes in vortices of a two-dimensional \\(p\\)-wave superconductor in 2000, and Kitaev gave the one-dimensional chain at about the same time. His aim was a quantum memory. Two distant Majorana modes share one electron state, and no local disturbance can read or change whether it is filled.",
+   "Natural spinless \\(p\\)-wave superconductors are rare or unknown. Fu and Kane showed in 2008 that an ordinary superconductor placed on a topological insulator gives the same physics. Proposals in 2010 replaced the topological insulator with a semiconductor nanowire in a magnetic field, the design that experiments have pursued most."
+  ],
+  "equations": [
+   {
+    "tex": "H = \\sum_j\\left[-w\\left(a_j^\\dagger a_{j+1} + \\text{h.c.}\\right) - \\mu\\left(a_j^\\dagger a_j - \\tfrac{1}{2}\\right) + \\left(\\Delta\\,a_ja_{j+1} + \\text{h.c.}\\right)\\right]",
+    "text": "Kitaev's chain: spinless electrons hop and pair between neighbouring sites."
+   },
+   {
+    "tex": "a_j = \\frac{1}{2}\\left(\\gamma_{2j-1} + i\\gamma_{2j}\\right), \\qquad \\gamma = \\gamma^\\dagger, \\quad \\gamma^2 = 1",
+    "text": "Each electron is split into two Majorana operators (for real \\(\\Delta\\)). In the topological phase neighbouring sites pair up and leave one unpaired at each end."
+   },
+   {
+    "tex": "|\\mu| < 2|w|, \\quad \\Delta \\neq 0",
+    "text": "The condition for the topological phase of a long chain."
+   },
+   {
+    "tex": "\\delta E \\propto e^{-L/\\ell_0}",
+    "text": "The two ground states differ in energy by an amount that falls exponentially with length. This is the source of the protection."
+   }
+  ],
+  "symbols": [
+   [
+    "a_j",
+    "operator that removes an electron from site \\(j\\)"
+   ],
+   [
+    "w,\\ \\mu",
+    "hopping amplitude and chemical potential"
+   ],
+   [
+    "\\Delta",
+    "pairing amplitude between neighbouring sites"
+   ],
+   [
+    "\\gamma",
+    "Majorana operator"
+   ],
+   [
+    "L,\\ \\ell_0",
+    "length of the chain and decay length of the end modes"
+   ]
+  ],
+  "steps": [
+   {
+    "year": 2001,
+    "paper": "kitaev2001",
+    "ref": null,
+    "stage": "origin",
+    "text": "Kitaev solved a one-dimensional chain with Majorana end modes.",
+    "status": "established"
+   },
+   {
+    "year": 2008,
+    "paper": "fukane2008",
+    "ref": null,
+    "stage": "development",
+    "text": "Fu and Kane proposed building the state from common ingredients using the proximity effect.",
+    "status": "established"
+   },
+   {
+    "year": 2012,
+    "paper": "mourik2012",
+    "ref": null,
+    "stage": "development",
+    "text": "Nanowire experiments began the search for the predicted end modes.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "microsoft2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Fermion-parity readout, the measurement needed to use the models, was demonstrated in an InAs-Al device, without proving that the state is topological.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The theory is complete at the level of models. The missing part is a realization accepted by the community."
+ },
+ "cuprate-family": {
+  "overview": "The cuprates were the first superconductors to work in liquid nitrogen. All share copper-oxide planes doped with charge carriers. They remain the family with the highest ambient-pressure critical temperatures and the central unsolved case in the field.",
+  "steps": [
+   {
+    "year": 1986,
+    "paper": "bednorz1986",
+    "ref": null,
+    "stage": "origin",
+    "text": "Bednorz and Muller reported a possible onset near 30 K in the Ba-La-Cu-O system.",
+    "status": "claimed"
+   },
+   {
+    "year": 1987,
+    "paper": "wu1987",
+    "ref": null,
+    "stage": "evidence",
+    "text": "YBCO reached 93 K, above the boiling point of nitrogen.",
+    "status": "established"
+   },
+   {
+    "year": 1993,
+    "paper": "schilling1993",
+    "ref": null,
+    "stage": "development",
+    "text": "Mercury-based cuprates passed 130 K, a record at ambient pressure for three decades.",
+    "status": "established"
+   },
+   {
+    "year": 1994,
+    "paper": "gao1994",
+    "ref": null,
+    "stage": "development",
+    "text": "High pressure raised the onset in the mercury family to 164 K.",
+    "status": "established"
+   },
+   {
+    "year": 2015,
+    "paper": "keimer2015",
+    "ref": null,
+    "stage": "current",
+    "text": "A review summarized a well-mapped phase diagram whose normal-state regions remain unexplained.",
+    "status": "established"
+   }
+  ],
+  "outlook": "A theory that predicts the critical temperature of a cuprate from its structure would mark real progress."
+ },
+ "hg1223-pressure-quench": {
+  "overview": "Pressure has long been known to raise the critical temperature of the mercury cuprates, but the gain was lost on decompression. The Houston group found conditions under which part of the gain survives. If others confirm it, this is the first rise in the ambient-pressure record since 1993.",
+  "steps": [
+   {
+    "year": 1993,
+    "paper": "schilling1993",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Mercury cuprates set the ambient-pressure record above 130 K.",
+    "status": null
+   },
+   {
+    "year": 1994,
+    "paper": "gao1994",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Under pressure the onset rose to 164 K, showing that the material had room to improve.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "deng2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Pressure quenching retained a 151 K transition at ambient pressure, reported in PNAS.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Replication by another group and a determination of the retained structure would move this node to established."
+ },
+ "iron-pnictides": {
+  "overview": "Iron was expected to destroy superconductivity because of its magnetism. The 2008 discovery showed otherwise and gave theorists a second family to compare with the cuprates. These materials are metals rather than Mott insulators in their parent state, which makes the comparison informative.",
+  "steps": [
+   {
+    "year": 1979,
+    "paper": "steglich1979",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Heavy-fermion superconductivity had shown that magnetic ions and pairing can coexist.",
+    "status": null
+   },
+   {
+    "year": 2008,
+    "paper": "kamihara2008",
+    "ref": null,
+    "stage": "origin",
+    "text": "Hosono's group reported 26 K in fluorine-doped \\(\\ce{LaOFeAs}\\).",
+    "status": "established"
+   },
+   {
+    "year": 2012,
+    "paper": "scalapino2012",
+    "ref": null,
+    "stage": "development",
+    "text": "The family was placed within the spin-fluctuation account of unconventional pairing.",
+    "status": "established"
+   },
+   {
+    "year": 2012,
+    "paper": "wang2012fese",
+    "ref": null,
+    "stage": "current",
+    "text": "Single-layer \\(\\ce{FeSe}\\) on \\(\\ce{SrTiO3}\\) showed signs of a much higher critical temperature than bulk material.",
+    "status": "established"
+   }
+  ],
+  "outlook": "A phase-sensitive measurement that works across several compounds would settle the gap structure."
+ },
+ "fese-on-srtio3": {
+  "overview": "The same material behaves very differently as a single layer on the right substrate. That points to the interface as a design parameter. Disagreement between spectroscopic and transport critical temperatures has kept the size of the effect open.",
+  "steps": [
+   {
+    "year": 2008,
+    "paper": "kamihara2008",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The discovery of iron-based superconductivity led to the study of the simpler compound \\(\\ce{FeSe}\\).",
+    "status": null
+   },
+   {
+    "year": 2012,
+    "paper": "wang2012fese",
+    "ref": null,
+    "stage": "origin",
+    "text": "A large gap in one-unit-cell films on \\(\\ce{SrTiO3}\\) suggested a critical temperature that could exceed 77 K.",
+    "status": "claimed"
+   },
+   {
+    "year": 2022,
+    "paper": "hofmann2022",
+    "ref": null,
+    "stage": "current",
+    "text": "Theory of bounds on critical temperature treats separation of pairing and coherence as a general issue, which is relevant to thin films of this kind.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Gap closing, zero resistance and diamagnetism measured on one sample would show how far apart pairing and coherence are."
+ },
+ "mgb2": {
+  "overview": "\\(\\ce{MgB2}\\) had been available as a chemical for decades before anyone cooled it. Its critical temperature showed that a simple compound could be an excellent conventional superconductor. It is now used in wires, and it calibrates first-principles methods.",
+  "steps": [
+   {
+    "year": 1968,
+    "paper": "mcmillan1968",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The strong-coupling formula was often read as implying a ceiling near 30 to 40 K for conventional superconductors.",
+    "status": null
+   },
+   {
+    "year": 2001,
+    "paper": "nagamatsu2001",
+    "ref": null,
+    "stage": "origin",
+    "text": "Akimitsu's group reported 39 K in \\(\\ce{MgB2}\\).",
+    "status": "established"
+   },
+   {
+    "year": 2005,
+    "paper": "scdft2005",
+    "ref": null,
+    "stage": "development",
+    "text": "Parameter-free density functional methods for superconductors were developed, and compounds like \\(\\ce{MgB2}\\) became standard tests.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "gao2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Surveys of computed superconductors now ask how far above \\(\\ce{MgB2}\\) a conventional ambient-pressure material can go.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The compound is understood. The question is whether better relatives exist."
+ },
+ "h3s": {
+  "overview": "Hydrogen sulfide was the first hydride to exceed the cuprate record. The result vindicated the idea that light atoms under pressure make strong conventional superconductors. It also established the cycle of prediction followed by synthesis that now drives the field.",
+  "steps": [
+   {
+    "year": 2004,
+    "paper": "ashcroft2004",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Ashcroft proposed hydrogen-rich compounds as chemically precompressed hydrogen.",
+    "status": null
+   },
+   {
+    "year": 2014,
+    "paper": "duan2014",
+    "ref": null,
+    "stage": "origin",
+    "text": "A structure search predicted a metallic hydrogen-sulfur compound with a very high critical temperature.",
+    "status": "claimed"
+   },
+   {
+    "year": 2015,
+    "paper": "drozdov2015",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Drozdov and colleagues measured 203 K in compressed hydrogen sulfide.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "tallon2024",
+    "ref": null,
+    "stage": "current",
+    "text": "A reanalysis concluded that flux-trapping data on \\(\\ce{H3S}\\) are consistent with superconductivity.",
+    "status": "established"
+   }
+  ],
+  "outlook": "More direct magnetic imaging at pressure would close the remaining dispute."
+ },
+ "lah10": {
+  "overview": "In \\(\\ce{LaH10}\\) the metal atom sits inside a cage of hydrogen. Theory predicted such clathrates before they were made. It holds the highest critical temperature that has been reproduced by more than one group.",
+  "steps": [
+   {
+    "year": 2017,
+    "paper": "liu2017",
+    "ref": null,
+    "stage": "origin",
+    "text": "Structure searches predicted near-room-temperature superconductivity in lanthanum and yttrium hydrides.",
+    "status": "claimed"
+   },
+   {
+    "year": 2019,
+    "paper": "somayazulu2019",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Resistance drops above 260 K were reported at megabar pressures.",
+    "status": "partial"
+   },
+   {
+    "year": 2019,
+    "paper": "drozdov2019",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Zero resistance near 250 K, an isotope effect and field dependence were measured near 170 GPa.",
+    "status": "established"
+   },
+   {
+    "year": 2020,
+    "paper": "errea2020",
+    "ref": null,
+    "stage": "current",
+    "text": "Calculations showed that quantum fluctuations make the cubic structure the true ground state with very strong coupling.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Lowering the pressure at which such cages survive is the main goal."
+ },
+ "lasc2h24": {
+  "overview": "This is the most serious current claim of superconductivity at room temperature, although at enormous pressure. It follows a specific prediction and reports several signatures. Independent synthesis has so far failed, so the claim stands unconfirmed.",
+  "steps": [
+   {
+    "year": 2024,
+    "paper": "he2024",
+    "ref": null,
+    "stage": "origin",
+    "text": "A structure search predicted \\(\\ce{LaSc2H24}\\) with a critical temperature above room temperature.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2025,
+    "paper": "song2025",
+    "ref": null,
+    "stage": "evidence",
+    "text": "A preprint reported transitions up to 298 K and a matching crystal structure.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "semenok2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Seven independent attempts did not produce the phase. The authors suggest that how the metal precursor is deposited may be decisive.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Success by a second group using the stated precursor, with magnetic evidence, would settle the matter."
+ },
+ "infinite-layer-nickelates": {
+  "overview": "Theorists had long asked whether nickel could replace copper. The 2019 films answered yes after years of failed attempts. Comparing the two families tests which features of the cuprates matter for pairing.",
+  "steps": [
+   {
+    "year": 1986,
+    "paper": "bednorz1986",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The cuprate discovery motivated the search for nickel analogues.",
+    "status": null
+   },
+   {
+    "year": 2019,
+    "paper": "li2019",
+    "ref": null,
+    "stage": "origin",
+    "text": "Superconductivity was found in \\(\\ce{Nd_{0.8}Sr_{0.2}NiO2}\\) films made by removing oxygen from a perovskite.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "chow2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Samarium-based films passed 35 K at ambient pressure.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Clean bulk crystals that superconduct would remove doubts about interface and disorder effects."
+ },
+ "bilayer-nickelate-pressure": {
+  "overview": "This was the second oxide family to superconduct above the boiling point of nitrogen. Its electron count and orbitals differ from those of the cuprates. That makes it an independent test of ideas about high-temperature pairing.",
+  "steps": [
+   {
+    "year": 2019,
+    "paper": "li2019",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Infinite-layer films had shown that nickelates can superconduct.",
+    "status": null
+   },
+   {
+    "year": 2023,
+    "paper": "sun2023",
+    "ref": null,
+    "stage": "origin",
+    "text": "A transition near 80 K was reported in crystals under pressure.",
+    "status": "claimed"
+   },
+   {
+    "year": 2024,
+    "paper": "zhangyn2024",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Zero resistance and strange-metal transport were observed under better pressure conditions.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "zhou2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Compressive strain in films replaced pressure and brought superconductivity to ambient conditions.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Gap symmetry under pressure is hard to measure, so films are likely to answer the question first."
+ },
+ "bilayer-nickelate-films": {
+  "overview": "Growing the material on a smaller substrate squeezes it in the plane. This brought nickelate superconductivity within reach of surface probes that cannot work under pressure. Onset temperatures have risen quickly since the first reports.",
+  "steps": [
+   {
+    "year": 2023,
+    "paper": "sun2023",
+    "ref": null,
+    "stage": "precursor",
+    "text": "High pressure revealed superconductivity in the bulk material.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "ko2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "Compressively strained films showed signatures of superconductivity at ambient pressure.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "zhou2025",
+    "ref": null,
+    "stage": "development",
+    "text": "An onset of 45 K was reported with a Meissner signal near 8.5 K.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "zhou2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Growth far from equilibrium raised the onset to about 63 K and zero resistance to about 37 K.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Closing the gap between onset and zero resistance would show the intrinsic critical temperature."
+ },
+ "bulk-nickelate-ambient": {
+  "overview": "Until this report nickelate superconductivity needed thin films or high pressure. A bulk crystal at ambient pressure would open the family to thermodynamic probes. The present evidence is a trace signal that the authors treat with caution.",
+  "steps": [
+   {
+    "year": 2019,
+    "paper": "li2019",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Infinite-layer films superconducted while matching bulk samples did not.",
+    "status": null
+   },
+   {
+    "year": 2024,
+    "paper": "chow2024",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Film critical temperatures rose above 35 K, sharpening the contrast with bulk.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "ahn2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Signatures of superconductivity appeared in bulk trilayer crystals near a metal-insulator boundary.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A sample with bulk volume fraction, or microscopy linking the signal to one phase, would resolve the ambiguity."
+ },
+ "magic-angle-graphene": {
+  "overview": "A single device can be tuned through a full phase diagram by voltage. That removes the need to grow a new crystal for each doping. The critical temperature is low in absolute terms but high for such a small carrier density.",
+  "steps": [
+   {
+    "year": 2018,
+    "paper": "cao2018",
+    "ref": null,
+    "stage": "origin",
+    "text": "Superconductivity appeared on both sides of a correlated insulator near the magic angle.",
+    "status": "established"
+   },
+   {
+    "year": 2021,
+    "paper": "tian2021",
+    "ref": null,
+    "stage": "development",
+    "text": "Transport indicated small pairs and a stiffness not set by band velocity.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "tanaka2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Microwave resonators measured a large stiffness with a power-law temperature dependence, pointing to an anisotropic gap.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Reproducible devices and a phase-sensitive probe are needed to identify the pairing state."
+ },
+ "twisted-wse2": {
+  "overview": "Twisted semiconductors are close to a textbook Hubbard model on a triangular lattice. Superconductivity there tests whether repulsion and magnetism are enough. Its position beside a magnetic phase resembles the cuprates and heavy-fermion metals.",
+  "steps": [
+   {
+    "year": 2018,
+    "paper": "cao2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Magic-angle graphene had been the only robust moire superconductor.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "xia2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "Superconductivity appeared in a 3.65-degree device at half-filling.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "guo2025",
+    "ref": null,
+    "stage": "evidence",
+    "text": "A second group found superconductivity at 5 degrees beside a probable antiferromagnet.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "guo2025b",
+    "ref": null,
+    "stage": "current",
+    "text": "Intermediate angles connected the two phase diagrams.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Direct detection of the magnetic order and of the gap structure would test spin-fluctuation pairing in a tunable system."
+ },
+ "ute2": {
+  "overview": "Triplet superconductors pair electrons with parallel spins and can host topological surface states. \\(\\ce{UTe2}\\) survives magnetic fields that would destroy singlet pairs. Crystal quality has changed several early conclusions, so the pairing state is still being worked out.",
+  "steps": [
+   {
+    "year": 1979,
+    "paper": "steglich1979",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Heavy-fermion superconductors established that f electrons can pair.",
+    "status": null
+   },
+   {
+    "year": 2019,
+    "paper": "ran2019",
+    "ref": null,
+    "stage": "origin",
+    "text": "\\(\\ce{UTe2}\\) was reported as a non-unitary spin-triplet superconductor.",
+    "status": "claimed"
+   },
+   {
+    "year": 2022,
+    "paper": null,
+    "ref": {
+     "title": "Single-component superconducting state in \\(\\ce{UTe2}\\) at 2 K",
+     "authors": "Rosa, Weiland, Fender et al.",
+     "year": 2022,
+     "venue": "Communications Materials 3, 33 (2022) · arXiv:2110.06200",
+     "url": "https://arxiv.org/abs/2110.06200"
+    },
+    "stage": "setback",
+    "text": "Crystals with a critical temperature near 2 K showed a single transition, which weakens the case for two order parameters.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "wu2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A large diode effect near the metamagnetic transition was interpreted as finite-momentum triplet pairing.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Phase-sensitive measurements on high-quality crystals would fix the order parameter."
+ },
+ "sr2ruo4": {
+  "overview": "\\(\\ce{Sr2RuO4}\\) is among the cleanest unconventional superconductors, with a well-measured normal state. That should make it the easiest case to solve. Instead, careful experiments disagree on whether the order parameter has one component or two.",
+  "steps": [
+   {
+    "year": 1965,
+    "paper": "kohn1965",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Theory had shown that repulsion can pair electrons in unusual channels.",
+    "status": null
+   },
+   {
+    "year": 2019,
+    "paper": "pustogow2019",
+    "ref": null,
+    "stage": "setback",
+    "text": "The Knight shift was found to drop, contradicting earlier measurements and ruling out the leading chiral triplet state.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "mattoni2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Three kinds of shear strain changed the critical temperature by less than 10 mK per percent, consistent with one component.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A single experiment that measures time-reversal breaking and shear response on the same crystal would expose the conflict directly."
+ },
+ "kagome-superconductors": {
+  "overview": "The kagome lattice gives flat bands, Dirac points and van Hove singularities at once. The vanadium-based family showed that superconductivity can appear among them. It became a test ground for intertwined orders outside the oxides.",
+  "steps": [
+   {
+    "year": 2020,
+    "paper": "ortiz2020",
+    "ref": null,
+    "stage": "origin",
+    "text": "Superconductivity was reported in \\(\\ce{CsV3Sb5}\\) together with topological bands.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "ge2024",
+    "ref": null,
+    "stage": "development",
+    "text": "Ring devices showed unusual flux periods above the main transition.",
+    "status": "partial"
+   },
+   {
+    "year": 2025,
+    "paper": "mustaf2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Two kagome superconductors predicted by screening were confirmed in experiment.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Agreement among probes of time-reversal breaking on identical samples would clarify the charge order."
+ },
+ "phonon-tc-bound": {
+  "overview": "Stronger coupling should raise the critical temperature, yet no material runs away. The proposed explanation is that the lattice becomes unstable or the electrons form heavy polarons first. The bound turns this into a number that can be tested.",
+  "steps": [
+   {
+    "year": 1975,
+    "paper": "allendynes1975",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Within Eliashberg theory the critical temperature grows without limit as coupling increases.",
+    "status": null
+   },
+   {
+    "year": 2018,
+    "paper": "esterlis2018",
+    "ref": null,
+    "stage": "origin",
+    "text": "A bound was proposed from Monte Carlo results and data.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2022,
+    "paper": "hofmann2022",
+    "ref": null,
+    "stage": "setback",
+    "text": "Explicit models exceeded several heuristic bounds, including one based on phonon frequency, so the statement cannot be fully general.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2025,
+    "paper": "semenok2025",
+    "ref": null,
+    "stage": "current",
+    "text": "A separate argument from lattice instability also limits the coupling, to about 4.",
+    "status": "conjectured"
+   }
+  ],
+  "outlook": "A proof within a defined class of models, or a measured material above the line, would decide its standing."
+ },
+ "no-universal-tc-bound": {
+  "overview": "Rules of thumb say the critical temperature cannot exceed some fraction of a basic energy scale. If one were exact, it would cap the search for new superconductors. The counterexamples show that these rules describe typical behaviour and are not laws.",
+  "steps": [
+   {
+    "year": 1989,
+    "paper": "uemura1989",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Cuprate data suggested a link between critical temperature and superfluid density.",
+    "status": null
+   },
+   {
+    "year": 2018,
+    "paper": "esterlis2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "A bound in terms of phonon energy was proposed.",
+    "status": null
+   },
+   {
+    "year": 2022,
+    "paper": "hofmann2022",
+    "ref": null,
+    "stage": "origin",
+    "text": "Explicit models violated bounds based on each of three common scales.",
+    "status": "refuted"
+   },
+   {
+    "year": 2025,
+    "paper": "trachenko2025",
+    "ref": null,
+    "stage": "current",
+    "text": "New proposals turned to fundamental constants for a limit of a different kind.",
+    "status": "refuted"
+   }
+  ],
+  "outlook": "Finding the property shared by the counterexamples could suggest real materials."
+ },
+ "fundamental-constants-bound": {
+  "overview": "Atoms cannot vibrate arbitrarily fast, because bond strength and nuclear mass come from fundamental constants. Hydrogen gives the highest frequency. The argument explains why room temperature is neither excluded nor easy.",
+  "steps": [
+   {
+    "year": 1968,
+    "paper": "ashcroft1968",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Ashcroft argued that light ions make metallic hydrogen favourable.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "trachenko2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "A bound on phonon frequency was turned into a range for the maximum critical temperature.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "semenok2025",
+    "ref": null,
+    "stage": "current",
+    "text": "A lattice-instability argument reached a compatible view: only hydrogen compounds can reach room temperature through phonons.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A sharper prefactor would make the argument predictive rather than indicative."
+ },
+ "ambient-conventional-ceiling": {
+  "overview": "High-throughput calculations now cover enough metals to ask what is typical and what is extreme. The answer is that high frequency and strong coupling pull against each other. That trade-off, rather than a law, makes room temperature hard to reach without pressure.",
+  "steps": [
+   {
+    "year": 1968,
+    "paper": "mcmillan1968",
+    "ref": null,
+    "stage": "precursor",
+    "text": "McMillan's analysis first raised the question of a maximum critical temperature.",
+    "status": null
+   },
+   {
+    "year": 2024,
+    "paper": "cerqueira2024",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Screening of 200000 metals supplied broad statistics.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "gao2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "The trade-off was quantified and near-optimal compounds were named.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "sanna2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Among thermodynamically stable hydrides in one large database, the maximum predicted value was only 17 K.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Synthesis of a predicted high-temperature ambient hydride would test the upper end of the analysis."
+ },
+ "room-temperature-ambient": {
+  "overview": "This is the question the public associates with the field. Pressure has brought the critical temperature close to room temperature, and quenching has kept a little of the gain. The two goals, high temperature and low pressure, have not yet been met together.",
+  "steps": [
+   {
+    "year": 1968,
+    "paper": "ashcroft1968",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Metallic hydrogen was proposed as a high-temperature superconductor.",
+    "status": null
+   },
+   {
+    "year": 1993,
+    "paper": "schilling1993",
+    "ref": null,
+    "stage": "development",
+    "text": "Mercury cuprates passed 130 K without pressure.",
+    "status": "open"
+   },
+   {
+    "year": 2019,
+    "paper": "drozdov2019",
+    "ref": null,
+    "stage": "development",
+    "text": "\\(\\ce{LaH10}\\) reached about 250 K at megabar pressure.",
+    "status": "open"
+   },
+   {
+    "year": 2023,
+    "paper": "lee2023",
+    "ref": null,
+    "stage": "setback",
+    "text": "The LK-99 claim at ambient conditions was examined worldwide and not confirmed.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "deng2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Pressure quenching raised the ambient record to 151 K.",
+    "status": "open"
+   }
+  ],
+  "outlook": "Progress is likely to come from two directions: retaining high-pressure phases, and finding stronger electronic pairing."
+ },
+ "pauli-limit": {
+  "overview": "A field acts on electron spins as well as on their orbits. Opposite spins in a pair lose out when the field is strong enough to align them. Exceeding this limit has become the standard first sign that a superconductor is unusual.",
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS pairs have opposite spins, so the paired state cannot gain spin energy.",
+    "status": null
+   },
+   {
+    "year": 1962,
+    "paper": "clogston1962",
+    "ref": null,
+    "stage": "origin",
+    "text": "The limiting field was derived from the balance of condensation and spin energy.",
+    "status": "established"
+   },
+   {
+    "year": 1964,
+    "paper": "fulde1964",
+    "ref": null,
+    "stage": "development",
+    "text": "Pairs with finite momentum were shown to survive somewhat beyond the limit.",
+    "status": "established"
+   },
+   {
+    "year": 2016,
+    "paper": "xi2016",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Atomically thin \\(\\ce{NbSe2}\\) exceeded the limit because spins are locked out of the plane.",
+    "status": "established"
+   },
+   {
+    "year": 2019,
+    "paper": "ran2019",
+    "ref": null,
+    "stage": "current",
+    "text": "\\(\\ce{UTe2}\\) exceeded it by a wide margin, suggesting triplet pairing.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The limit is settled. Care is needed in applying it when spin-orbit or strong coupling changes the prefactor."
+ },
+ "mermin-wagner-escape": {
+  "overview": "The theorem seems to forbid superconducting films, which exist. The resolution is that zero resistance does not need true long-range order. Below a transition temperature vortices are bound in pairs and current flows without loss at small drive.",
+  "steps": [
+   {
+    "year": 1967,
+    "paper": "hohenberg1967",
+    "ref": null,
+    "stage": "origin",
+    "text": "Hohenberg proved that long-range order is absent at finite temperature in low dimensions.",
+    "status": "refuted"
+   },
+   {
+    "year": 1973,
+    "paper": "kt1973",
+    "ref": null,
+    "stage": "development",
+    "text": "Kosterlitz and Thouless found a transition without long-range order, driven by topological defects.",
+    "status": "refuted"
+   },
+   {
+    "year": 2025,
+    "paper": "zhou2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Ultrathin nickelate films showed a resistive transition consistent with vortex unbinding near 9 K, far below the onset.",
+    "status": "refuted"
+   }
+  ],
+  "outlook": "The theorem is settled. Its practical form, how far below pairing the vortex transition lies, sets the usefulness of thin superconductors."
+ },
+ "phase-stiffness-limit": {
+  "overview": "Superconductivity needs pairs and also needs the pairs to agree on a phase. In ordinary metals the second condition is automatic. In dilute superconductors it can be the bottleneck, so strong pairing alone does not guarantee a high critical temperature.",
+  "steps": [
+   {
+    "year": 1989,
+    "paper": "uemura1989",
+    "ref": null,
+    "stage": "origin",
+    "text": "Muon experiments revealed a linear relation in underdoped cuprates.",
+    "status": "partial"
+   },
+   {
+    "year": 1995,
+    "paper": "emery1995",
+    "ref": null,
+    "stage": "development",
+    "text": "A theory of phase fluctuations gave an upper estimate of the critical temperature from the stiffness.",
+    "status": "partial"
+   },
+   {
+    "year": 2016,
+    "paper": "bozovic2016",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Many overdoped LSCO films showed a small superfluid density that tracks the critical temperature.",
+    "status": "partial"
+   },
+   {
+    "year": 2022,
+    "paper": "hofmann2022",
+    "ref": null,
+    "stage": "current",
+    "text": "Models showed that the zero-temperature stiffness is not a strict bound.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Measuring stiffness near the transition in clean overdoped crystals would separate intrinsic physics from disorder."
+ },
+ "anderson-theorem": {
+  "overview": "Many useful superconductors are dirty alloys, and this result explains why they work. It also provides a diagnostic. When a small amount of harmless disorder suppresses superconductivity, the gap probably changes sign.",
+  "steps": [
+   {
+    "year": 1957,
+    "paper": "bcs1957",
+    "ref": null,
+    "stage": "precursor",
+    "text": "BCS theory was written for momentum eigenstates of a clean crystal.",
+    "status": null
+   },
+   {
+    "year": 1959,
+    "paper": "anderson1959",
+    "ref": null,
+    "stage": "origin",
+    "text": "Anderson reformulated pairing in terms of time-reversed eigenstates of the disordered system.",
+    "status": "established"
+   },
+   {
+    "year": 2000,
+    "paper": "tsuei2000",
+    "ref": null,
+    "stage": "development",
+    "text": "The fragility of \\(d\\)-wave pairing to disorder became part of the evidence on pairing symmetry.",
+    "status": "established"
+   },
+   {
+    "year": 2016,
+    "paper": "bozovic2016",
+    "ref": null,
+    "stage": "current",
+    "text": "Disorder remains central to the argument over superfluid density in overdoped cuprates.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The weak-disorder statement is settled. Strongly disordered films near the insulating state remain an active subject."
+ },
+ "hubbard-nnn-absence": {
+  "overview": "The simplest version of the Hubbard model was expected to explain the cuprates. Careful calculations say that it does not superconduct where it should. The lesson is that small terms in the model decide between nearly equal phases.",
+  "steps": [
+   {
+    "year": 1987,
+    "paper": "rvb1987",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The pure model was proposed as containing the essential physics.",
+    "status": null
+   },
+   {
+    "year": 2017,
+    "paper": "zheng2017",
+    "ref": null,
+    "stage": "development",
+    "text": "Stripes were found to be the ground state at one-eighth doping.",
+    "status": "partial"
+   },
+   {
+    "year": 2020,
+    "paper": "qin2020",
+    "ref": null,
+    "stage": "origin",
+    "text": "Long-range pairing was shown to vanish in the pure model near optimal doping.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "xu2024",
+    "ref": null,
+    "stage": "current",
+    "text": "With next-nearest-neighbour hopping, superconductivity appeared on both doping sides.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Mapping the boundary as the extra hopping is turned on would show how delicate the superconductivity is."
+ },
+ "zero-bias-peak-not-proof": {
+  "overview": "The first evidence for Majorana modes was a peak at zero voltage. It is necessary in the ideal model but not sufficient in a real wire. Recognizing this changed the standards of the field and led to tests based on non-local transport and parity.",
+  "steps": [
+   {
+    "year": 2012,
+    "paper": "mourik2012",
+    "ref": null,
+    "stage": "origin",
+    "text": "Zero-bias peaks in InSb nanowires matched the expected Majorana signature.",
+    "status": "claimed"
+   },
+   {
+    "year": 2021,
+    "paper": "dassarma2021",
+    "ref": null,
+    "stage": "setback",
+    "text": "Simulations showed that disorder generates similar peaks in trivial wires.",
+    "status": "refuted"
+   },
+   {
+    "year": 2021,
+    "paper": "zhang2021zbp",
+    "ref": null,
+    "stage": "setback",
+    "text": "Large peaks near the quantized value were reanalysed with trivial explanations included.",
+    "status": "refuted"
+   },
+   {
+    "year": 2023,
+    "paper": "microsoft2023",
+    "ref": null,
+    "stage": "current",
+    "text": "Later work used a protocol that also requires non-local signals and a gap closing.",
+    "status": "refuted"
+   }
+  ],
+  "outlook": "The negative result stands. The task is to agree on evidence that would be sufficient."
+ },
+ "retracted-hydride-claims": {
+  "overview": "These papers reported room-temperature superconductivity at progressively lower pressure and received wide attention. Questions about data processing and failures to reproduce led to retraction. They do not bear on \\(\\ce{H3S}\\) or \\(\\ce{LaH10}\\), which were found by other groups.",
+  "steps": [
+   {
+    "year": 2015,
+    "paper": "drozdov2015",
+    "ref": null,
+    "stage": "precursor",
+    "text": "\\(\\ce{H3S}\\) had made high-temperature hydride superconductivity credible.",
+    "status": null
+   },
+   {
+    "year": 2020,
+    "paper": "snider2020",
+    "ref": null,
+    "stage": "origin",
+    "text": "Room-temperature superconductivity was claimed in a carbon-sulfur-hydrogen compound. The paper was retracted in 2022.",
+    "status": "claimed"
+   },
+   {
+    "year": 2023,
+    "paper": "dasenbrock2023",
+    "ref": null,
+    "stage": "development",
+    "text": "Near-ambient superconductivity was claimed in nitrogen-doped lutetium hydride. The paper was retracted later that year.",
+    "status": "claimed"
+   },
+   {
+    "year": 2023,
+    "paper": "ming2023",
+    "ref": null,
+    "stage": "setback",
+    "text": "An independent synthesis with the same structure showed no superconductivity.",
+    "status": "refuted"
+   }
+  ],
+  "outlook": "The scientific question is closed for these claims. The continuing issue is how to make such claims checkable from the start."
+ },
+ "lk99": {
+  "overview": "LK-99 was posted as a preprint and tested around the world within weeks. The signals proved real but had ordinary causes. The episode is now a standard example of how impurities can imitate superconductivity.",
+  "steps": [
+   {
+    "year": 2023,
+    "paper": "lee2023",
+    "ref": null,
+    "stage": "origin",
+    "text": "Two preprints claimed superconductivity above room temperature at ambient pressure.",
+    "status": "claimed"
+   },
+   {
+    "year": 2023,
+    "paper": "zhu2023",
+    "ref": null,
+    "stage": "setback",
+    "text": "The resistance anomaly was traced to copper sulfide.",
+    "status": "refuted"
+   },
+   {
+    "year": 2023,
+    "paper": "puphal2023",
+    "ref": null,
+    "stage": "current",
+    "text": "Single crystals without the impurity were insulating and showed no transition.",
+    "status": "refuted"
+   }
+  ],
+  "outlook": "The claim is closed. Flat bands in related compounds may still be of interest for other reasons."
+ },
+ "hydride-magnetic-evidence": {
+  "overview": "Zero resistance shows that current flows easily, while expulsion of magnetic field shows a thermodynamic phase. In high-pressure cells the second test is hard. Most specialists accept hydride superconductivity, but the dispute improved the measurements.",
+  "steps": [
+   {
+    "year": 2015,
+    "paper": "drozdov2015",
+    "ref": null,
+    "stage": "origin",
+    "text": "Magnetic signals accompanied the resistance drop in \\(\\ce{H3S}\\).",
+    "status": "partial"
+   },
+   {
+    "year": 2021,
+    "paper": "hirsch2021",
+    "ref": null,
+    "stage": "setback",
+    "text": "The published magnetic evidence was criticized and flux trapping was proposed as a test.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "tallon2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Flux-trapping data were reanalysed and found consistent with a superconducting thin disc.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Micrometre-scale imaging inside the cell, with open data, should end the argument."
+ },
+ "planckian-bound": {
+  "overview": "The time Planck's constant divided by thermal energy is the shortest natural timescale at a given temperature. Many strongly correlated metals seem to relax at about this rate. Whether this is a law or a coincidence of scales is not known.",
+  "steps": [
+   {
+    "year": 2004,
+    "paper": "homes2004",
+    "ref": null,
+    "stage": "precursor",
+    "text": "A scaling law between conductivity and superfluid density hinted at Planckian scattering at the transition.",
+    "status": null
+   },
+   {
+    "year": 2013,
+    "paper": "bruin2013",
+    "ref": null,
+    "stage": "origin",
+    "text": "Very different metals were shown to have similar scattering rates per kelvin.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2019,
+    "paper": "legros2019",
+    "ref": null,
+    "stage": "evidence",
+    "text": "A common slope per copper-oxide plane was found in overdoped cuprates.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2022,
+    "paper": "phillips2022",
+    "ref": null,
+    "stage": "current",
+    "text": "A review concluded that the phenomenon lacks an accepted microscopic explanation.",
+    "status": "conjectured"
+   }
+  ],
+  "outlook": "A precise definition of the rate, followed by a proof or a counterexample, is what the subject needs."
+ },
+ "vortex-motion-limit": {
+  "overview": "A high critical temperature is not enough for a wire or a magnet. The material must also hold its magnetic vortices in place. This is why some superconductors with lower critical temperature remain more useful than others with higher values.",
+  "steps": [
+   {
+    "year": 1986,
+    "paper": "bednorz1986",
+    "ref": null,
+    "stage": "precursor",
+    "text": "High-temperature superconductors turned out to have strongly fluctuating vortices.",
+    "status": null
+   },
+   {
+    "year": 1994,
+    "paper": "blatter1994",
+    "ref": null,
+    "stage": "origin",
+    "text": "A comprehensive theory of pinning, creep and melting was assembled.",
+    "status": "established"
+   },
+   {
+    "year": 2019,
+    "paper": "hahn2019",
+    "ref": null,
+    "stage": "current",
+    "text": "A small coil of high-temperature tape added enough field to a resistive magnet to reach 45.5 T.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Predicting pinning from microstructure would shorten conductor development."
+ },
+ "hydride-prediction": {
+  "overview": "For most of its history, superconductivity was found by chemists trying things. The hydrides changed that: theory named the compound and the pressure, and experiment followed. This is the clearest case of superconductors found by design.",
+  "steps": [
+   {
+    "year": 1968,
+    "paper": "ashcroft1968",
+    "ref": null,
+    "stage": "origin",
+    "text": "Metallic hydrogen was proposed as a high-temperature superconductor.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2004,
+    "paper": "ashcroft2004",
+    "ref": null,
+    "stage": "development",
+    "text": "The idea was extended to hydrides that need less pressure.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2014,
+    "paper": "duan2014",
+    "ref": null,
+    "stage": "development",
+    "text": "A structure search predicted a superconducting hydrogen-sulfur compound.",
+    "status": "claimed"
+   },
+   {
+    "year": 2015,
+    "paper": "drozdov2015",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Experiment found 203 K in compressed hydrogen sulfide.",
+    "status": "established"
+   },
+   {
+    "year": 2019,
+    "paper": "drozdov2019",
+    "ref": null,
+    "stage": "current",
+    "text": "\\(\\ce{LaH10}\\), also predicted in advance, superconducted at 250 K.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Repeating the success at low pressure would extend the method to useful materials."
+ },
+ "crystal-structure-search": {
+  "overview": "No critical temperature can be computed without knowing where the atoms are. At high pressure, experiments often cannot locate hydrogen, so theory has to. Structure search became the first step in nearly every hydride prediction.",
+  "steps": [
+   {
+    "year": 2010,
+    "paper": "calypso2010",
+    "ref": null,
+    "stage": "origin",
+    "text": "Particle-swarm optimization was applied to crystals with the CALYPSO method.",
+    "status": "established"
+   },
+   {
+    "year": 2011,
+    "paper": "airss2011",
+    "ref": null,
+    "stage": "origin",
+    "text": "Random structure searching was described as a simple and reliable alternative.",
+    "status": "established"
+   },
+   {
+    "year": 2014,
+    "paper": "duan2014",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Structure search led to the predicted hydrogen-sulfur superconductor.",
+    "status": "established"
+   },
+   {
+    "year": 2021,
+    "paper": "shipley2021",
+    "ref": null,
+    "stage": "current",
+    "text": "A high-throughput survey of binary hydrides found 36 dynamically stable candidates above 100 K.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Machine-learned potentials now make searches with more elements affordable, and free energy can be included."
+ },
+ "electron-phonon-codes": {
+  "overview": "Electron-phonon coupling must be sampled very finely near the Fermi surface. Interpolation solved a computational bottleneck and made routine calculations possible. The remaining errors come from physical approximations and inconsistent settings.",
+  "steps": [
+   {
+    "year": 1975,
+    "paper": "allendynes1975",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Allen and Dynes connected the phonon spectral function to the critical temperature.",
+    "status": null
+   },
+   {
+    "year": 2005,
+    "paper": "scdft2005",
+    "ref": null,
+    "stage": "development",
+    "text": "A density functional method removed the empirical Coulomb parameter.",
+    "status": "established"
+   },
+   {
+    "year": 2016,
+    "paper": "epw2016",
+    "ref": null,
+    "stage": "origin",
+    "text": "Version 4 of the EPW code offered interpolation and anisotropic Eliashberg solvers in one package.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "semenok2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A hydride study showed how strongly broadening choices can affect the predicted temperature.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Agreed convergence standards would make results from different groups comparable."
+ },
+ "quantum-nuclei": {
+  "overview": "Hydrogen is light enough that its zero-point motion competes with the energy differences between structures. Treating nuclei as fixed points can therefore give the wrong crystal. Correct treatment widens the stability range of useful phases.",
+  "steps": [
+   {
+    "year": 2017,
+    "paper": "liu2017",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Classical structure searches predicted the clathrate hydrides.",
+    "status": null
+   },
+   {
+    "year": 2020,
+    "paper": "errea2020",
+    "ref": null,
+    "stage": "origin",
+    "text": "Quantum fluctuations were shown to stabilize cubic \\(\\ce{LaH10}\\) over the experimental pressure range.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "trachenko2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Arguments on maximum phonon frequency renewed attention to anharmonic hydrogen motion.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Cheaper methods would allow quantum nuclei in searches from the start."
+ },
+ "ml-tc-from-composition": {
+  "overview": "Experimental databases hold decades of critical temperatures, and formulas are easy to learn from. The models capture known trends well. They have been less successful at pointing to new families, which is what matters for discovery.",
+  "steps": [
+   {
+    "year": 1994,
+    "paper": "gao1994",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Decades of measurements accumulated in experimental databases.",
+    "status": null
+   },
+   {
+    "year": 2018,
+    "paper": "stanev2018",
+    "ref": null,
+    "stage": "origin",
+    "text": "Classification and regression on SuperCon showed strong accuracy on held-out entries.",
+    "status": "established"
+   },
+   {
+    "year": 2023,
+    "paper": "pogue2023",
+    "ref": null,
+    "stage": "development",
+    "text": "Experimental feedback was added to composition-based models.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "han2025bench",
+    "ref": null,
+    "stage": "current",
+    "text": "A benchmark of predicted materials was proposed because comparisons between models were unreliable.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Tests that hold out whole families would show the real predictive power."
+ },
+ "eph-machine-learning": {
+  "overview": "Full electron-phonon calculations take too long to run on every known crystal. A model trained on thousands of them can rank the rest in hours. This has turned the search for conventional superconductors into a data problem.",
+  "steps": [
+   {
+    "year": 2018,
+    "paper": "stanev2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Composition-based models showed what could be learned from experimental data.",
+    "status": null
+   },
+   {
+    "year": 2022,
+    "paper": "choudhary2022",
+    "ref": null,
+    "stage": "origin",
+    "text": "A database of 1058 calculations showed the benefit of learning the Eliashberg function.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "gibson2024",
+    "ref": null,
+    "stage": "development",
+    "text": "BETE-NET reached errors near 2 K using physical constraints and few data.",
+    "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "cerqueira2024",
+    "ref": null,
+    "stage": "development",
+    "text": "A screen of about 200000 metals identified 545 compounds above 10 K.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "gao2025",
+    "ref": null,
+    "stage": "current",
+    "text": "The enlarged dataset was used to study the maximum critical temperature at ambient pressure.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Systematic experimental tests of predictions are needed to calibrate the models."
+ },
+ "mg2irh6": {
+  "overview": "The compound would keep a hydride's strong coupling without any applied pressure. It became a test case for whether prediction works away from the megabar range. The first synthesis came close but stopped one hydrogen short.",
+  "steps": [
+   {
+    "year": 2024,
+    "paper": "dolui2024",
+    "ref": null,
+    "stage": "origin",
+    "text": "A high-throughput study predicted 160 K in metastable \\(\\ce{Mg2IrH6}\\).",
+    "status": "claimed"
+   },
+   {
+    "year": 2024,
+    "paper": "sanna2024",
+    "ref": null,
+    "stage": "evidence",
+    "text": "A separate search predicted a family of related hydrides with 45 to 80 K.",
+    "status": "claimed"
+   },
+   {
+    "year": 2024,
+    "paper": "hansen2024",
+    "ref": null,
+    "stage": "setback",
+    "text": "Synthesis gave the stable hydride \\(\\ce{Mg2IrH5}\\) with the same metal framework.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "gao2025",
+    "ref": null,
+    "stage": "current",
+    "text": "A wide analysis placed compounds of this kind close to the practical ambient limit.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Inserting the missing hydrogen would test the prediction directly."
+ },
+ "stable-ambient-hydrides": {
+  "overview": "Many predicted hydrides have high critical temperatures but would decompose. This study asked what remains when stability is required first. The answer is sobering, and it provides targets that should exist.",
+  "steps": [
+   {
+    "year": 2024,
+    "paper": "sanna2024",
+    "ref": null,
+    "stage": "precursor",
+    "text": "A million-compound search had suggested stable hydrides with much higher temperatures.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "gao2025",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Independent analysis found that higher predicted temperature goes with lower stability.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "sanna2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Stable compounds in GNoME reached at most 17 K in careful calculations.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Making several of the 25 compounds would test the calculations at low cost."
+ },
+ "closed-loop-discovery": {
+  "overview": "A model that never sees its failures keeps making the same mistakes. Closing the loop lets each experiment improve the next guess. The study gave an early measured example of this for superconductors.",
+  "steps": [
+   {
+    "year": 2018,
+    "paper": "stanev2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Models were trained on historical data without feedback.",
+    "status": null
+   },
+   {
+    "year": 2023,
+    "paper": "pogue2023",
+    "ref": null,
+    "stage": "origin",
+    "text": "Four cycles of experiment and retraining more than doubled the success rate.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "li2026",
+    "ref": null,
+    "stage": "current",
+    "text": "An agent-guided workflow reported four newly synthesized superconductors.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Longer campaigns with automated synthesis would show whether improvement continues."
+ },
+ "generative-design": {
+  "overview": "Screening looks through known crystals, while generation creates new ones. The approach is fast and produces plausible structures. Its value for superconductivity depends on experiments that have barely begun.",
+  "steps": [
+   {
+    "year": 2022,
+    "paper": "choudhary2022",
+    "ref": null,
+    "stage": "precursor",
+    "text": "A database of computed superconductors provided training data.",
+    "status": null
+   },
+   {
+    "year": 2023,
+    "paper": "wines2023",
+    "ref": null,
+    "stage": "origin",
+    "text": "A crystal diffusion model generated candidates that were checked with density functional theory.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "han2025inv",
+    "ref": null,
+    "stage": "development",
+    "text": "InvDesFlow combined generation, prediction and first-principles checks.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "inacio2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A pre-registered audit argued that generation should be judged by physical tests and not by stability alone.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A generated material confirmed as a superconductor by several groups would validate the approach."
+ },
+ "ml-guided-kagome": {
+  "overview": "Predictions matter only when someone makes the compound. Here the full chain worked, from screening to heat-capacity evidence of bulk superconductivity. Such confirmed cases are still few.",
+  "steps": [
+   {
+    "year": 2020,
+    "paper": "ortiz2020",
+    "ref": null,
+    "stage": "precursor",
+    "text": "\\(\\ce{CsV3Sb5}\\) raised interest in kagome metals as superconductors.",
+    "status": null
+   },
+   {
+    "year": 2024,
+    "paper": "cerqueira2024",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Large-scale learned screening became available.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "mustaf2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "Two predicted kagome compounds were synthesized and found to superconduct below 1 K.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Independent confirmation and a record of failed predictions would give the success rate."
+ },
+ "agentic-discovery": {
+  "overview": "Prediction tools now give far more candidates than laboratories can test. The agent addresses the choice of what to make. Four confirmed compounds is a concrete result, though all are related alloys with ordinary critical temperatures.",
+  "steps": [
+   {
+    "year": 2023,
+    "paper": "pogue2023",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Closed-loop learning had shown the value of experimental feedback.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "li2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "An agent screened millions of crystals and guided four successful syntheses.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "inacio2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A separate study proposed pre-registered tests for superconductors suggested by AI.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A comparison with expert choice under equal conditions would isolate the benefit."
+ },
+ "unconventional-benchmark": {
+  "overview": "Fields improve when progress can be measured. Superconductor prediction lacks a shared test with real outcomes, so claims of accuracy are hard to compare. The gap is widest for unconventional materials, where the highest ambient temperatures are found.",
+  "steps": [
+   {
+    "year": 2018,
+    "paper": "stanev2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Accuracy was reported on random splits of one database.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "han2025bench",
+    "ref": null,
+    "stage": "origin",
+    "text": "A dataset of predicted high-temperature superconductors was offered as a benchmark.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "inacio2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A physics-based judge with answers fixed in advance was tested on six known materials.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A prospective benchmark, scored by later experiments, would be the fairest test."
+ },
+ "pressure-quench-method": {
+  "overview": "Diamond survives at ambient pressure although graphite is more stable, and the same idea might apply to superconductors. If high-pressure phases can be trapped, the long list of pressure-induced superconductors becomes a list of candidates. The method is young.",
+  "steps": [
+   {
+    "year": 2019,
+    "paper": "drozdov2019",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The highest critical temperatures were reached only under pressure.",
+    "status": null
+   },
+   {
+    "year": 2024,
+    "paper": "dolui2024",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Theory proposed reaching an ambient hydride by way of a high-pressure parent.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "deng2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The protocol retained 151 K superconductivity in Hg1223.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Application to a second family by a second group would show that the method is general."
+ },
+ "cold-atom-hubbard": {
+  "overview": "Atoms in a lattice of light obey the Hubbard model by construction. They can answer questions that computers cannot, if they are cold enough. Temperature has been the obstacle, and it has just fallen substantially.",
+  "steps": [
+   {
+    "year": 1988,
+    "paper": "zhangrice1988",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The one-band model gave simulators a clear target.",
+    "status": null
+   },
+   {
+    "year": 2017,
+    "paper": "mazurenko2017",
+    "ref": null,
+    "stage": "origin",
+    "text": "Long-range antiferromagnetic order was observed with single-site resolution.",
+    "status": "partial"
+   },
+   {
+    "year": 2025,
+    "paper": "xucold2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Temperature was reduced several-fold, including a route for doped systems.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Observation of \\(d\\)-wave pairing correlations in the doped repulsive model is the goal."
+ },
+ "quantum-computer-pairing": {
+  "overview": "Simulating superconductors is a frequently cited use for quantum computers. Pairing is hard to read out because it is not a simple density. This experiment showed that current hardware can prepare and measure such states.",
+  "steps": [
+   {
+    "year": 2017,
+    "paper": "mazurenko2017",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Analogue simulators had reached magnetic order.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "granet2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "Digital simulation on a trapped-ion device measured pairing in three Hubbard settings.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "xucold2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Analogue simulators reached much lower temperatures over the same period, setting a standard for comparison.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A calculation that classical methods cannot check, yet experiments can, would mark real advantage."
+ },
+ "d-wave-cuprates": {
+  "overview": "Measuring the size of a gap does not reveal its sign. Superconducting interference does, because the sign enters as a phase. These experiments ended a long dispute and remain the model for testing pairing symmetry elsewhere.",
+  "steps": [
+   {
+    "year": 1962,
+    "paper": "josephson1962",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The Josephson effect made the phase of a superconductor measurable.",
+    "status": null
+   },
+   {
+    "year": 1993,
+    "paper": "wollman1993",
+    "ref": null,
+    "stage": "origin",
+    "text": "Interference in YBCO-Pb devices indicated a sign change between the a and b axes.",
+    "status": "partial"
+   },
+   {
+    "year": 2000,
+    "paper": "tsuei2000",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Phase-sensitive experiments across several cuprates converged on \\(d\\)-wave symmetry.",
+    "status": "established"
+   },
+   {
+    "year": 2015,
+    "paper": "keimer2015",
+    "ref": null,
+    "stage": "current",
+    "text": "\\(d\\)-wave superconductivity is treated as a firmly established part of the phase diagram.",
+    "status": "established"
+   }
+  ],
+  "outlook": "The symmetry is settled. Applying the same tests to nickelates is the natural next use."
+ },
+ "cuprate-pairing-glue": {
+  "overview": "After almost forty years the mechanism remains the main open problem in the field. The candidates agree on many facts, which makes decisive tests rare. Quantitative comparisons at the atomic scale are now becoming possible.",
+  "steps": [
+   {
+    "year": 1987,
+    "paper": "rvb1987",
+    "ref": null,
+    "stage": "origin",
+    "text": "Anderson proposed superexchange as the source of pairing.",
+    "status": "open"
+   },
+   {
+    "year": 2012,
+    "paper": "scalapino2012",
+    "ref": null,
+    "stage": "development",
+    "text": "Spin-fluctuation exchange was presented as a mechanism common to several families.",
+    "status": "open"
+   },
+   {
+    "year": 2022,
+    "paper": "omahony2022",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Pair density was found to follow the charge-transfer gap in the way predicted for superexchange.",
+    "status": "open"
+   },
+   {
+    "year": 2024,
+    "paper": "xu2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Purely electronic models were shown to superconduct at relevant parameters, without phonons.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A quantitative prediction of critical temperature for a cuprate not used in fitting would be strong evidence."
+ },
+ "pseudogap": {
+  "overview": "The cuprates become strange before they become superconducting. States disappear near parts of the Fermi surface with no obvious transition. Understanding this normal state is widely seen as a condition for understanding the superconductivity.",
+  "steps": [
+   {
+    "year": 1995,
+    "paper": "emery1995",
+    "ref": null,
+    "stage": "origin",
+    "text": "Phase fluctuations offered one explanation: pairs exist before they become coherent.",
+    "status": "open"
+   },
+   {
+    "year": 2006,
+    "paper": "leenagaosawen2006",
+    "ref": null,
+    "stage": "development",
+    "text": "The doped Mott insulator view tied the pseudogap to singlet formation.",
+    "status": "open"
+   },
+   {
+    "year": 2016,
+    "paper": "hamidian2016",
+    "ref": null,
+    "stage": "development",
+    "text": "A pair density wave was imaged and proposed as a related state.",
+    "status": "open"
+   },
+   {
+    "year": 2019,
+    "paper": "proust2019",
+    "ref": null,
+    "stage": "current",
+    "text": "High-field data showed a drop in carrier density at the critical doping and signs of quantum criticality.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A probe that tracks a symmetry change across the onset temperature in several families would narrow the options."
+ },
+ "strange-metal": {
+  "overview": "In an ordinary metal, electrons behave as nearly independent particles and resistivity follows a simple law. Strange metals break that law. Their frequent appearance above unconventional superconductors suggests a common cause.",
+  "steps": [
+   {
+    "year": 2013,
+    "paper": "bruin2013",
+    "ref": null,
+    "stage": "origin",
+    "text": "\\(T\\)-linear metals were found to share a similar scattering rate.",
+    "status": "open"
+   },
+   {
+    "year": 2019,
+    "paper": "legros2019",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Overdoped cuprates showed the same slope per plane.",
+    "status": "open"
+   },
+   {
+    "year": 2022,
+    "paper": "phillips2022",
+    "ref": null,
+    "stage": "development",
+    "text": "A review examined theories without quasiparticles and found none complete.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "zhou2026",
+    "ref": null,
+    "stage": "current",
+    "text": "In nickelate films the resistivity exponent moved toward one as the critical temperature rose.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A model that yields linear resistivity and superconductivity from the same calculation would be a step change."
+ },
+ "stripes-vs-superconductivity": {
+  "overview": "Doped holes can gather into lines with antiferromagnetic regions between them. This arrangement uses the same electrons that could form pairs. Numerical work now shows that the two can live together, depending on small terms in the model.",
+  "steps": [
+   {
+    "year": 2011,
+    "paper": "fausti2011",
+    "ref": null,
+    "stage": "precursor",
+    "text": "In a stripe-ordered cuprate, light appeared to release suppressed superconductivity.",
+    "status": null
+   },
+   {
+    "year": 2017,
+    "paper": "zheng2017",
+    "ref": null,
+    "stage": "origin",
+    "text": "Filled stripes were identified as the ground state at one-eighth doping in the pure model.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "lu2024",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Wider \\(t\\)-\\(J\\) cylinders showed superconductivity overtaking charge order.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "xu2024",
+    "ref": null,
+    "stage": "current",
+    "text": "Coexistence with partially filled stripes was found when next-nearest hopping was included.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Convergence of several methods on one phase diagram would turn the coexistence into an established result."
+ },
+ "pair-density-wave": {
+  "overview": "In ordinary superconductors the condensate is uniform. A pair density wave oscillates in space without needing a magnetic field. It has been proposed as the parent of several puzzling orders in the cuprates.",
+  "steps": [
+   {
+    "year": 1964,
+    "paper": "fulde1964",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Finite-momentum pairing was first proposed for strong exchange fields.",
+    "status": null
+   },
+   {
+    "year": 2016,
+    "paper": "hamidian2016",
+    "ref": null,
+    "stage": "origin",
+    "text": "A modulated pair density was imaged in a cuprate.",
+    "status": "partial"
+   },
+   {
+    "year": 2020,
+    "paper": "agterberg2020",
+    "ref": null,
+    "stage": "current",
+    "text": "A review set out the theory, the candidate materials and the open questions.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Detecting the wave without a uniform condensate would prove that it can be primary."
+ },
+ "homes-scaling": {
+  "overview": "Scaling relations are valuable because they connect quantities across different materials. This one covers a wider range of doping than the earlier relation with superfluid density alone. A known explanation exists for dirty superconductors, but cuprates are not obviously dirty.",
+  "steps": [
+   {
+    "year": 1989,
+    "paper": "uemura1989",
+    "ref": null,
+    "stage": "precursor",
+    "text": "A simpler relation was found for underdoped cuprates.",
+    "status": null
+   },
+   {
+    "year": 2004,
+    "paper": "homes2004",
+    "ref": null,
+    "stage": "origin",
+    "text": "One line described cuprates of all dopings and several elemental superconductors.",
+    "status": "partial"
+   },
+   {
+    "year": 2016,
+    "paper": "bozovic2016",
+    "ref": null,
+    "stage": "current",
+    "text": "Detailed overdoped data added a regime where superfluid density falls faster than expected.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Data from nickelates would be a clean new test."
+ },
+ "chiral-graphene-superconductivity": {
+  "overview": "Chiral superconductors have pairs that circulate in one direction. They have been sought for decades because they could host Majorana modes. A simple stack of graphene layers, without any twist, now gives some of the most direct indications.",
+  "steps": [
+   {
+    "year": 1965,
+    "paper": "kohn1965",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Repulsive interactions were shown to allow pairing with angular momentum.",
+    "status": null
+   },
+   {
+    "year": 2018,
+    "paper": "cao2018",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Superconductivity in twisted graphene started the search in carbon layers.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "han2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "Hysteretic superconductivity was found within a polarized metal in five devices.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A thermodynamic or phase-sensitive measurement of the order parameter would confirm the state."
+ },
+ "superconductivity-near-fqah": {
+  "overview": "Fractional Hall states normally need large magnetic fields, which destroy superconductivity. Here both appear in one band at zero field. The combination is of interest for topological quantum computing, where the two states could be joined.",
+  "steps": [
+   {
+    "year": 2015,
+    "paper": "peotta2015",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Theory had shown that Chern bands support a finite superfluid stiffness.",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "xia2025",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Superconductivity had been found in the related material \\(\\ce{WSe2}\\).",
+    "status": null
+   },
+   {
+    "year": 2025,
+    "paper": "xu2025mote2",
+    "ref": null,
+    "stage": "origin",
+    "text": "Superconductivity was reported beside fractional quantum anomalous Hall states in twisted \\(\\ce{MoTe2}\\).",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Reproduction in other devices and a probe of the pairing state are the first requirements."
+ },
+ "charge-4e-superconductivity": {
+  "overview": "All confirmed superconductors use pairs of charge \\(2e\\). Theory allows states where pairs are incoherent but groups of pairs are ordered. The flux period reveals the charge of the carriers, and this experiment saw periods that suggest such groups.",
+  "steps": [
+   {
+    "year": 2020,
+    "paper": "agterberg2020",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Theory of pair density waves described how higher-charge order can survive after the pairs lose coherence.",
+    "status": null
+   },
+   {
+    "year": 2020,
+    "paper": "ortiz2020",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The kagome superconductor \\(\\ce{CsV3Sb5}\\) was discovered.",
+    "status": null
+   },
+   {
+    "year": 2024,
+    "paper": "ge2024",
+    "ref": null,
+    "stage": "origin",
+    "text": "Oscillations with \\(h/4e\\) and \\(h/6e\\) periods were reported in ring devices.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A Josephson or noise measurement that gives the carrier charge directly would test the claim."
+ },
+ "majorana-devices": {
+  "overview": "A protected qubit built from Majorana modes would need less error correction. Reaching it means first showing that the modes exist. The experiments have become more sophisticated, while agreement on what they prove is still lacking.",
+  "steps": [
+   {
+    "year": 2001,
+    "paper": "kitaev2001",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The theoretical model defined the target.",
+    "status": null
+   },
+   {
+    "year": 2012,
+    "paper": "mourik2012",
+    "ref": null,
+    "stage": "origin",
+    "text": "Zero-bias peaks were reported in nanowires.",
+    "status": "claimed"
+   },
+   {
+    "year": 2021,
+    "paper": "dassarma2021",
+    "ref": null,
+    "stage": "setback",
+    "text": "Disorder was shown to mimic the peaks.",
+    "status": "claimed"
+   },
+   {
+    "year": 2023,
+    "paper": "microsoft2023",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Devices passed a protocol combining local and non-local transport.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "microsoft2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Fermion parity was read out in a single shot.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "legg2025",
+    "ref": null,
+    "stage": "current",
+    "text": "A comment challenged the reliability of the protocol on which device selection was based.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "Demonstrating braiding-type operations with error rates that fall with length would be convincing."
+ },
+ "diode-effect": {
+  "overview": "A semiconductor diode loses energy even when it conducts. A superconducting diode could rectify without loss. The effect also serves as a probe, because it requires both inversion and time-reversal symmetry to be broken.",
+  "steps": [
+   {
+    "year": 1962,
+    "paper": "josephson1962",
+    "ref": null,
+    "stage": "precursor",
+    "text": "Standard junctions have the same critical current in both directions.",
+    "status": null
+   },
+   {
+    "year": 2020,
+    "paper": "ando2020",
+    "ref": null,
+    "stage": "origin",
+    "text": "A field-controlled diode effect was observed in an artificial superlattice.",
+    "status": "established"
+   },
+   {
+    "year": 2022,
+    "paper": "wu2022",
+    "ref": null,
+    "stage": "development",
+    "text": "A Josephson diode worked without magnetic field.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "wu2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A 33 percent efficiency was reported in \\(\\ce{UTe2}\\) at 33.6 T, the highest field so far.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Separating intrinsic from vortex-driven behaviour is needed before the effect is used as evidence for exotic pairing."
+ },
+ "light-induced-superconductivity": {
+  "overview": "Light usually heats a superconductor and destroys it. In these experiments a pulse tuned to lattice vibrations seems to help pairing. If the interpretation holds, superconductivity can be supported out of equilibrium well above its usual temperature.",
+  "steps": [
+   {
+    "year": 2011,
+    "paper": "fausti2011",
+    "ref": null,
+    "stage": "origin",
+    "text": "A striped cuprate showed superconducting-like response after a pulse.",
+    "status": "claimed"
+   },
+   {
+    "year": 2016,
+    "paper": "mitrano2016",
+    "ref": null,
+    "stage": "development",
+    "text": "\\(\\ce{K3C60}\\) showed a similar response at high temperature.",
+    "status": "partial"
+   },
+   {
+    "year": 2024,
+    "paper": "fava2024",
+    "ref": null,
+    "stage": "evidence",
+    "text": "A magnetic signal consistent with flux expulsion was detected in driven YBCO.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "simon2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Calculations reproduced pump-probe data in conventional superconductors and found enhancement in \\(\\ce{K3C60}\\).",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Longer-lived states that allow transport measurement would resolve the main doubts."
+ },
+ "higgs-amplitude-mode": {
+  "overview": "An order parameter can vary in phase or in amplitude. The phase mode is pushed to high energy by electromagnetism, while the amplitude mode stays near the gap. It was hard to see because it carries no charge.",
+  "steps": [
+   {
+    "year": 1963,
+    "paper": "anderson1963",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The fate of the phase mode in charged superconductors was explained.",
+    "status": null
+   },
+   {
+    "year": 2013,
+    "paper": "matsunaga2013",
+    "ref": null,
+    "stage": "origin",
+    "text": "Oscillations at the expected frequency were observed after a terahertz pulse.",
+    "status": "established"
+   },
+   {
+    "year": 2020,
+    "paper": "shimano2020",
+    "ref": null,
+    "stage": "current",
+    "text": "A review described the mode as a tool to study conventional and unconventional superconductors.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Clear separation from pair-breaking signals would make the mode a reliable probe of gap symmetry."
+ },
+ "ising-pairing": {
+  "overview": "A singlet superconductor should die in a moderate magnetic field. One layer of \\(\\ce{NbSe2}\\) does not, because its crystal structure fixes the direction of spins. The finding opened the use of spin-orbit coupling as a design tool in two-dimensional superconductors.",
+  "steps": [
+   {
+    "year": 1962,
+    "paper": "clogston1962",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The Pauli limit set the expected critical field.",
+    "status": null
+   },
+   {
+    "year": 2016,
+    "paper": "xi2016",
+    "ref": null,
+    "stage": "origin",
+    "text": "Critical fields far above this limit were measured in atomically thin \\(\\ce{NbSe2}\\).",
+    "status": "established"
+   },
+   {
+    "year": 2022,
+    "paper": "wu2022",
+    "ref": null,
+    "stage": "current",
+    "text": "\\(\\ce{NbSe2}\\) layers became components of junctions with unusual properties.",
+    "status": "established"
+   }
+  ],
+  "outlook": "Measuring the triplet component would connect this state to topological superconductivity."
+ },
+ "finite-momentum-pairing": {
+  "overview": "When a field splits spin-up and spin-down Fermi surfaces, pairs can match by taking up momentum. The order parameter then varies in space. The idea applies to layered metals, cold atoms and dense matter, but clear sightings are rare.",
+  "steps": [
+   {
+    "year": 1962,
+    "paper": "clogston1962",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The Pauli limit defined the field at which uniform singlet pairing should fail.",
+    "status": null
+   },
+   {
+    "year": 1964,
+    "paper": "fulde1964",
+    "ref": null,
+    "stage": "origin",
+    "text": "A state with finite pair momentum was predicted beyond this limit.",
+    "status": "conjectured"
+   },
+   {
+    "year": 2020,
+    "paper": "agterberg2020",
+    "ref": null,
+    "stage": "development",
+    "text": "The related pair density wave, which needs no field, was reviewed.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "wu2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A diode effect confined to a narrow field range in \\(\\ce{UTe2}\\) was attributed to non-uniform triplet pairs.",
+    "status": "partial"
+   }
+  ],
+  "outlook": "Direct imaging of the modulation in a bulk superconductor in field would settle its existence in that material."
+ }
+}

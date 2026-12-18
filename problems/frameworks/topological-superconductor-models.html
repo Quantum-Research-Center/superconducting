@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topological superconductor models · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=topological-superconductor-models">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Topological superconductor models</h1>
+<p class="claim">Certain superconductors host unpaired Majorana modes at ends and in vortices.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">In these models a single electron state is split between two distant places. Information stored in it is protected from local noise. The models define what experiments on nanowires, vortices and triplet superconductors are looking for.</p></section>
+<section id="context"><h2>Context</h2>
+<p>In 1937 Ettore Majorana showed that a particle can be its own antiparticle. Excitations of a superconductor are mixtures of electrons and holes, so one at exactly zero energy can have this property. In an ordinary superconductor spin gets in the way. If electrons of only one spin take part, isolated Majorana modes become possible.</p>
+<p>Read and Green described such modes in vortices of a two-dimensional \(p\)-wave superconductor in 2000, and Kitaev gave the one-dimensional chain at about the same time. His aim was a quantum memory. Two distant Majorana modes share one electron state, and no local disturbance can read or change whether it is filled.</p>
+<p>Natural spinless \(p\)-wave superconductors are rare or unknown. Fu and Kane showed in 2008 that an ordinary superconductor placed on a topological insulator gives the same physics. Proposals in 2010 replaced the topological insulator with a semiconductor nanowire in a magnetic field, the design that experiments have pursued most.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[H = \sum_j\left[-w\left(a_j^\dagger a_{j+1} + \text{h.c.}\right) - \mu\left(a_j^\dagger a_j - \tfrac{1}{2}\right) + \left(\Delta\,a_ja_{j+1} + \text{h.c.}\right)\right]\]Kitaev&#x27;s chain: spinless electrons hop and pair between neighbouring sites.</div>
+<div>\[a_j = \frac{1}{2}\left(\gamma_{2j-1} + i\gamma_{2j}\right), \qquad \gamma = \gamma^\dagger, \quad \gamma^2 = 1\]Each electron is split into two Majorana operators (for real \(\Delta\)). In the topological phase neighbouring sites pair up and leave one unpaired at each end.</div>
+<div>\[|\mu| &lt; 2|w|, \quad \Delta \neq 0\]The condition for the topological phase of a long chain.</div>
+<div>\[\delta E \propto e^{-L/\ell_0}\]The two ground states differ in energy by an amount that falls exponentially with length. This is the source of the protection.</div>
+</div>
+<dl class="defs">
+<dt>\(a_j\)</dt><dd>operator that removes an electron from site \(j\)</dd>
+<dt>\(w,\ \mu\)</dt><dd>hopping amplitude and chemical potential</dd>
+<dt>\(\Delta\)</dt><dd>pairing amplitude between neighbouring sites</dd>
+<dt>\(\gamma\)</dt><dd>Majorana operator</dd>
+<dt>\(L,\ \ell_0\)</dt><dd>length of the chain and decay length of the end modes</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>Kitaev&#x27;s spinless \(p\)-wave chain has a zero-energy Majorana mode at each end, and the ground-state degeneracy is insensitive to local perturbations. Fu and Kane showed that an ordinary superconductor on a topological insulator gives an equivalent state in vortices.</p>
+<blockquote>Abstracts of Kitaev (2001) and Fu and Kane (2008).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2001</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Kitaev solved a one-dimensional chain with Majorana end modes.</p>
+<div class="src">Kitaev (2001). <a href="https://arxiv.org/abs/cond-mat/0010440" target="_blank" rel="noopener"><i>Unpaired Majorana fermions in quantum wires</i></a>. arXiv:cond-mat/0010440</div>
+</div></li>
+<li>
+<div class="yr">2008</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Fu and Kane proposed building the state from common ingredients using the proximity effect.</p>
+<div class="src">Fu, Kane (2008). <a href="https://arxiv.org/abs/0707.1692" target="_blank" rel="noopener"><i>Superconducting proximity effect and Majorana fermions at the surface of a topological insulator</i></a>. Phys. Rev. Lett. 100, 096407 (2008) · arXiv:0707.1692</div>
+</div></li>
+<li>
+<div class="yr">2012</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Nanowire experiments began the search for the predicted end modes.</p>
+<div class="src">Mourik, Zuo, Frolov et al. (2012). <a href="https://arxiv.org/abs/1204.2792" target="_blank" rel="noopener"><i>Signatures of Majorana fermions in hybrid superconductor-semiconductor nanowire devices</i></a>. arXiv:1204.2792</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Fermion-parity readout, the measurement needed to use the models, was demonstrated in an InAs-Al device, without proving that the state is topological.</p>
+<div class="src">Aghaee, Ramirez, Alam et al. (2025). <a href="https://arxiv.org/abs/2401.09549" target="_blank" rel="noopener"><i>Interferometric Single-Shot Parity Measurement in an InAs-Al Hybrid Device</i></a>. Nature 638, 651 (2025) · arXiv:2401.09549</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The models are solved. Whether a given device realizes them is a separate experimental question.</p>
+<p class="note"><span class="lbl">What would move it</span> The theory is complete at the level of models. The missing part is a realization accepted by the community.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The models are solved. Theory can still help by specifying tests that trivial states cannot pass.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Criteria that disorder cannot mimic</h3><span class=kind>Theory</span></div>
+<p>Find measurement sequences whose outcome statistics differ between topological and disordered trivial wires for any realistic disorder.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/cond-mat/0010440" target="_blank" rel="noopener">Majorana chain</a> (2001); <a href="https://arxiv.org/abs/2103.05628" target="_blank" rel="noopener">Disorder-induced zero-bias peaks</a> (2021)</div>
+</li>
+<li>
+<div class="dhead"><h3>Formal proof of the end modes</h3><span class=kind>Theory</span></div>
+<p>Formalize the Kitaev chain and its ground-state degeneracy in a proof assistant as a finite-dimensional linear-algebra result.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/cond-mat/0010440" target="_blank" rel="noopener">Majorana chain</a> (2001)</div>
+</li>
+<li>
+<div class="dhead"><h3>Minimal chains from quantum dots</h3><span class=kind>Experiment</span></div>
+<p>Extend few-site chains of coupled dots, where each parameter is tunable, and measure how protection improves with length.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/cond-mat/0010440" target="_blank" rel="noopener">Majorana chain</a> (2001)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../pairing-and-phases/majorana-devices.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Majorana modes in devices</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../limits-and-no-gos/zero-bias-peak-not-proof.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg><span>Zero-bias peak as proof</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../material-families/ute2.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>\(\ce{UTe2}\)</span><small>Material families</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Kitaev (2001). <a href="https://arxiv.org/abs/cond-mat/0010440" target="_blank" rel="noopener"><i>Unpaired Majorana fermions in quantum wires</i></a>. arXiv:cond-mat/0010440</li>
+<li>Fu, Kane (2008). <a href="https://arxiv.org/abs/0707.1692" target="_blank" rel="noopener"><i>Superconducting proximity effect and Majorana fermions at the surface of a topological insulator</i></a>. Phys. Rev. Lett. 100, 096407 (2008) · arXiv:0707.1692</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

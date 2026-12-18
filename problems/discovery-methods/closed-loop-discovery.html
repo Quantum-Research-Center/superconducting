@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-loop discovery · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=closed-loop-discovery">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Discovery methods</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Discovery methods</div>
+<h1>Closed-loop discovery</h1>
+<p class="claim">Feeding experiments back into the model more than doubles the success rate.</p>
+<div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">A model that never sees its failures keeps making the same mistakes. Closing the loop lets each experiment improve the next guess. The study gave an early measured example of this for superconductors.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Over four cycles of prediction and synthesis, the success rate more than doubled. The loop found one new superconductor in the Zr-In-Ni system and rediscovered five that were absent from the training data.</p>
+<blockquote>Abstract of Pogue et al. (2023).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2018</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Models were trained on historical data without feedback.</p>
+<div class="src">Stanev, Oses, Kusne et al. (2018). <a href="https://arxiv.org/abs/1709.02727" target="_blank" rel="noopener"><i>Machine learning modeling of superconducting critical temperature</i></a>. npj Computational Materials 4, Article number: 29 (2018) · arXiv:1709.02727</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Partial</div>
+<p>Four cycles of experiment and retraining more than doubled the success rate.</p>
+<div class="src">Pogue, New, McElroy et al. (2023). <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener"><i>Closed-loop machine learning for discovery of novel superconductors</i></a>. arXiv:2212.11855</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Partial</div>
+<p>An agent-guided workflow reported four newly synthesized superconductors.</p>
+<div class="src">Li, Rong, Li et al. (2026). <a href="https://arxiv.org/abs/2604.23758" target="_blank" rel="noopener"><i>Agentic Fusion of Large Atomic and Language Models to Accelerate Superconductor Discovery</i></a>. arXiv:2604.23758</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The critical temperatures are modest and the number of cycles is small. It is not known how gains scale.</p>
+<p class="note"><span class="lbl">What would move it</span> Longer campaigns with automated synthesis would show whether improvement continues.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The gain is real in one study. Longer and controlled campaigns are needed to measure it properly.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Controlled comparison</h3><span class=kind>Experiment</span></div>
+<p>Run model-guided and expert-guided campaigns in parallel with equal budgets.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener">Closed-loop discovery</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Automate the slow step</h3><span class=kind>Experiment</span></div>
+<p>Couple robotic synthesis with fast magnetic screening to raise the number of cycles.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener">Closed-loop discovery</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Choose experiments for information</h3><span class=kind>Theory</span></div>
+<p>Design acquisition rules that value learning as well as immediate success, and test them on historical data.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener">Closed-loop discovery</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../discovery-methods/ml-tc-from-composition.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Critical temperature from composition</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/agentic-discovery.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>AI agents for discovery</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/ml-guided-kagome.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Predicted kagome superconductors</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Pogue, New, McElroy et al. (2023). <a href="https://arxiv.org/abs/2212.11855" target="_blank" rel="noopener"><i>Closed-loop machine learning for discovery of novel superconductors</i></a>. arXiv:2212.11855</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

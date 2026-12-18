@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planckian dissipation · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=planckian-bound">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; no-gos</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; no-gos</div>
+<h1>Planckian dissipation</h1>
+<p class="claim">Electrons in strange metals may scatter at a maximum rate set by temperature and Planck&#x27;s constant.</p>
+<div class="meta-row"><span class="st st-conjectured"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg> Conjectured</span><span class="hint">Stated as a conjecture, not proved in general.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The time Planck&#x27;s constant divided by thermal energy is the shortest natural timescale at a given temperature. Many strongly correlated metals seem to relax at about this rate. Whether this is a law or a coincidence of scales is not known.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Metals with \(T\)-linear resistivity share scattering rates near the Planckian value, within factors of order one. In several overdoped cuprates the slope matches this rate when measured masses are used.</p>
+<blockquote>Bruin et al. (2013) and the abstract of Legros et al. (2019).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2004</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>A scaling law between conductivity and superfluid density hinted at Planckian scattering at the transition.</p>
+<div class="src">Homes, Dordevic, Strongin et al. (2004). <a href="https://arxiv.org/abs/cond-mat/0404216" target="_blank" rel="noopener"><i>Universal scaling relation in high-temperature superconductors</i></a>. Nature 430, 539 (2004) · arXiv:cond-mat/0404216</div>
+</div></li>
+<li>
+<div class="yr">2013</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Conjectured</div>
+<p>Very different metals were shown to have similar scattering rates per kelvin.</p>
+<div class="src">Bruin, Sakai, Perry, Mackenzie (2013). <a href="https://doi.org/10.1126/science.1227612" target="_blank" rel="noopener"><i>Similarity of Scattering Rates in Metals Showing \(T\)-Linear Resistivity</i></a>. Science 339, 804-807 (2013)</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Conjectured</div>
+<p>A common slope per copper-oxide plane was found in overdoped cuprates.</p>
+<div class="src">Legros, Benhabib, Tabis et al. (2019). <a href="https://arxiv.org/abs/1805.02512" target="_blank" rel="noopener"><i>Universal \(T\)-linear resistivity and Planckian limit in overdoped cuprates</i></a>. Nature Physics 15, 142 (2019) · arXiv:1805.02512</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Conjectured</div>
+<p>A review concluded that the phenomenon lacks an accepted microscopic explanation.</p>
+<div class="src">Phillips, Hussey, Abbamonte (2022). <a href="https://arxiv.org/abs/2205.12979" target="_blank" rel="noopener"><i>Stranger than Metals</i></a>. Science, 377, 1-10 (2022) · arXiv:2205.12979</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>No general proof exists of a bound on transport scattering. The inferred number depends on how mass and carrier density are assigned, and ordinary metals can show similar rates from phonons.</p>
+<p class="note"><span class="lbl">What would move it</span> A precise definition of the rate, followed by a proof or a counterexample, is what the subject needs.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The pattern is striking but loosely defined. A sharp statement should come before further comparisons.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Define a provable bound</h3><span class=kind>Theory</span></div>
+<p>State a bound on a well-defined local equilibration time and relate it to conductivity under explicit assumptions.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2205.12979" target="_blank" rel="noopener">Stranger than metals</a> (2022)</div>
+</li>
+<li>
+<div class="dhead"><h3>Rates without assumed masses</h3><span class=kind>Experiment</span></div>
+<p>Measure scattering rate optically and by transport on the same crystals to avoid choosing a mass.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1805.02512" target="_blank" rel="noopener">Planckian limit in cuprates</a> (2019); <a href="https://doi.org/10.1126/science.1227612" target="_blank" rel="noopener">\(T\)-linear scattering rates</a> (2013)</div>
+</li>
+<li>
+<div class="dhead"><h3>Reanalyse published data</h3><span class=kind>Synthesis</span></div>
+<p>Recompute every reported prefactor with one convention and give honest uncertainties.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1126/science.1227612" target="_blank" rel="noopener">\(T\)-linear scattering rates</a> (2013); <a href="https://arxiv.org/abs/1805.02512" target="_blank" rel="noopener">Planckian limit in cuprates</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../pairing-and-phases/strange-metal.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Strange metal</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../pairing-and-phases/homes-scaling.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Homes scaling</span><small>Pairing &amp; phases</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Bruin, Sakai, Perry, Mackenzie (2013). <a href="https://doi.org/10.1126/science.1227612" target="_blank" rel="noopener"><i>Similarity of Scattering Rates in Metals Showing \(T\)-Linear Resistivity</i></a>. Science 339, 804-807 (2013)</li>
+<li>Legros, Benhabib, Tabis et al. (2019). <a href="https://arxiv.org/abs/1805.02512" target="_blank" rel="noopener"><i>Universal \(T\)-linear resistivity and Planckian limit in overdoped cuprates</i></a>. Nature Physics 15, 142 (2019) · arXiv:1805.02512</li>
+<li>Phillips, Hussey, Abbamonte (2022). <a href="https://arxiv.org/abs/2205.12979" target="_blank" rel="noopener"><i>Stranger than Metals</i></a>. Science, 377, 1-10 (2022) · arXiv:2205.12979</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

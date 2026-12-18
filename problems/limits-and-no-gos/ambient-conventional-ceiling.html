@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient conventional ceiling · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ambient-conventional-ceiling">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; no-gos</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; no-gos</div>
+<h1>Ambient conventional ceiling</h1>
+<p class="claim">Room-temperature conventional superconductivity at ambient pressure is extremely unlikely.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">High-throughput calculations now cover enough metals to ask what is typical and what is extreme. The answer is that high frequency and strong coupling pull against each other. That trade-off, rather than a law, makes room temperature hard to reach without pressure.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>An analysis of more than 20000 metals finds a trade-off between phonon frequency and coupling strength. The best theoretical candidates, \(\ce{Li2AgH6}\) and \(\ce{Li2AuH6}\), are judged to lie near the practical limit, and compounds with higher predicted temperatures are increasingly unstable.</p>
+<blockquote>Abstract of Gao et al. (2025).</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1968</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>McMillan&#x27;s analysis first raised the question of a maximum critical temperature.</p>
+<div class="src">McMillan (1968). <a href="https://doi.org/10.1103/PhysRev.167.331" target="_blank" rel="noopener"><i>Transition Temperature of Strong-Coupled Superconductors</i></a>. Physical Review 167, 331-344 (1968)</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Screening of 200000 metals supplied broad statistics.</p>
+<div class="src">Cerqueira, Sanna, Marques (2024). <a href="https://arxiv.org/abs/2307.10728" target="_blank" rel="noopener"><i>Sampling the Whole Materials Space for Conventional Superconducting Materials</i></a>. arXiv:2307.10728</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The trade-off was quantified and near-optimal compounds were named.</p>
+<div class="src">Gao, Cerqueira, Sanna et al. (2025). <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener"><i>The Maximum \(T_c\) of Conventional Superconductors at Ambient Pressure</i></a>. Nat Commun 16, 8253 (2025) · arXiv:2502.18281</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Among thermodynamically stable hydrides in one large database, the maximum predicted value was only 17 K.</p>
+<div class="src">Sanna, Cerqueira, Cubuk et al. (2026). <a href="https://arxiv.org/abs/2508.19781" target="_blank" rel="noopener"><i>Search for thermodynamically stable ambient-pressure superconducting hydrides in GNoME database</i></a>. Commun Phys 9, 94 (2026) · arXiv:2508.19781</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The conclusion comes from computed harmonic phonons in a finite set of structures. It is a statistical statement, not a theorem.</p>
+<p class="note"><span class="lbl">What would move it</span> Synthesis of a predicted high-temperature ambient hydride would test the upper end of the analysis.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The trade-off is well supported in computed data. It needs experimental tests at its upper end and checks beyond the harmonic approximation.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Make a near-limit compound</h3><span class=kind>Experiment</span></div>
+<p>Attempt \(\ce{Li2AgH6}\) or \(\ce{Li2AuH6}\) by non-equilibrium routes and report what forms instead if the attempt fails.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener">Ceiling for ambient conventional \(T_c\)</a> (2025)</div>
+</li>
+<li>
+<div class="dhead"><h3>Include anharmonicity</h3><span class=kind>Computation</span></div>
+<p>Recompute the leading candidates with quantum nuclei to see whether the ranking survives.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener">Ceiling for ambient conventional \(T_c\)</a> (2025); <a href="https://arxiv.org/abs/1907.11916" target="_blank" rel="noopener">Quantum structure of \(\ce{LaH10}\)</a> (2020)</div>
+</li>
+<li>
+<div class="dhead"><h3>Explain the trade-off</h3><span class=kind>Theory</span></div>
+<p>Derive the inverse relation between average phonon frequency and coupling from a sum rule.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener">Ceiling for ambient conventional \(T_c\)</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-no-gos/phonon-tc-bound.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Phonon bound on \(T_c\)</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../limits-and-no-gos/fundamental-constants-bound.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Bound from fundamental constants</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../discovery-methods/stable-ambient-hydrides.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Stable ambient hydrides</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/mg2irh6.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>\(\ce{Mg2IrH6}\)</span><small>Discovery methods</small></a></li>
+<li><a href="../limits-and-no-gos/room-temperature-ambient.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Room temperature at ambient pressure</span><small>Limits &amp; no-gos</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gao, Cerqueira, Sanna et al. (2025). <a href="https://arxiv.org/abs/2502.18281" target="_blank" rel="noopener"><i>The Maximum \(T_c\) of Conventional Superconductors at Ambient Pressure</i></a>. Nat Commun 16, 8253 (2025) · arXiv:2502.18281</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

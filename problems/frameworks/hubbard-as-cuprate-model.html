@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubbard model for cuprates · Superconductivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>
+window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=hubbard-as-cuprate-model">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Frameworks</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Frameworks</div>
+<h1>Hubbard model for cuprates</h1>
+<p class="claim">The single-band Hubbard model contains the \(d\)-wave superconductivity and stripes seen in cuprates.</p>
+<div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#context">Context</a><a href="#equations">Key equations</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The Hubbard model keeps only hopping and on-site repulsion. Whether that is enough to produce cuprate superconductivity has been asked since 1987. Recent calculations suggest that it is, provided the hopping includes a next-nearest-neighbour term.</p></section>
+<section id="context"><h2>Context</h2>
+<p>The Hubbard model was introduced in 1963, by John Hubbard and independently by others, to study magnetism in metals with narrow bands. It has only two ingredients: electrons hop between sites, and two electrons on the same site pay an energy \(U\). In one dimension it was solved exactly in 1968. In two dimensions no exact solution is known.</p>
+<p>The copper-oxide plane involves copper and oxygen orbitals, so a one-band model is already a simplification. Zhang and Rice argued in 1988 that a doped hole binds to a copper spin and moves as a single object, which justifies it. Since then the model has been the standard place to ask whether repulsion alone gives high-temperature superconductivity.</p>
+<p>The answer has been hard to obtain because several states lie extremely close in energy. Stripes, uniform superconductivity and their mixtures differ by a small fraction of \(t\) per site. Different methods gave conflicting results for years. Agreement between independent methods, now including a next-nearest-neighbour hopping, is what makes the recent results persuasive.</p>
+</section>
+<section id="equations"><h2>Key equations</h2><div class="eqs">
+<div>\[H = -t\sum_{\langle ij\rangle\sigma}\left(c^\dagger_{i\sigma}c_{j\sigma}+\text{h.c.}\right) - t&#x27;\sum_{\langle\langle ij\rangle\rangle\sigma}\left(c^\dagger_{i\sigma}c_{j\sigma}+\text{h.c.}\right) + U\sum_i n_{i\uparrow}n_{i\downarrow}\]Hopping to nearest neighbours, hopping across the diagonal, and repulsion on each site.</div>
+<div>\[\frac{U}{t}\approx 8, \qquad \frac{t&#x27;}{t}\approx -0.2\]Values often used for hole-doped cuprates. The pure model sets \(t&#x27; = 0\), and the difference decides whether superconductivity appears.</div>
+<div>\[\Delta_d = \frac{1}{\sqrt{2}}\left\langle c_{i\uparrow}c_{j\downarrow} - c_{i\downarrow}c_{j\uparrow}\right\rangle\]The \(d\)-wave order parameter on a bond, with opposite sign on \(x\) and \(y\) bonds. Calculations ask whether it stays non-zero as the system size grows.</div>
+</div>
+<dl class="defs">
+<dt>\(t,\ t&#x27;\)</dt><dd>nearest- and next-nearest-neighbour hopping</dd>
+<dt>\(U\)</dt><dd>on-site repulsion</dd>
+<dt>\(n_{i\sigma}\)</dt><dd>number of electrons with spin \(\sigma\) on site \(i\)</dd>
+<dt>\(\langle ij\rangle,\ \langle\langle ij\rangle\rangle\)</dt><dd>nearest and next-nearest pairs of sites</dd>
+</dl>
+</section>
+<section id="known"><h2>What is known</h2>
+<p>With next-nearest-neighbour hopping, two complementary numerical methods find superconductivity on both the electron- and hole-doped sides, coexisting with partially filled stripes on the hole-doped side.</p>
+<blockquote>Abstract of Xu et al. (2024): superconductivity is found in both regimes and stripe filling varies between 0.6 and 0.8.</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-conjectured"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg> Conjectured</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
+<ol class="traj">
+<li>
+<div class="yr">1988</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Conjectured</div>
+<p>The reduction to one band motivated the Hubbard and \(t\)-\(J\) models as minimal descriptions of the copper-oxide plane.</p>
+<div class="src">Zhang, Rice (1988). <a href="https://doi.org/10.1103/PhysRevB.37.3759" target="_blank" rel="noopener"><i>Effective Hamiltonian for the superconducting Cu oxides</i></a>. Physical Review B 37, 3759-3761 (1988)</div>
+</div></li>
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Partial</div>
+<p>Four numerical approaches agreed on a stripe ground state at one-eighth doping without next-nearest hopping.</p>
+<div class="src">Zheng, Chung, Corboz et al. (2017). <a href="https://arxiv.org/abs/1701.00054" target="_blank" rel="noopener"><i>Stripe order in the underdoped region of the two-dimensional Hubbard model</i></a>. Science 358 (6367), 1155-1160 (2017) · arXiv:1701.00054</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Setback · Partial</div>
+<p>In the pure model near optimal doping, superconductivity was absent from the ground state.</p>
+<div class="src">Qin, Chung, Shi et al. (2020). <a href="https://arxiv.org/abs/1910.08931" target="_blank" rel="noopener"><i>Absence of superconductivity in the pure two-dimensional Hubbard model</i></a>. Phys. Rev. X 10, 031016 (2020) · arXiv:1910.08931</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Partial</div>
+<p>Adding next-nearest-neighbour hopping restored superconductivity, which coexists with partially filled stripes.</p>
+<div class="src">Xu, Chung, Qin et al. (2024). <a href="https://arxiv.org/abs/2303.08376" target="_blank" rel="noopener"><i>Coexistence of superconductivity with partially filled stripes in the Hubbard model</i></a>. Science 384, adh7691 (2024) · arXiv:2303.08376</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Energy differences between competing states are tiny, and results depend on extrapolation. The finite-temperature phase diagram and the size of the critical temperature are not established.</p>
+<p class="note"><span class="lbl">What would move it</span> Independent confirmation with a different method, and an estimate of the critical temperature, would show whether the model is quantitatively adequate.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The qualitative claim is now supported by strong numerics. The next steps are independent confirmation and finite-temperature predictions.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Independent check of the coexistence phase</h3><span class=kind>Computation</span></div>
+<p>Repeat the hole-doped calculation with a third method, such as tensor networks or neural quantum states, at one agreed set of parameters.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2303.08376" target="_blank" rel="noopener">Superconductivity with stripes</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Material-specific parameters</h3><span class=kind>Computation</span></div>
+<p>Derive hoppings for several cuprates from first principles and test whether the model ranks their critical temperatures correctly.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2303.08376" target="_blank" rel="noopener">Superconductivity with stripes</a> (2024); <a href="https://doi.org/10.1038/nature14165" target="_blank" rel="noopener">Copper-oxide review</a> (2015)</div>
+</li>
+<li>
+<div class="dhead"><h3>Use cold atoms where numerics fail</h3><span class=kind>Experiment</span></div>
+<p>Measure stripe and pairing correlations in the doped model at the lowest reachable temperature, as a benchmark for approximate methods.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2502.00095" target="_blank" rel="noopener">Cryogenic Hubbard simulator</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-no-gos/hubbard-nnn-absence.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Pure Hubbard model</span><small>Limits &amp; no-gos</small></a></li>
+<li><a href="../frameworks/doped-mott-insulator.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Doped Mott insulator</span><small>Frameworks</small></a></li>
+<li><a href="../pairing-and-phases/stripes-vs-superconductivity.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Stripes and superconductivity</span><small>Pairing &amp; phases</small></a></li>
+<li><a href="../discovery-methods/cold-atom-hubbard.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Cold-atom Hubbard simulators</span><small>Discovery methods</small></a></li>
+<li><a href="../discovery-methods/quantum-computer-pairing.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Pairing on a quantum computer</span><small>Discovery methods</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Zhang, Rice (1988). <a href="https://doi.org/10.1103/PhysRevB.37.3759" target="_blank" rel="noopener"><i>Effective Hamiltonian for the superconducting Cu oxides</i></a>. Physical Review B 37, 3759-3761 (1988)</li>
+<li>Zheng, Chung, Corboz et al. (2017). <a href="https://arxiv.org/abs/1701.00054" target="_blank" rel="noopener"><i>Stripe order in the underdoped region of the two-dimensional Hubbard model</i></a>. Science 358 (6367), 1155-1160 (2017) · arXiv:1701.00054</li>
+<li>Xu, Chung, Qin et al. (2024). <a href="https://arxiv.org/abs/2303.08376" target="_blank" rel="noopener"><i>Coexistence of superconductivity with partially filled stripes in the Hubbard model</i></a>. Science 384, adh7691 (2024) · arXiv:2303.08376</li>
+</ul></section>
+</main><footer class="wrap">Written from the abstracts of recent sources and, for classic papers, from general knowledge of the field, with work found up to December 2026. Context sections are background from general knowledge. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

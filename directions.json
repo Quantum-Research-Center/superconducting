@@ -1,0 +1,2394 @@
+{
+ "london-electrodynamics": {
+  "summary": "The equations are settled; the useful work is in extracting and interpreting the superfluid density in materials where the simple mass-and-density picture fails.",
+  "directions": [
+   {
+    "title": "Separate band mass from geometry in the penetration depth",
+    "text": "State which part of a measured penetration depth comes from band dispersion and which from quantum geometry for a realistic multiband model, so that experiments can report both instead of one effective mass.",
+    "kind": "theory",
+    "builds_on": [
+     "london1935",
+     "peotta2015"
+    ]
+   },
+   {
+    "title": "Absolute penetration depth in micrometre-sized samples",
+    "text": "Extend resonator-based kinetic-inductance measurements to other two-dimensional superconductors where bulk probes fail, with a shared calibration on a conventional film.",
+    "kind": "experiment",
+    "builds_on": [
+     "tanaka2025"
+    ]
+   },
+   {
+    "title": "A common table of superfluid densities",
+    "text": "Collect penetration depths with method, doping and disorder recorded for each sample, which would let scaling relations be tested without mixing incompatible data.",
+    "kind": "synthesis",
+    "builds_on": [
+     "uemura1989",
+     "bozovic2016"
+    ]
+   }
+  ]
+ },
+ "ginzburg-landau-from-bcs": {
+  "summary": "The equilibrium \\(s\\)-wave case is proved; the open work lies in dynamics, in unconventional pairing symmetries and in the step from the many-body problem.",
+  "directions": [
+   {
+    "title": "Rigorous limit for multi-component order parameters",
+    "text": "Extend the derivation to \\(d\\)-wave and two-component pairing, where the Ginzburg-Landau functional has several invariants, and compute their coefficients from the microscopic interaction.",
+    "kind": "theory",
+    "builds_on": [
+     "deuchert2023"
+    ]
+   },
+   {
+    "title": "Formalize the derivation in a proof assistant",
+    "text": "Encode the BCS functional and the translation-invariant critical temperature in Lean, starting with the linear criterion for pairing, as a base for checking the full asymptotic result.",
+    "kind": "theory",
+    "builds_on": [
+     "deuchert2023"
+    ]
+   },
+   {
+    "title": "Test the size of the corrections",
+    "text": "Solve the BCS functional numerically around a single vortex and measure how quickly it approaches the Ginzburg-Landau solution as the temperature nears critical.",
+    "kind": "computation",
+    "builds_on": [
+     "deuchert2023",
+     "blatter1994"
+    ]
+   }
+  ]
+ },
+ "bcs-theory": {
+  "summary": "The theory is settled; useful work asks how far its structure survives in strongly correlated normal states and how to turn it into prediction.",
+  "directions": [
+   {
+    "title": "Pairing without quasiparticles",
+    "text": "Identify which BCS results survive when the normal state has no long-lived quasiparticles, for example the relation between gap and critical temperature, in solvable strange-metal models.",
+    "kind": "theory",
+    "builds_on": [
+     "bcs1957",
+     "phillips2022"
+    ]
+   },
+   {
+    "title": "State what conventional means",
+    "text": "Set out measurable criteria (phase sensitivity, isotope effect, normal state) that separate conventional from unconventional superconductors, and apply them to recent borderline materials.",
+    "kind": "synthesis",
+    "builds_on": [
+     "bcs1957",
+     "scalapino2012"
+    ]
+   },
+   {
+    "title": "Machine-checked Cooper instability",
+    "text": "Formalize the statement that an arbitrarily weak attraction binds a pair above a Fermi sea, a short and self-contained target for a proof library.",
+    "kind": "theory",
+    "builds_on": [
+     "cooper1956"
+    ]
+   }
+  ]
+ },
+ "eliashberg-theory": {
+  "summary": "The formalism works for most conventional superconductors. The main open task is to map where it fails and to attach error bars to its predictions.",
+  "directions": [
+   {
+    "title": "Map the breakdown at strong coupling",
+    "text": "Compare Eliashberg results with sign-problem-free Monte Carlo for phonon models beyond Holstein, varying band filling and phonon dispersion, to locate the boundary of validity.",
+    "kind": "computation",
+    "builds_on": [
+     "esterlis2018",
+     "allendynes1975"
+    ]
+   },
+   {
+    "title": "Uncertainty on predicted critical temperatures",
+    "text": "Report the spread of predicted temperature from smearing, Coulomb pseudopotential and anharmonicity for a fixed set of hydrides, since these choices can shift results considerably.",
+    "kind": "computation",
+    "builds_on": [
+     "epw2016",
+     "semenok2026"
+    ]
+   },
+   {
+    "title": "Vertex corrections in hydrogen-rich metals",
+    "text": "Estimate the leading neglected diagrams when phonon energies approach the electronic energy scale, and say whether they raise or lower the critical temperature.",
+    "kind": "theory",
+    "builds_on": [
+     "carbotte1990",
+     "errea2020"
+    ]
+   }
+  ]
+ },
+ "anderson-higgs": {
+  "summary": "The mechanism is settled, and its value now lies in teaching and in guiding collective-mode spectroscopy.",
+  "directions": [
+   {
+    "title": "Phase modes in multi-band superconductors",
+    "text": "Work out which relative-phase modes stay below the gap in materials with several condensates and how they couple to light.",
+    "kind": "theory",
+    "builds_on": [
+     "anderson1963",
+     "nagamatsu2001"
+    ]
+   },
+   {
+    "title": "A gauge-invariant account",
+    "text": "Write a short account of superconductivity that avoids the phrase broken gauge symmetry and uses only observable quantities, for use in teaching and formal work.",
+    "kind": "synthesis",
+    "builds_on": [
+     "anderson1963"
+    ]
+   },
+   {
+    "title": "Two-dimensional plasmons in thin superconductors",
+    "text": "In two dimensions the plasmon is gapless. Measuring it in gate-tuned superconductors would give the stiffness independently of transport.",
+    "kind": "experiment",
+    "builds_on": [
+     "anderson1963",
+     "tanaka2025"
+    ]
+   }
+  ]
+ },
+ "josephson-effect": {
+  "summary": "The effect is established. Directions concern what junctions can reveal about pairing and how materials limit devices.",
+  "directions": [
+   {
+    "title": "Phase-sensitive tests for new superconductors",
+    "text": "Build junctions between a conventional superconductor and strained nickelate films to test the sign structure of the gap, as was done for the cuprates.",
+    "kind": "experiment",
+    "builds_on": [
+     "wollman1993",
+     "sun2023"
+    ]
+   },
+   {
+    "title": "Higher harmonics in real junctions",
+    "text": "Determine how much second-harmonic current realistic barriers carry and how this affects rectification and qubit spectra.",
+    "kind": "theory",
+    "builds_on": [
+     "josephson1962",
+     "wu2022"
+    ]
+   },
+   {
+    "title": "Loss from the materials side",
+    "text": "Combine defect calculations with measured qubit loss to rank which interface defects matter most.",
+    "kind": "computation",
+    "builds_on": [
+     "devoret1985"
+    ]
+   }
+  ]
+ },
+ "spin-fluctuation-pairing": {
+  "summary": "The idea organizes many materials but rarely predicts. The main need is quantitative tests that could fail.",
+  "directions": [
+   {
+    "title": "Blind prediction for nickelates",
+    "text": "Predict gap symmetry and the trend of critical temperature with strain for bilayer nickelate films before phase-sensitive measurements exist, and register the prediction.",
+    "kind": "computation",
+    "builds_on": [
+     "scalapino2012",
+     "zhou2025"
+    ]
+   },
+   {
+    "title": "Measure the pairing share of the spin spectrum",
+    "text": "Combine neutron or resonant x-ray spectra with tunnelling on the same crystals to estimate how much of the pairing strength the measured spin fluctuations can supply.",
+    "kind": "experiment",
+    "builds_on": [
+     "scalapino2012",
+     "omahony2022"
+    ]
+   },
+   {
+    "title": "Connect weak and strong coupling",
+    "text": "Follow the pairing interaction from weak coupling to the superexchange limit within one method and find out whether anything qualitative changes.",
+    "kind": "theory",
+    "builds_on": [
+     "scalapino2012",
+     "leenagaosawen2006"
+    ]
+   }
+  ]
+ },
+ "doped-mott-insulator": {
+  "summary": "The setting is widely accepted, but the mechanism is not. Progress depends on numerics that reach larger sizes and on signatures unique to preformed singlets.",
+  "directions": [
+   {
+    "title": "Size scaling of pairing in the \\(t\\)-\\(J\\) model",
+    "text": "Extend the density-matrix calculations to wider cylinders with several next-nearest hoppings and publish the extrapolated pairing order with errors.",
+    "kind": "computation",
+    "builds_on": [
+     "lu2024",
+     "zhangrice1988"
+    ]
+   },
+   {
+    "title": "Dope a known spin liquid",
+    "text": "Attempt controlled doping of a triangular or kagome spin-liquid candidate and search for superconductivity. This tests the original idea in the setting where its starting state exists.",
+    "kind": "experiment",
+    "builds_on": [
+     "rvb1987"
+    ]
+   },
+   {
+    "title": "What each scenario forbids",
+    "text": "List observations that each major theory of the pseudogap rules out, to show which existing data already discriminate.",
+    "kind": "synthesis",
+    "builds_on": [
+     "leenagaosawen2006",
+     "keimer2015"
+    ]
+   }
+  ]
+ },
+ "hubbard-as-cuprate-model": {
+  "summary": "The qualitative claim is now supported by strong numerics. The next steps are independent confirmation and finite-temperature predictions.",
+  "directions": [
+   {
+    "title": "Independent check of the coexistence phase",
+    "text": "Repeat the hole-doped calculation with a third method, such as tensor networks or neural quantum states, at one agreed set of parameters.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Material-specific parameters",
+    "text": "Derive hoppings for several cuprates from first principles and test whether the model ranks their critical temperatures correctly.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024",
+     "keimer2015"
+    ]
+   },
+   {
+    "title": "Use cold atoms where numerics fail",
+    "text": "Measure stripe and pairing correlations in the doped model at the lowest reachable temperature, as a benchmark for approximate methods.",
+    "kind": "experiment",
+    "builds_on": [
+     "xucold2025"
+    ]
+   }
+  ]
+ },
+ "superconducting-dft": {
+  "summary": "The method is established for phonons. The main opportunity is functionals that include spin fluctuations.",
+  "directions": [
+   {
+    "title": "Functional with spin fluctuations",
+    "text": "Derive and test a functional containing the magnetic response on iron-based compounds, where both phonons and magnetism matter.",
+    "kind": "theory",
+    "builds_on": [
+     "scdft2005",
+     "scalapino2012"
+    ]
+   },
+   {
+    "title": "Head-to-head benchmark",
+    "text": "Compare the functional approach and Eliashberg solvers on a common set of measured superconductors with identical electronic-structure inputs.",
+    "kind": "computation",
+    "builds_on": [
+     "scdft2005",
+     "epw2016"
+    ]
+   },
+   {
+    "title": "Open reference implementation",
+    "text": "Document one open implementation with test cases, so that results from different groups can be reproduced.",
+    "kind": "synthesis",
+    "builds_on": [
+     "scdft2005"
+    ]
+   }
+  ]
+ },
+ "quantum-geometry-stiffness": {
+  "summary": "The theory is in place and the magnitude looks right. What is missing is an experiment that varies geometry on its own.",
+  "directions": [
+   {
+    "title": "Vary geometry at fixed dispersion",
+    "text": "Use displacement field or strain in moire devices to change the quantum metric while tracking bandwidth, and follow the stiffness.",
+    "kind": "experiment",
+    "builds_on": [
+     "tanaka2025",
+     "peotta2015"
+    ]
+   },
+   {
+    "title": "Beyond mean field",
+    "text": "Compute the stiffness of flat-band models with exact methods at finite temperature and compare the transition with the geometric estimate.",
+    "kind": "theory",
+    "builds_on": [
+     "peotta2015"
+    ]
+   },
+   {
+    "title": "Screen bulk compounds with flat bands",
+    "text": "Add a quantum-metric estimate to high-throughput screening and report where the geometric term would dominate.",
+    "kind": "computation",
+    "builds_on": [
+     "peotta2015",
+     "mustaf2025"
+    ]
+   }
+  ]
+ },
+ "kohn-luttinger": {
+  "summary": "The instability is settled in principle. Work now concerns whether it explains graphene multilayers quantitatively.",
+  "directions": [
+   {
+    "title": "Quantitative test in graphene multilayers",
+    "text": "Compute critical temperature against density and displacement field with screened repulsion alone, and compare the shape of the dome with experiment.",
+    "kind": "computation",
+    "builds_on": [
+     "kohn1965",
+     "han2025"
+    ]
+   },
+   {
+    "title": "Change the screening",
+    "text": "Place a metallic gate at varying distance from the same device. Electronic pairing and phonon pairing should respond differently.",
+    "kind": "experiment",
+    "builds_on": [
+     "han2025"
+    ]
+   },
+   {
+    "title": "Rigorous status",
+    "text": "State the precise hypotheses under which the instability is proved, and identify which steps remain perturbative.",
+    "kind": "theory",
+    "builds_on": [
+     "kohn1965"
+    ]
+   }
+  ]
+ },
+ "topological-superconductor-models": {
+  "summary": "The models are solved. Theory can still help by specifying tests that trivial states cannot pass.",
+  "directions": [
+   {
+    "title": "Criteria that disorder cannot mimic",
+    "text": "Find measurement sequences whose outcome statistics differ between topological and disordered trivial wires for any realistic disorder.",
+    "kind": "theory",
+    "builds_on": [
+     "kitaev2001",
+     "dassarma2021"
+    ]
+   },
+   {
+    "title": "Formal proof of the end modes",
+    "text": "Formalize the Kitaev chain and its ground-state degeneracy in a proof assistant as a finite-dimensional linear-algebra result.",
+    "kind": "theory",
+    "builds_on": [
+     "kitaev2001"
+    ]
+   },
+   {
+    "title": "Minimal chains from quantum dots",
+    "text": "Extend few-site chains of coupled dots, where each parameter is tunable, and measure how protection improves with length.",
+    "kind": "experiment",
+    "builds_on": [
+     "kitaev2001"
+    ]
+   }
+  ]
+ },
+ "cuprate-family": {
+  "summary": "The materials are established. The gap is a predictive link from structure to critical temperature.",
+  "directions": [
+   {
+    "title": "Structure and critical temperature across the family",
+    "text": "Assemble apical distance, layer number, disorder and optimal critical temperature in one open table and test proposed descriptors against held-out compounds.",
+    "kind": "synthesis",
+    "builds_on": [
+     "keimer2015",
+     "omahony2022"
+    ]
+   },
+   {
+    "title": "Single-layer limits",
+    "text": "Measure the same compound as bulk crystal and as a single exfoliated unit cell to find how much interlayer coupling contributes.",
+    "kind": "experiment",
+    "builds_on": [
+     "keimer2015"
+    ]
+   },
+   {
+    "title": "Multi-layer Hubbard models",
+    "text": "Extend numerics to two and three coupled planes to ask why the critical temperature peaks at three layers.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024",
+     "schilling1993"
+    ]
+   }
+  ]
+ },
+ "hg1223-pressure-quench": {
+  "summary": "The claim needs replication first, then an explanation of what structural feature is being frozen in.",
+  "directions": [
+   {
+    "title": "Independent replication",
+    "text": "Repeat the quench on crystals from a different source, reporting zero resistance and magnetic shielding on the same sample.",
+    "kind": "experiment",
+    "builds_on": [
+     "deng2026"
+    ]
+   },
+   {
+    "title": "Structure and lifetime of the retained phase",
+    "text": "Track x-ray diffraction and critical temperature against time and annealing temperature to find the barrier that protects the state.",
+    "kind": "experiment",
+    "builds_on": [
+     "deng2026"
+    ]
+   },
+   {
+    "title": "Predict the metastable structure",
+    "text": "Search for structures of Hg1223 that are dynamically stable at zero pressure yet derived from the compressed phase.",
+    "kind": "computation",
+    "builds_on": [
+     "deng2026",
+     "gao1994"
+    ]
+   }
+  ]
+ },
+ "iron-pnictides": {
+  "summary": "The family is well characterized. The main gap is a decisive, portable test of the sign of the gap.",
+  "directions": [
+   {
+    "title": "Phase-sensitive test across compounds",
+    "text": "Design one junction geometry that distinguishes sign-changing \\(s\\)-wave from ordinary \\(s\\)-wave pairing and apply it to at least three compounds.",
+    "kind": "experiment",
+    "builds_on": [
+     "kamihara2008",
+     "wollman1993"
+    ]
+   },
+   {
+    "title": "Trends from one method",
+    "text": "Compute spin and phonon contributions with the same first-principles method for the whole family and compare ordering with experiment.",
+    "kind": "computation",
+    "builds_on": [
+     "kamihara2008",
+     "scdft2005"
+    ]
+   },
+   {
+    "title": "Lessons from two families",
+    "text": "Compare iron-based and cuprate data on the same axes to isolate which features of the phase diagram are common.",
+    "kind": "synthesis",
+    "builds_on": [
+     "scalapino2012",
+     "keimer2015"
+    ]
+   }
+  ]
+ },
+ "fese-on-srtio3": {
+  "summary": "Enhancement is real, but its size and cause are open. Multi-probe measurements on single samples are the priority.",
+  "directions": [
+   {
+    "title": "All probes on one film",
+    "text": "Measure the gap, resistance and diamagnetic screening in place on the same uncapped film, removing sample-to-sample variation from the comparison.",
+    "kind": "experiment",
+    "builds_on": [
+     "wang2012fese"
+    ]
+   },
+   {
+    "title": "Separate doping from phonons",
+    "text": "Compare films at equal carrier density on substrates with different phonon energies, including isotope-substituted \\(\\ce{SrTiO3}\\).",
+    "kind": "experiment",
+    "builds_on": [
+     "wang2012fese"
+    ]
+   },
+   {
+    "title": "Predict other interface pairs",
+    "text": "Screen layered superconductors on polar oxides for strong interfacial phonon coupling and charge transfer.",
+    "kind": "computation",
+    "builds_on": [
+     "wang2012fese",
+     "epw2016"
+    ]
+   }
+  ]
+ },
+ "mgb2": {
+  "summary": "\\(\\ce{MgB2}\\) is understood. It is most useful as a calibration point and as a lead for doped boron and carbon networks.",
+  "directions": [
+   {
+    "title": "Systematic search of boron-carbon networks",
+    "text": "Explore hole-doped covalent frameworks and report stability as well as critical temperature.",
+    "kind": "computation",
+    "builds_on": [
+     "nagamatsu2001",
+     "cerqueira2024"
+    ]
+   },
+   {
+    "title": "A standard test set",
+    "text": "Fix inputs and expected results for \\(\\ce{MgB2}\\) as a shared regression test for superconductivity codes.",
+    "kind": "synthesis",
+    "builds_on": [
+     "nagamatsu2001",
+     "epw2016"
+    ]
+   },
+   {
+    "title": "Non-equilibrium routes to doping",
+    "text": "Use thin-film growth to reach compositions of boride and borocarbide phases that bulk chemistry does not allow.",
+    "kind": "experiment",
+    "builds_on": [
+     "nagamatsu2001"
+    ]
+   }
+  ]
+ },
+ "h3s": {
+  "summary": "The superconductivity is widely accepted. Better local magnetometry would put it beyond argument.",
+  "directions": [
+   {
+    "title": "Local magnetometry in the cell",
+    "text": "Use diamond defect sensors built into the anvil to image flux expulsion and trapping in \\(\\ce{H3S}\\) with micrometre resolution.",
+    "kind": "experiment",
+    "builds_on": [
+     "drozdov2015",
+     "hirsch2021"
+    ]
+   },
+   {
+    "title": "Spectroscopy of the gap",
+    "text": "Extend tunnelling measurements under pressure to obtain the phonon fingerprint and compare with the computed spectral function.",
+    "kind": "experiment",
+    "builds_on": [
+     "drozdov2015"
+    ]
+   },
+   {
+    "title": "Quantum-nuclear phase diagram",
+    "text": "Recompute the stability range with quantum nuclei and finite temperature to explain differences between synthesis routes.",
+    "kind": "computation",
+    "builds_on": [
+     "duan2014",
+     "errea2020"
+    ]
+   }
+  ]
+ },
+ "lah10": {
+  "summary": "Superconductivity near 250 K is reproduced. The goal is to keep the hydrogen cage at lower pressure.",
+  "directions": [
+   {
+    "title": "Cages at lower pressure",
+    "text": "Search ternary clathrates with quantum nuclei included from the start, ranking by minimum stable pressure rather than critical temperature.",
+    "kind": "computation",
+    "builds_on": [
+     "liu2017",
+     "errea2020"
+    ]
+   },
+   {
+    "title": "Decompression and quench",
+    "text": "Apply rapid pressure release at low temperature to superhydrides and record the lowest pressure at which superconductivity survives.",
+    "kind": "experiment",
+    "builds_on": [
+     "drozdov2019",
+     "deng2026"
+    ]
+   },
+   {
+    "title": "Reproducibility record",
+    "text": "Collect every reported \\(\\ce{LaH10}\\) run, including failures, with synthesis route and pressure scale.",
+    "kind": "synthesis",
+    "builds_on": [
+     "drozdov2019",
+     "somayazulu2019"
+    ]
+   }
+  ]
+ },
+ "lasc2h24": {
+  "summary": "The decisive step is independent synthesis with the original precursor route, together with magnetic measurements.",
+  "directions": [
+   {
+    "title": "Replication with co-deposited precursors",
+    "text": "Repeat the synthesis with simultaneously deposited lanthanum and scandium films, the variable singled out in the failed attempts.",
+    "kind": "experiment",
+    "builds_on": [
+     "song2025",
+     "semenok2026"
+    ]
+   },
+   {
+    "title": "Magnetic evidence",
+    "text": "Add a flux-trapping or local magnetometry measurement to the transport data on the same sample.",
+    "kind": "experiment",
+    "builds_on": [
+     "song2025",
+     "tallon2024"
+    ]
+   },
+   {
+    "title": "Stability with quantum nuclei",
+    "text": "Compute free energies of competing La-Sc-H phases at synthesis temperature to explain why most runs miss the target phase.",
+    "kind": "computation",
+    "builds_on": [
+     "he2024",
+     "semenok2026"
+    ]
+   }
+  ]
+ },
+ "infinite-layer-nickelates": {
+  "summary": "Films are reproducible across groups. Bulk samples and a phase-sensitive test are the missing pieces.",
+  "directions": [
+   {
+    "title": "Bulk superconductivity",
+    "text": "Find reduction conditions that keep crystals intact, and report volume fraction from heat capacity.",
+    "kind": "experiment",
+    "builds_on": [
+     "li2019",
+     "ahn2026"
+    ]
+   },
+   {
+    "title": "Pairing symmetry",
+    "text": "Fabricate corner junctions on infinite-layer films to test for a \\(d\\)-wave sign change.",
+    "kind": "experiment",
+    "builds_on": [
+     "li2019",
+     "wollman1993"
+    ]
+   },
+   {
+    "title": "Cuprate and nickelate with one method",
+    "text": "Derive effective models for both families in the same way and compare predicted pairing strength.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024",
+     "li2019"
+    ]
+   }
+  ]
+ },
+ "bilayer-nickelate-pressure": {
+  "summary": "Superconductivity is established. The open questions are the pairing symmetry and the role of the interlayer orbital.",
+  "directions": [
+   {
+    "title": "Spectroscopy through the pressure range",
+    "text": "Use nuclear magnetic resonance and optical probes in the pressure cell to look for gap nodes.",
+    "kind": "experiment",
+    "builds_on": [
+     "sun2023"
+    ]
+   },
+   {
+    "title": "Which orbital matters",
+    "text": "Find observables that differ between models driven by the interlayer orbital and those driven by the in-plane orbital.",
+    "kind": "theory",
+    "builds_on": [
+     "sun2023",
+     "zhou2025"
+    ]
+   },
+   {
+    "title": "Phase-pure crystals",
+    "text": "Correlate volume fraction with stacking faults and oxygen content in well-characterized crystals.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhangyn2024"
+    ]
+   }
+  ]
+ },
+ "bilayer-nickelate-films": {
+  "summary": "Ambient-pressure superconductivity is reproducible. Work should target uniform films and pairing symmetry.",
+  "directions": [
+   {
+    "title": "Close the onset-to-zero gap",
+    "text": "Map local superconductivity by scanning probes to find whether steps and stacking faults control the broad transition.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhou2026"
+    ]
+   },
+   {
+    "title": "Phase-sensitive junctions",
+    "text": "Make junctions on films to distinguish \\(d\\)-wave from sign-changing \\(s\\)-wave pairing.",
+    "kind": "experiment",
+    "builds_on": [
+     "ko2025",
+     "wollman1993"
+    ]
+   },
+   {
+    "title": "Strain and chemical substitution maps",
+    "text": "Compute structure and pairing tendency across strain and rare-earth content to suggest substrates not yet tried.",
+    "kind": "computation",
+    "builds_on": [
+     "zhou2025"
+    ]
+   }
+  ]
+ },
+ "bulk-nickelate-ambient": {
+  "summary": "The first question is which phase superconducts. Local probes and better crystals can answer it.",
+  "directions": [
+   {
+    "title": "Locate the superconducting regions",
+    "text": "Combine scanning magnetometry with electron microscopy on the same surface to decide between phase boundaries and intergrowths.",
+    "kind": "experiment",
+    "builds_on": [
+     "ahn2026"
+    ]
+   },
+   {
+    "title": "Suppress intergrowths",
+    "text": "Vary growth and reduction to change intergrowth density and test whether the signal follows it.",
+    "kind": "experiment",
+    "builds_on": [
+     "ahn2026"
+    ]
+   },
+   {
+    "title": "Superconductivity at a stripe-metal boundary",
+    "text": "Model a trilayer near its stripe transition and ask whether pairing is strongest where the two phases coexist.",
+    "kind": "theory",
+    "builds_on": [
+     "ahn2026",
+     "xu2024"
+    ]
+   }
+  ]
+ },
+ "magic-angle-graphene": {
+  "summary": "The phenomenon is robust. The pairing symmetry and mechanism need probes that work on small devices.",
+  "directions": [
+   {
+    "title": "Phase-sensitive probes for moire devices",
+    "text": "Define junctions by gating within one device to test for sign changes of the gap.",
+    "kind": "experiment",
+    "builds_on": [
+     "cao2018"
+    ]
+   },
+   {
+    "title": "Statistics over many devices",
+    "text": "Report critical temperature against measured local twist angle and strain for a large batch of devices.",
+    "kind": "experiment",
+    "builds_on": [
+     "cao2018"
+    ]
+   },
+   {
+    "title": "Discriminate phonon and electronic pairing",
+    "text": "Compute how stiffness and critical temperature change with screening under each mechanism.",
+    "kind": "theory",
+    "builds_on": [
+     "tanaka2025",
+     "kohn1965"
+    ]
+   }
+  ]
+ },
+ "twisted-wse2": {
+  "summary": "The state is reproducible across angles. The next step is to identify the magnetism and the gap.",
+  "directions": [
+   {
+    "title": "Detect the neighbouring order",
+    "text": "Use optical or scanning probes to establish whether the reconstructed metal is antiferromagnetic.",
+    "kind": "experiment",
+    "builds_on": [
+     "guo2025"
+    ]
+   },
+   {
+    "title": "Quantitative triangular-lattice test",
+    "text": "Compute the pairing phase diagram with device parameters and compare with the smooth evolution in angle.",
+    "kind": "computation",
+    "builds_on": [
+     "guo2025b",
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Larger interaction scale",
+    "text": "Make heterostructures with stronger interaction relative to bandwidth and see if the critical temperature follows.",
+    "kind": "experiment",
+    "builds_on": [
+     "xia2025"
+    ]
+   }
+  ]
+ },
+ "ute2": {
+  "summary": "Triplet pairing is likely but the exact state is not. Clean crystals and phase-sensitive probes are what the question needs.",
+  "directions": [
+   {
+    "title": "Phase-sensitive junctions on clean crystals",
+    "text": "Make Josephson junctions on several crystal faces to test parity and nodes.",
+    "kind": "experiment",
+    "builds_on": [
+     "ran2019"
+    ]
+   },
+   {
+    "title": "Repeat key claims on new crystals",
+    "text": "Re-measure time-reversal breaking and surface states in crystals with low residual resistivity and report null results.",
+    "kind": "experiment",
+    "builds_on": [
+     "ran2019",
+     "wu2026"
+    ]
+   },
+   {
+    "title": "Field-induced phase near the metamagnetic transition",
+    "text": "Model which triplet states give a large diode effect only where the high-field phase coexists with superconductivity.",
+    "kind": "theory",
+    "builds_on": [
+     "wu2026"
+    ]
+   }
+  ]
+ },
+ "sr2ruo4": {
+  "summary": "The data conflict. Progress needs combined measurements on single crystals and an honest ledger of which results are robust.",
+  "directions": [
+   {
+    "title": "Conflicting probes on one crystal",
+    "text": "Measure ultrasound, muon or Kerr response and shear strain on pieces of the same crystal.",
+    "kind": "experiment",
+    "builds_on": [
+     "mattoni2026",
+     "pustogow2019"
+    ]
+   },
+   {
+    "title": "Constraint table",
+    "text": "List each candidate order parameter against each experiment, marking data that were later revised.",
+    "kind": "synthesis",
+    "builds_on": [
+     "pustogow2019",
+     "mattoni2026"
+    ]
+   },
+   {
+    "title": "Extrinsic sources of two-component signals",
+    "text": "Estimate whether dislocations or local strain in a one-component state can mimic broken time reversal.",
+    "kind": "theory",
+    "builds_on": [
+     "mattoni2026"
+    ]
+   }
+  ]
+ },
+ "kagome-superconductors": {
+  "summary": "The family is established. The open question is how unusual its orders really are.",
+  "directions": [
+   {
+    "title": "Strain-free tests of time reversal",
+    "text": "Repeat optical and muon measurements on samples with controlled strain and field history.",
+    "kind": "experiment",
+    "builds_on": [
+     "ortiz2020"
+    ]
+   },
+   {
+    "title": "Conventional baseline",
+    "text": "Compute electron-phonon critical temperatures in the charge-ordered phase, so that departures from conventional pairing can be judged.",
+    "kind": "computation",
+    "builds_on": [
+     "ortiz2020",
+     "epw2016"
+    ]
+   },
+   {
+    "title": "Comparison across kagome families",
+    "text": "Compare vanadium- and ruthenium-based kagome superconductors to see which features follow from the lattice.",
+    "kind": "synthesis",
+    "builds_on": [
+     "mustaf2025",
+     "ortiz2020"
+    ]
+   }
+  ]
+ },
+ "phonon-tc-bound": {
+  "summary": "The bound fits data but lacks a proof. The productive step is to define the class of systems in which it should hold.",
+  "directions": [
+   {
+    "title": "Prove a bound for a restricted class",
+    "text": "Find conditions, such as local coupling and a single optical phonon, under which a rigorous upper bound follows.",
+    "kind": "theory",
+    "builds_on": [
+     "esterlis2018",
+     "hofmann2022"
+    ]
+   },
+   {
+    "title": "Vary the phonon model",
+    "text": "Repeat the Monte Carlo study for bond phonons and anharmonic lattices and report the maximum ratio found.",
+    "kind": "computation",
+    "builds_on": [
+     "esterlis2018"
+    ]
+   },
+   {
+    "title": "Test against the hydrides",
+    "text": "Place measured hydrides on the plot with one consistent definition of the phonon scale.",
+    "kind": "synthesis",
+    "builds_on": [
+     "esterlis2018",
+     "drozdov2019"
+    ]
+   }
+  ]
+ },
+ "no-universal-tc-bound": {
+  "summary": "The naive universal statement is false. The constructive question is which features of the counterexamples can be built.",
+  "directions": [
+   {
+    "title": "What replaces the bound",
+    "text": "Prove a correct inequality using the stiffness at the transition, or an optical sum rule for the active bands.",
+    "kind": "theory",
+    "builds_on": [
+     "hofmann2022"
+    ]
+   },
+   {
+    "title": "From models to materials",
+    "text": "Translate the counterexample models into requirements on band structure and list compounds that come closest.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hofmann2022",
+     "peotta2015"
+    ]
+   },
+   {
+    "title": "Cold-atom realization",
+    "text": "Build one of the violating models with ultracold atoms and measure the ratio directly.",
+    "kind": "experiment",
+    "builds_on": [
+     "hofmann2022",
+     "xucold2025"
+    ]
+   }
+  ]
+ },
+ "fundamental-constants-bound": {
+  "summary": "The estimate is plausible but broad. Tightening the prefactor is the useful next step.",
+  "directions": [
+   {
+    "title": "Tighten the prefactor",
+    "text": "Combine the frequency bound with the stability limit on coupling to give one number with stated assumptions.",
+    "kind": "theory",
+    "builds_on": [
+     "trachenko2025",
+     "semenok2025"
+    ]
+   },
+   {
+    "title": "Check across computed hydrides",
+    "text": "Compare the bound with the maximum phonon frequencies in existing electron-phonon databases.",
+    "kind": "computation",
+    "builds_on": [
+     "trachenko2025",
+     "gao2025"
+    ]
+   },
+   {
+    "title": "Analogue for electronic mechanisms",
+    "text": "Ask whether exchange energies have a comparable bound from constants, and what it implies for the cuprates.",
+    "kind": "theory",
+    "builds_on": [
+     "trachenko2025",
+     "scalapino2012"
+    ]
+   }
+  ]
+ },
+ "ambient-conventional-ceiling": {
+  "summary": "The trade-off is well supported in computed data. It needs experimental tests at its upper end and checks beyond the harmonic approximation.",
+  "directions": [
+   {
+    "title": "Make a near-limit compound",
+    "text": "Attempt \\(\\ce{Li2AgH6}\\) or \\(\\ce{Li2AuH6}\\) by non-equilibrium routes and report what forms instead if the attempt fails.",
+    "kind": "experiment",
+    "builds_on": [
+     "gao2025"
+    ]
+   },
+   {
+    "title": "Include anharmonicity",
+    "text": "Recompute the leading candidates with quantum nuclei to see whether the ranking survives.",
+    "kind": "computation",
+    "builds_on": [
+     "gao2025",
+     "errea2020"
+    ]
+   },
+   {
+    "title": "Explain the trade-off",
+    "text": "Derive the inverse relation between average phonon frequency and coupling from a sum rule.",
+    "kind": "theory",
+    "builds_on": [
+     "gao2025"
+    ]
+   }
+  ]
+ },
+ "room-temperature-ambient": {
+  "summary": "There is no proof either way. Practical progress comes from metastable phases, from new electronic mechanisms and from strict standards of evidence.",
+  "directions": [
+   {
+    "title": "Retain high-pressure phases",
+    "text": "Map which superconductors keep an enhanced critical temperature after quenching and relate this to the structural barrier.",
+    "kind": "experiment",
+    "builds_on": [
+     "deng2026",
+     "drozdov2019"
+    ]
+   },
+   {
+    "title": "A minimum standard of evidence",
+    "text": "Write a checklist for new claims covering zero resistance, flux expulsion, reproducibility, raw data and composition.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hirsch2021",
+     "ming2023"
+    ]
+   },
+   {
+    "title": "Search unconventional candidates",
+    "text": "Screen for oxides and related compounds that share the electronic features of cuprates and nickelates rather than strong phonon coupling.",
+    "kind": "computation",
+    "builds_on": [
+     "scalapino2012",
+     "zhou2026"
+    ]
+   }
+  ]
+ },
+ "pauli-limit": {
+  "summary": "The limit is settled. Work should focus on applying it correctly when claims of unusual pairing rest on it.",
+  "directions": [
+   {
+    "title": "When a violation means something",
+    "text": "Set out corrections from strong coupling, spin-orbit scattering and g-factor, with worked examples, before triplet pairing is inferred.",
+    "kind": "synthesis",
+    "builds_on": [
+     "clogston1962",
+     "xi2016"
+    ]
+   },
+   {
+    "title": "Independent measurement of the g-factor",
+    "text": "Measure spin susceptibility on the same crystals used for critical fields.",
+    "kind": "experiment",
+    "builds_on": [
+     "ran2019"
+    ]
+   },
+   {
+    "title": "Limit in multi-gap superconductors",
+    "text": "Derive the critical field when several bands have different gaps and spin splittings.",
+    "kind": "theory",
+    "builds_on": [
+     "clogston1962"
+    ]
+   }
+  ]
+ },
+ "mermin-wagner-escape": {
+  "summary": "The no-go is a theorem. The practical task is to predict and raise the vortex-unbinding temperature in thin films.",
+  "directions": [
+   {
+    "title": "Formalize Hohenberg's theorem",
+    "text": "Produce a machine-checked proof of the absence of order for a lattice model of bosons or of paired fermions.",
+    "kind": "theory",
+    "builds_on": [
+     "hohenberg1967"
+    ]
+   },
+   {
+    "title": "Raise the vortex transition",
+    "text": "Couple thin films to a conducting layer with high stiffness and measure the change in zero-resistance temperature.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhou2025",
+     "kt1973"
+    ]
+   },
+   {
+    "title": "Separate disorder from vortex physics",
+    "text": "Simulate inhomogeneous films to find when a broad transition can be mistaken for vortex unbinding.",
+    "kind": "computation",
+    "builds_on": [
+     "zhou2025"
+    ]
+   }
+  ]
+ },
+ "phase-stiffness-limit": {
+  "summary": "The idea is well supported in underdoped cuprates. The overdoped side and the role of disorder need clarification.",
+  "directions": [
+   {
+    "title": "Clean overdoped samples",
+    "text": "Measure penetration depth in overdoped compounds with low residual resistivity and compare with LSCO films.",
+    "kind": "experiment",
+    "builds_on": [
+     "bozovic2016"
+    ]
+   },
+   {
+    "title": "Dirty \\(d\\)-wave benchmark",
+    "text": "Compute how far realistic disorder reduces superfluid density within standard \\(d\\)-wave theory.",
+    "kind": "computation",
+    "builds_on": [
+     "bozovic2016"
+    ]
+   },
+   {
+    "title": "Raise stiffness at fixed pairing",
+    "text": "Build bilayers that join a strongly paired underdoped layer to a metallic layer and test for a higher critical temperature.",
+    "kind": "experiment",
+    "builds_on": [
+     "emery1995"
+    ]
+   }
+  ]
+ },
+ "anderson-theorem": {
+  "summary": "The theorem is settled at weak disorder. The interesting regime is strong disorder and multi-orbital pairing.",
+  "directions": [
+   {
+    "title": "Generalized protection in multi-orbital systems",
+    "text": "Classify which unconventional states are protected when spin-orbit coupling is strong, and predict impurity responses.",
+    "kind": "theory",
+    "builds_on": [
+     "anderson1959"
+    ]
+   },
+   {
+    "title": "Controlled irradiation series",
+    "text": "Irradiate nickelate films step by step and use the decline of critical temperature to constrain the gap sign.",
+    "kind": "experiment",
+    "builds_on": [
+     "anderson1959",
+     "zhou2025"
+    ]
+   },
+   {
+    "title": "Rigorous version",
+    "text": "Prove stability of the BCS critical temperature for random potentials in a weak-disorder limit.",
+    "kind": "theory",
+    "builds_on": [
+     "anderson1959",
+     "deuchert2023"
+    ]
+   }
+  ]
+ },
+ "hubbard-nnn-absence": {
+  "summary": "The absence is well supported at the studied parameters. Mapping its boundary and explaining it are the next tasks.",
+  "directions": [
+   {
+    "title": "Critical next-nearest hopping",
+    "text": "Find the smallest next-nearest hopping that gives superconductivity at fixed doping and interaction.",
+    "kind": "computation",
+    "builds_on": [
+     "qin2020",
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Why stripes win",
+    "text": "Give an energy argument for the preference for filled stripes in the pure model.",
+    "kind": "theory",
+    "builds_on": [
+     "zheng2017",
+     "qin2020"
+    ]
+   },
+   {
+    "title": "Cold-atom check",
+    "text": "Compare pairing correlations in optical lattices with and without next-nearest hopping.",
+    "kind": "experiment",
+    "builds_on": [
+     "xucold2025",
+     "qin2020"
+    ]
+   }
+  ]
+ },
+ "zero-bias-peak-not-proof": {
+  "summary": "The peak alone is settled as insufficient. The field needs agreed, pre-registered criteria.",
+  "directions": [
+   {
+    "title": "A list of sufficient evidence",
+    "text": "Define which set of measurements would convince sceptics, with thresholds fixed in advance.",
+    "kind": "synthesis",
+    "builds_on": [
+     "dassarma2021",
+     "legg2025"
+    ]
+   },
+   {
+    "title": "Open library of trivial look-alikes",
+    "text": "Publish simulated data from disordered trivial wires so any proposed test can be checked for false positives.",
+    "kind": "computation",
+    "builds_on": [
+     "dassarma2021"
+    ]
+   },
+   {
+    "title": "Blind analysis",
+    "text": "Have an independent group analyse full datasets without knowing which devices are claimed as topological.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhang2021zbp",
+     "microsoft2023"
+    ]
+   }
+  ]
+ },
+ "retracted-hydride-claims": {
+  "summary": "The claims are withdrawn. The remaining value lies in better standards for data and replication.",
+  "directions": [
+   {
+    "title": "Data standards for high-pressure work",
+    "text": "Specify the raw data, background subtraction and pressure calibration that should accompany any new claim.",
+    "kind": "synthesis",
+    "builds_on": [
+     "snider2020",
+     "hirsch2021"
+    ]
+   },
+   {
+    "title": "Routine second-laboratory tests",
+    "text": "Arrange exchange of loaded cells between laboratories before publication of extreme claims.",
+    "kind": "experiment",
+    "builds_on": [
+     "ming2023",
+     "song2025"
+    ]
+   },
+   {
+    "title": "Statistical tests of resistance and susceptibility data",
+    "text": "Develop open tools that check for inconsistent noise or background in published curves.",
+    "kind": "computation",
+    "builds_on": [
+     "snider2020"
+    ]
+   }
+  ]
+ },
+ "lk99": {
+  "summary": "The claim is refuted. What remains is to use the case to improve screening of new claims.",
+  "directions": [
+   {
+    "title": "Catalogue of look-alikes",
+    "text": "List known transitions and impurity phases that imitate superconductivity, with the temperature and test that expose each one.",
+    "kind": "synthesis",
+    "builds_on": [
+     "zhu2023"
+    ]
+   },
+   {
+    "title": "Fast replication protocol",
+    "text": "Set out a short sequence of measurements, starting with phase purity, for testing a claimed ambient superconductor in a week.",
+    "kind": "experiment",
+    "builds_on": [
+     "puphal2023"
+    ]
+   },
+   {
+    "title": "Flat bands in apatites",
+    "text": "Check whether computed flat bands survive correlation and disorder in the real structure.",
+    "kind": "computation",
+    "builds_on": [
+     "puphal2023"
+    ]
+   }
+  ]
+ },
+ "hydride-magnetic-evidence": {
+  "summary": "The weight of evidence favours superconductivity. Local imaging and shared data would settle the remaining objections.",
+  "directions": [
+   {
+    "title": "Image trapped flux directly",
+    "text": "Map trapped and expelled flux with diamond sensors across field and temperature in one hydride.",
+    "kind": "experiment",
+    "builds_on": [
+     "tallon2024",
+     "hirsch2021"
+    ]
+   },
+   {
+    "title": "Model the cell geometry",
+    "text": "Simulate magnetization of irregular thin samples with realistic critical currents and compare with all published curves.",
+    "kind": "computation",
+    "builds_on": [
+     "tallon2024"
+    ]
+   },
+   {
+    "title": "Joint analysis by both sides",
+    "text": "Agree in advance on an analysis and apply it to one open dataset.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hirsch2021",
+     "tallon2024"
+    ]
+   }
+  ]
+ },
+ "planckian-bound": {
+  "summary": "The pattern is striking but loosely defined. A sharp statement should come before further comparisons.",
+  "directions": [
+   {
+    "title": "Define a provable bound",
+    "text": "State a bound on a well-defined local equilibration time and relate it to conductivity under explicit assumptions.",
+    "kind": "theory",
+    "builds_on": [
+     "phillips2022"
+    ]
+   },
+   {
+    "title": "Rates without assumed masses",
+    "text": "Measure scattering rate optically and by transport on the same crystals to avoid choosing a mass.",
+    "kind": "experiment",
+    "builds_on": [
+     "legros2019",
+     "bruin2013"
+    ]
+   },
+   {
+    "title": "Reanalyse published data",
+    "text": "Recompute every reported prefactor with one convention and give honest uncertainties.",
+    "kind": "synthesis",
+    "builds_on": [
+     "bruin2013",
+     "legros2019"
+    ]
+   }
+  ]
+ },
+ "vortex-motion-limit": {
+  "summary": "The physics is established. Prediction of critical current from microstructure is the main opportunity.",
+  "directions": [
+   {
+    "title": "Critical current from microstructure",
+    "text": "Run large Ginzburg-Landau simulations on defect landscapes taken from microscopy and compare with the same samples.",
+    "kind": "computation",
+    "builds_on": [
+     "blatter1994"
+    ]
+   },
+   {
+    "title": "Pinning in new superconductors",
+    "text": "Measure vortex dynamics in nickelate films and the quenched mercury cuprate to assess practical use.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhou2026",
+     "blatter1994"
+    ]
+   },
+   {
+    "title": "Figures of merit beyond critical temperature",
+    "text": "Rank known superconductors by usable current and field at several temperatures, with cost and mechanical limits.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hahn2019"
+    ]
+   }
+  ]
+ },
+ "hydride-prediction": {
+  "summary": "The method works at high pressure. The challenge is to carry it to ambient conditions and to score its failures.",
+  "directions": [
+   {
+    "title": "Score the predictions",
+    "text": "Tabulate every predicted hydride with the experimental outcome, including failures, to estimate the true success rate.",
+    "kind": "synthesis",
+    "builds_on": [
+     "duan2014",
+     "liu2017"
+    ]
+   },
+   {
+    "title": "Predict synthesis conditions",
+    "text": "Compute reaction pathways and competing phases, not just stability, for leading candidates.",
+    "kind": "computation",
+    "builds_on": [
+     "liu2017",
+     "hansen2024"
+    ]
+   },
+   {
+    "title": "Test predictions chosen at random",
+    "text": "Synthesize a random sample from a published list rather than only its best candidates.",
+    "kind": "experiment",
+    "builds_on": [
+     "shipley2021"
+    ]
+   }
+  ]
+ },
+ "crystal-structure-search": {
+  "summary": "Search works for small cells. The next gains come from learned potentials, more elements and realistic free energies.",
+  "directions": [
+   {
+    "title": "Search on the free-energy surface",
+    "text": "Combine learned potentials with quantum and thermal corrections so that ranking reflects synthesis conditions.",
+    "kind": "computation",
+    "builds_on": [
+     "airss2011",
+     "errea2020"
+    ]
+   },
+   {
+    "title": "Quantify missed structures",
+    "text": "Estimate from repeated runs the probability that the true ground state was not found.",
+    "kind": "computation",
+    "builds_on": [
+     "airss2011",
+     "calypso2010"
+    ]
+   },
+   {
+    "title": "Open archive of relaxed structures",
+    "text": "Share all low-energy structures from past searches to prevent repeated work and train better models.",
+    "kind": "synthesis",
+    "builds_on": [
+     "shipley2021"
+    ]
+   }
+  ]
+ },
+ "electron-phonon-codes": {
+  "summary": "The machinery is mature. Reproducibility and error estimates are the pressing needs.",
+  "directions": [
+   {
+    "title": "Verification across codes",
+    "text": "Run several codes on identical inputs for ten superconductors and publish the spread.",
+    "kind": "synthesis",
+    "builds_on": [
+     "epw2016"
+    ]
+   },
+   {
+    "title": "Automatic convergence control",
+    "text": "Develop adaptive sampling that reports a numerical error on each critical temperature.",
+    "kind": "computation",
+    "builds_on": [
+     "epw2016",
+     "semenok2026"
+    ]
+   },
+   {
+    "title": "Coulomb interaction from first principles",
+    "text": "Replace the fitted pseudopotential with a computed frequency-dependent interaction in standard workflows.",
+    "kind": "theory",
+    "builds_on": [
+     "scdft2005",
+     "epw2016"
+    ]
+   }
+  ]
+ },
+ "quantum-nuclei": {
+  "summary": "The effect is established in key cases. It should move from special studies into routine screening.",
+  "directions": [
+   {
+    "title": "Quantum corrections at screening cost",
+    "text": "Train a model to predict anharmonic corrections from harmonic data and test it on known hydrides.",
+    "kind": "computation",
+    "builds_on": [
+     "errea2020",
+     "gibson2024"
+    ]
+   },
+   {
+    "title": "Reassess rejected candidates",
+    "text": "Re-examine structures discarded as classically unstable, since quantum motion may stabilize some.",
+    "kind": "computation",
+    "builds_on": [
+     "errea2020",
+     "shipley2021"
+    ]
+   },
+   {
+    "title": "Isotope tests of stability",
+    "text": "Compare the pressure limits of hydrides and deuterides to measure the size of the quantum effect.",
+    "kind": "experiment",
+    "builds_on": [
+     "errea2020",
+     "drozdov2019"
+    ]
+   }
+  ]
+ },
+ "ml-tc-from-composition": {
+  "summary": "Within-family prediction works. The open problem is extrapolation to new families and cleaner data.",
+  "directions": [
+   {
+    "title": "Leave-one-family-out tests",
+    "text": "Train without cuprates, iron-based materials or nickelates and ask if the model would have flagged them.",
+    "kind": "computation",
+    "builds_on": [
+     "stanev2018"
+    ]
+   },
+   {
+    "title": "A database of negative results",
+    "text": "Collect materials tested and found not to superconduct, with lowest temperature reached.",
+    "kind": "synthesis",
+    "builds_on": [
+     "stanev2018",
+     "pogue2023"
+    ]
+   },
+   {
+    "title": "Add structure and pressure",
+    "text": "Link entries to crystal structures and measure the gain on honest splits.",
+    "kind": "computation",
+    "builds_on": [
+     "stanev2018"
+    ]
+   }
+  ]
+ },
+ "eph-machine-learning": {
+  "summary": "The models are accurate against calculations. The need is calibration against experiment.",
+  "directions": [
+   {
+    "title": "Blind test of a ranked list",
+    "text": "Synthesize twenty previously made but untested compounds across the predicted range and compare.",
+    "kind": "experiment",
+    "builds_on": [
+     "cerqueira2024"
+    ]
+   },
+   {
+    "title": "Uncertainty that can be trusted",
+    "text": "Evaluate whether ensemble spread predicts actual error on compounds far from the training set.",
+    "kind": "computation",
+    "builds_on": [
+     "gibson2024"
+    ]
+   },
+   {
+    "title": "Merge the databases",
+    "text": "Recompute an overlapping subset with common settings to allow datasets to be combined.",
+    "kind": "synthesis",
+    "builds_on": [
+     "choudhary2022",
+     "cerqueira2024"
+    ]
+   }
+  ]
+ },
+ "mg2irh6": {
+  "summary": "The prediction is specific and testable. The bottleneck is adding one hydrogen per formula unit.",
+  "directions": [
+   {
+    "title": "Add the last hydrogen",
+    "text": "Try electrochemical, plasma or high-pressure insertion of hydrogen into \\(\\ce{Mg2IrH5}\\) and follow structure and resistance.",
+    "kind": "experiment",
+    "builds_on": [
+     "hansen2024",
+     "dolui2024"
+    ]
+   },
+   {
+    "title": "Reconcile the two predictions",
+    "text": "Recompute critical temperature and stability with shared settings and anharmonic phonons to find the source of disagreement.",
+    "kind": "computation",
+    "builds_on": [
+     "dolui2024",
+     "sanna2024"
+    ]
+   },
+   {
+    "title": "Try sister compounds",
+    "text": "Attempt the rhodium, palladium and platinum members, whose stable hydrogen content may differ.",
+    "kind": "experiment",
+    "builds_on": [
+     "sanna2024"
+    ]
+   }
+  ]
+ },
+ "stable-ambient-hydrides": {
+  "summary": "The targets are modest but makeable. They are well suited to calibrate prediction against experiment.",
+  "directions": [
+   {
+    "title": "Synthesize the top stable hydrides",
+    "text": "Prepare several of the predicted compounds and measure critical temperature to check the method.",
+    "kind": "experiment",
+    "builds_on": [
+     "sanna2026"
+    ]
+   },
+   {
+    "title": "How far from stability",
+    "text": "Relate critical temperature to energy above the hull and estimate how much metastability experiments can tolerate.",
+    "kind": "computation",
+    "builds_on": [
+     "sanna2026",
+     "gao2025"
+    ]
+   },
+   {
+    "title": "Beyond cubic structures",
+    "text": "Extend the same workflow to lower-symmetry hydrides in the database.",
+    "kind": "computation",
+    "builds_on": [
+     "sanna2026"
+    ]
+   }
+  ]
+ },
+ "closed-loop-discovery": {
+  "summary": "The gain is real in one study. Longer and controlled campaigns are needed to measure it properly.",
+  "directions": [
+   {
+    "title": "Controlled comparison",
+    "text": "Run model-guided and expert-guided campaigns in parallel with equal budgets.",
+    "kind": "experiment",
+    "builds_on": [
+     "pogue2023"
+    ]
+   },
+   {
+    "title": "Automate the slow step",
+    "text": "Couple robotic synthesis with fast magnetic screening to raise the number of cycles.",
+    "kind": "experiment",
+    "builds_on": [
+     "pogue2023"
+    ]
+   },
+   {
+    "title": "Choose experiments for information",
+    "text": "Design acquisition rules that value learning as well as immediate success, and test them on historical data.",
+    "kind": "theory",
+    "builds_on": [
+     "pogue2023"
+    ]
+   }
+  ]
+ },
+ "generative-design": {
+  "summary": "Generation is easy and validation is scarce. Effort should move to synthesis and fair evaluation.",
+  "directions": [
+   {
+    "title": "Make generated candidates",
+    "text": "Select candidates with plausible chemistry and report every attempt, including failures.",
+    "kind": "experiment",
+    "builds_on": [
+     "wines2023",
+     "han2025inv"
+    ]
+   },
+   {
+    "title": "Compare with simple baselines",
+    "text": "Test whether generative models beat element substitution in known prototypes at equal computing cost.",
+    "kind": "computation",
+    "builds_on": [
+     "wines2023"
+    ]
+   },
+   {
+    "title": "Condition on synthesis",
+    "text": "Include precursor availability and reaction energy in the generation objective.",
+    "kind": "computation",
+    "builds_on": [
+     "han2025inv"
+    ]
+   }
+  ]
+ },
+ "ml-guided-kagome": {
+  "summary": "The workflow has a confirmed success. The next step is to measure how often it succeeds.",
+  "directions": [
+   {
+    "title": "Report the full candidate list",
+    "text": "Publish all compounds attempted along with outcomes, so that success can be expressed as a rate.",
+    "kind": "synthesis",
+    "builds_on": [
+     "mustaf2025"
+    ]
+   },
+   {
+    "title": "Tune the same family",
+    "text": "Use substitution or pressure to soften the phonons identified as limiting and test for higher critical temperature.",
+    "kind": "experiment",
+    "builds_on": [
+     "mustaf2025"
+    ]
+   },
+   {
+    "title": "Error analysis",
+    "text": "Compare predicted and measured values to learn which approximations fail below 1 K.",
+    "kind": "computation",
+    "builds_on": [
+     "mustaf2025",
+     "gibson2024"
+    ]
+   }
+  ]
+ },
+ "agentic-discovery": {
+  "summary": "The result is promising and unconfirmed. Controlled comparisons and independent synthesis come first.",
+  "directions": [
+   {
+    "title": "Independent synthesis",
+    "text": "Reproduce the four reported compounds and confirm bulk superconductivity by heat capacity.",
+    "kind": "experiment",
+    "builds_on": [
+     "li2026"
+    ]
+   },
+   {
+    "title": "Ablate the language model",
+    "text": "Compare selections with and without language-model reasoning on a retrospective dataset.",
+    "kind": "computation",
+    "builds_on": [
+     "li2026"
+    ]
+   },
+   {
+    "title": "Pre-registered predictions",
+    "text": "Publish ranked lists before synthesis so that outcomes can be scored without hindsight.",
+    "kind": "synthesis",
+    "builds_on": [
+     "li2026",
+     "inacio2026"
+    ]
+   }
+  ]
+ },
+ "unconventional-benchmark": {
+  "summary": "The field needs a test with experimental answers that also covers unconventional materials.",
+  "directions": [
+   {
+    "title": "Prospective benchmark",
+    "text": "Collect sealed predictions each year and score them as experiments report.",
+    "kind": "synthesis",
+    "builds_on": [
+     "han2025bench",
+     "inacio2026"
+    ]
+   },
+   {
+    "title": "Retrospective test on nickelates",
+    "text": "Ask which methods, using only data before 2019, would have ranked nickelates highly.",
+    "kind": "computation",
+    "builds_on": [
+     "inacio2026",
+     "zhou2025"
+    ]
+   },
+   {
+    "title": "Descriptors for unconventional pairing",
+    "text": "Identify computable quantities that track critical temperature across cuprates, iron-based materials and nickelates.",
+    "kind": "theory",
+    "builds_on": [
+     "inacio2026",
+     "scalapino2012"
+    ]
+   }
+  ]
+ },
+ "pressure-quench-method": {
+  "summary": "One striking result exists. The method needs generality, theory and a measure of stability.",
+  "directions": [
+   {
+    "title": "Survey of quenchable superconductors",
+    "text": "Apply one protocol to ten pressure-enhanced superconductors and report retained critical temperature.",
+    "kind": "experiment",
+    "builds_on": [
+     "deng2026"
+    ]
+   },
+   {
+    "title": "Predict which phases are trapped",
+    "text": "Calculate transformation barriers on decompression and test them against quench results.",
+    "kind": "computation",
+    "builds_on": [
+     "deng2026",
+     "errea2020"
+    ]
+   },
+   {
+    "title": "Thin films as anchors",
+    "text": "Grow films on substrates that clamp the high-pressure lattice to extend the lifetime of the retained phase.",
+    "kind": "experiment",
+    "builds_on": [
+     "deng2026",
+     "zhou2025"
+    ]
+   }
+  ]
+ },
+ "cold-atom-hubbard": {
+  "summary": "Temperatures are now in an interesting range. The goal is to measure pairing and to check numerics in the doped model.",
+  "directions": [
+   {
+    "title": "Measure \\(d\\)-wave correlations",
+    "text": "Design a readout for pair correlations in the doped repulsive model and apply it at the lowest temperature.",
+    "kind": "experiment",
+    "builds_on": [
+     "xucold2025"
+    ]
+   },
+   {
+    "title": "Tune next-nearest hopping",
+    "text": "Add diagonal hopping and look for the change from stripes to superconductivity found in numerics.",
+    "kind": "experiment",
+    "builds_on": [
+     "xucold2025",
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Shared benchmark points",
+    "text": "Agree on a few parameter sets where experiment and several numerical methods all report spin, charge and pairing correlations.",
+    "kind": "synthesis",
+    "builds_on": [
+     "xucold2025",
+     "qin2020"
+    ]
+   }
+  ]
+ },
+ "quantum-computer-pairing": {
+  "summary": "The measurement works. The challenge is to reach sizes and questions where classical methods fail.",
+  "directions": [
+   {
+    "title": "Find the classical boundary",
+    "text": "Determine at which size and evolution time tensor networks can no longer reproduce the measured correlations.",
+    "kind": "computation",
+    "builds_on": [
+     "granet2025",
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Better state preparation",
+    "text": "Design circuits that reach low-energy doped states with fewer gates, and bound their energy error.",
+    "kind": "theory",
+    "builds_on": [
+     "granet2025"
+    ]
+   },
+   {
+    "title": "Nickelate-related bilayer models",
+    "text": "Extend the bilayer simulation to realistic parameters and compare the trend with interlayer coupling to experiment.",
+    "kind": "experiment",
+    "builds_on": [
+     "granet2025",
+     "sun2023"
+    ]
+   }
+  ]
+ },
+ "d-wave-cuprates": {
+  "summary": "The symmetry is settled. The methods should now be carried to newer superconductors.",
+  "directions": [
+   {
+    "title": "Same test for nickelate films",
+    "text": "Build corner junctions and small interferometers on strained nickelate films.",
+    "kind": "experiment",
+    "builds_on": [
+     "wollman1993",
+     "zhou2025"
+    ]
+   },
+   {
+    "title": "Twisted cuprate junctions",
+    "text": "Use stacks of thin cuprate crystals rotated by 45 degrees to test for a second order parameter at the interface.",
+    "kind": "experiment",
+    "builds_on": [
+     "tsuei2000"
+    ]
+   },
+   {
+    "title": "Guide to phase-sensitive design",
+    "text": "Collect known artefacts, such as trapped flux and junction asymmetry, with ways to exclude them.",
+    "kind": "synthesis",
+    "builds_on": [
+     "tsuei2000"
+    ]
+   }
+  ]
+ },
+ "cuprate-pairing-glue": {
+  "summary": "The evidence leans toward superexchange. What is missing is a test with numbers that could fail.",
+  "directions": [
+   {
+    "title": "Other cuprate families",
+    "text": "Repeat the pair-density and charge-transfer comparison in single- and triple-layer compounds.",
+    "kind": "experiment",
+    "builds_on": [
+     "omahony2022"
+    ]
+   },
+   {
+    "title": "Include phonons in correlated models",
+    "text": "Add electron-phonon coupling to the Hubbard model and measure how pairing changes at fixed accuracy.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Predictions that separate theories",
+    "text": "For each main theory, write down one measurable number that the others do not share.",
+    "kind": "synthesis",
+    "builds_on": [
+     "keimer2015",
+     "omahony2022"
+    ]
+   }
+  ]
+ },
+ "pseudogap": {
+  "summary": "There are many proposals and shared data. Progress depends on comparisons across families and on controlled model calculations.",
+  "directions": [
+   {
+    "title": "One protocol across compounds",
+    "text": "Measure onset temperature with the same thermodynamic and symmetry-sensitive probes in three cuprates.",
+    "kind": "experiment",
+    "builds_on": [
+     "proust2019"
+    ]
+   },
+   {
+    "title": "Pseudogap in the Hubbard model",
+    "text": "Compute spectral functions at finite temperature and compare with cold-atom spectroscopy for the same parameters.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024",
+     "xucold2025"
+    ]
+   },
+   {
+    "title": "Constraint from carrier counting",
+    "text": "Determine which theories produce the observed change in carrier density without breaking translation symmetry.",
+    "kind": "theory",
+    "builds_on": [
+     "proust2019",
+     "leenagaosawen2006"
+    ]
+   }
+  ]
+ },
+ "strange-metal": {
+  "summary": "The pattern now spans cuprates and nickelates. The priority is a model that gives both transport and superconductivity.",
+  "directions": [
+   {
+    "title": "Correlation across one film series",
+    "text": "Measure linear coefficient, superfluid density and critical temperature on one set of nickelate films.",
+    "kind": "experiment",
+    "builds_on": [
+     "zhou2026"
+    ]
+   },
+   {
+    "title": "Pairing from a solvable strange metal",
+    "text": "Compute the superconducting transition in models with random Yukawa couplings and compare with the measured correlation.",
+    "kind": "theory",
+    "builds_on": [
+     "phillips2022"
+    ]
+   },
+   {
+    "title": "Beyond resistivity",
+    "text": "Combine noise, optical and thermal measurements to test for the absence of quasiparticles.",
+    "kind": "experiment",
+    "builds_on": [
+     "phillips2022",
+     "legros2019"
+    ]
+   }
+  ]
+ },
+ "stripes-vs-superconductivity": {
+  "summary": "Coexistence is supported by leading numerics. It needs independent confirmation and closer links to experiment.",
+  "directions": [
+   {
+    "title": "Common phase diagram",
+    "text": "Agree on parameters and compute the same diagram with three independent methods.",
+    "kind": "computation",
+    "builds_on": [
+     "xu2024",
+     "lu2024"
+    ]
+   },
+   {
+    "title": "Tune stripes in films",
+    "text": "Use strain to weaken static stripes in a cuprate film and record the change in critical temperature and superfluid density.",
+    "kind": "experiment",
+    "builds_on": [
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Filling of the stripes",
+    "text": "Explain why partial filling, unlike full filling, permits pairing.",
+    "kind": "theory",
+    "builds_on": [
+     "xu2024",
+     "zheng2017"
+    ]
+   }
+  ]
+ },
+ "pair-density-wave": {
+  "summary": "The modulation is observed. The question is whether it is ever the primary order.",
+  "directions": [
+   {
+    "title": "Remove the uniform condensate",
+    "text": "Search for the modulation above the critical temperature or in high field, where uniform pairing is absent.",
+    "kind": "experiment",
+    "builds_on": [
+     "hamidian2016"
+    ]
+   },
+   {
+    "title": "A model with a clear ground state",
+    "text": "Look for a simple lattice model where the wave wins and persists on large systems.",
+    "kind": "computation",
+    "builds_on": [
+     "agterberg2020",
+     "xu2024"
+    ]
+   },
+   {
+    "title": "Tests of primary order",
+    "text": "Specify relations among the observed wavevectors that differ between primary and induced modulation.",
+    "kind": "theory",
+    "builds_on": [
+     "agterberg2020"
+    ]
+   }
+  ]
+ },
+ "homes-scaling": {
+  "summary": "The relation is empirical and broad. New families and a theory for clean systems would sharpen it.",
+  "directions": [
+   {
+    "title": "Nickelates on the plot",
+    "text": "Measure optical conductivity and penetration depth on the same nickelate films.",
+    "kind": "experiment",
+    "builds_on": [
+     "homes2004",
+     "zhou2026"
+    ]
+   },
+   {
+    "title": "Update with modern data",
+    "text": "Replot with consistent definitions and uncertainties, marking clean and dirty samples.",
+    "kind": "synthesis",
+    "builds_on": [
+     "homes2004",
+     "bozovic2016"
+    ]
+   },
+   {
+    "title": "Clean strongly scattering superconductors",
+    "text": "Derive the relation for superconductors that form from a \\(T\\)-linear metal.",
+    "kind": "theory",
+    "builds_on": [
+     "homes2004",
+     "phillips2022"
+    ]
+   }
+  ]
+ },
+ "chiral-graphene-superconductivity": {
+  "summary": "Transport evidence is strong. The next step is a direct probe of the order parameter.",
+  "directions": [
+   {
+    "title": "Image the edge and domains",
+    "text": "Use scanning magnetometry to look for edge currents and to separate them from the magnetism of the parent metal.",
+    "kind": "experiment",
+    "builds_on": [
+     "han2025"
+    ]
+   },
+   {
+    "title": "What hysteresis proves",
+    "text": "Show which non-chiral states in a polarized metal could also give hysteresis.",
+    "kind": "theory",
+    "builds_on": [
+     "han2025"
+    ]
+   },
+   {
+    "title": "Pairing from screened repulsion",
+    "text": "Compute the leading channel and the critical temperature in the polarized metal from measured parameters.",
+    "kind": "computation",
+    "builds_on": [
+     "han2025",
+     "kohn1965"
+    ]
+   }
+  ]
+ },
+ "superconductivity-near-fqah": {
+  "summary": "The finding is recent. Reproduction and identification of the pairing state come first.",
+  "directions": [
+   {
+    "title": "Reproduce across devices",
+    "text": "Map critical temperature against angle and disorder in several devices from different groups.",
+    "kind": "experiment",
+    "builds_on": [
+     "xu2025mote2"
+    ]
+   },
+   {
+    "title": "Anyon pairing versus ordinary pairing",
+    "text": "Derive a measurable difference, such as flux quantum or vortex charge, between the two scenarios.",
+    "kind": "theory",
+    "builds_on": [
+     "xu2025mote2"
+    ]
+   },
+   {
+    "title": "Interface between the phases",
+    "text": "Gate one device into neighbouring superconducting and fractional regions and study transport across the boundary.",
+    "kind": "experiment",
+    "builds_on": [
+     "xu2025mote2"
+    ]
+   }
+  ]
+ },
+ "charge-4e-superconductivity": {
+  "summary": "The claim rests on one kind of measurement. It needs replication and an independent measure of charge.",
+  "directions": [
+   {
+    "title": "Measure the charge by another method",
+    "text": "Use Josephson frequency or shot noise in the same temperature window.",
+    "kind": "experiment",
+    "builds_on": [
+     "ge2024"
+    ]
+   },
+   {
+    "title": "Control devices",
+    "text": "Repeat with rings of a conventional superconductor of identical shape and resistance to exclude geometric effects.",
+    "kind": "experiment",
+    "builds_on": [
+     "ge2024"
+    ]
+   },
+   {
+    "title": "Stability range",
+    "text": "Estimate how wide a temperature window fluctuations can open for higher-charge order in a layered metal.",
+    "kind": "theory",
+    "builds_on": [
+     "ge2024",
+     "agterberg2020"
+    ]
+   }
+  ]
+ },
+ "majorana-devices": {
+  "summary": "The claim is contested. Independent data analysis and tests with scaling predictions are the way forward.",
+  "directions": [
+   {
+    "title": "Scaling with wire length",
+    "text": "Measure parity lifetime and energy splitting against length and compare with the predicted exponential trend.",
+    "kind": "experiment",
+    "builds_on": [
+     "microsoft2025",
+     "kitaev2001"
+    ]
+   },
+   {
+    "title": "Independent reanalysis",
+    "text": "Re-run the protocol on public data with fixed parameters and report how outcomes change.",
+    "kind": "synthesis",
+    "builds_on": [
+     "legg2025",
+     "microsoft2023"
+    ]
+   },
+   {
+    "title": "Parity readout in trivial devices",
+    "text": "Operate the same interferometer in a deliberately trivial regime to establish the false-positive rate.",
+    "kind": "experiment",
+    "builds_on": [
+     "microsoft2025",
+     "dassarma2021"
+    ]
+   }
+  ]
+ },
+ "diode-effect": {
+  "summary": "The effect is real. The key issue is telling intrinsic pairing effects from vortex asymmetry.",
+  "directions": [
+   {
+    "title": "Separate the mechanisms",
+    "text": "Vary width, edge shape and thickness systematically in one material to isolate the vortex contribution.",
+    "kind": "experiment",
+    "builds_on": [
+     "ando2020"
+    ]
+   },
+   {
+    "title": "Upper limit on efficiency",
+    "text": "Derive the maximum intrinsic efficiency for given symmetry and compare with reported values.",
+    "kind": "theory",
+    "builds_on": [
+     "ando2020",
+     "wu2026"
+    ]
+   },
+   {
+    "title": "Circuit test",
+    "text": "Build a small rectifier from zero-field diodes and measure loss at relevant frequency.",
+    "kind": "experiment",
+    "builds_on": [
+     "wu2022"
+    ]
+   }
+  ]
+ },
+ "light-induced-superconductivity": {
+  "summary": "Evidence has broadened from optics to magnetism and theory. Longer-lived states and independent groups are now needed.",
+  "directions": [
+   {
+    "title": "Transport in long-lived states",
+    "text": "Extend the driven state with longer pulses and measure resistance and magnetism on one sample.",
+    "kind": "experiment",
+    "builds_on": [
+     "mitrano2016"
+    ]
+   },
+   {
+    "title": "Predict where it fails",
+    "text": "Use the first-principles method to predict materials and pulse energies that should show no effect, then test them.",
+    "kind": "computation",
+    "builds_on": [
+     "simon2026"
+    ]
+   },
+   {
+    "title": "Alternative optical models",
+    "text": "Test which non-superconducting models fit the optical and magnetic data at the same time.",
+    "kind": "theory",
+    "builds_on": [
+     "fava2024",
+     "mitrano2016"
+    ]
+   }
+  ]
+ },
+ "higgs-amplitude-mode": {
+  "summary": "The mode is established in conventional films. The challenge is to use it reliably in unconventional ones.",
+  "directions": [
+   {
+    "title": "Separate mode and pair breaking",
+    "text": "Use polarization and multidimensional terahertz methods on films with controlled disorder.",
+    "kind": "experiment",
+    "builds_on": [
+     "matsunaga2013",
+     "shimano2020"
+    ]
+   },
+   {
+    "title": "Amplitude modes in \\(d\\)-wave systems",
+    "text": "Predict the symmetry-resolved response with realistic damping for cuprates.",
+    "kind": "theory",
+    "builds_on": [
+     "shimano2020"
+    ]
+   },
+   {
+    "title": "Nickelate films",
+    "text": "Apply nonlinear terahertz spectroscopy to strained nickelate films to learn about the gap.",
+    "kind": "experiment",
+    "builds_on": [
+     "shimano2020",
+     "zhou2026"
+    ]
+   }
+  ]
+ },
+ "ising-pairing": {
+  "summary": "The protection is understood. The open issue is the size and use of the triplet component.",
+  "directions": [
+   {
+    "title": "Detect the triplet part",
+    "text": "Use tunnelling into magnetic electrodes or spin-sensitive junctions on monolayers.",
+    "kind": "experiment",
+    "builds_on": [
+     "xi2016"
+    ]
+   },
+   {
+    "title": "Search for stronger locking",
+    "text": "Screen two-dimensional superconductors for spin-orbit splitting and predicted critical temperature together.",
+    "kind": "computation",
+    "builds_on": [
+     "xi2016",
+     "choudhary2022"
+    ]
+   },
+   {
+    "title": "Nodal topological state",
+    "text": "Apply high in-plane fields to monolayers and search for the predicted gap nodes.",
+    "kind": "experiment",
+    "builds_on": [
+     "xi2016"
+    ]
+   }
+  ]
+ },
+ "finite-momentum-pairing": {
+  "summary": "The concept is sound and evidence is indirect. Direct detection of the modulation is the key goal.",
+  "directions": [
+   {
+    "title": "Image the modulation in field",
+    "text": "Use scanning Josephson microscopy in high field on a clean layered superconductor.",
+    "kind": "experiment",
+    "builds_on": [
+     "fulde1964",
+     "hamidian2016"
+    ]
+   },
+   {
+    "title": "Diode effect as a test",
+    "text": "State when a diode effect proves finite momentum and when vortices suffice.",
+    "kind": "theory",
+    "builds_on": [
+     "wu2026",
+     "ando2020"
+    ]
+   },
+   {
+    "title": "Material conditions",
+    "text": "Compute, for candidate layered metals, the purity and anisotropy needed for the state to survive.",
+    "kind": "computation",
+    "builds_on": [
+     "fulde1964"
+    ]
+   }
+  ]
+ }
+}
