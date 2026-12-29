@@ -109,13 +109,24 @@ def status_pill(status):
     return f'<span class="st st-{status}">{mark(status)} {name}</span>'
 
 
+def href(p):
+    """Link of a source as seen from a node page; the project's own notes are stored relative to the root."""
+    return "../../" + p["url"] if p.get("own") else p["url"]
+
+
 def cite(p, link=True):
     title = f"<i>{esc(p['title'])}</i>"
     if link and p.get("url"):
-        title = f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{title}</a>'
+        title = f'<a href="{esc(href(p))}" target="_blank" rel="noopener">{title}</a>'
     venue = f" {esc(p['venue'])}" if p.get("venue") else ""
     return f"{esc(p['authors'])} ({esc(p['year'])}). {title}.{venue}"
 
+
+# The center's logo, a link to its home page; the first item in the navigation of every page.
+LOGO = ('<a class="site-logo" href="https://quantumresearch.center/">'
+        '<svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="10" y="41" width="2.4" height="18" rx="1.2" opacity=".35"/><rect x="19.5" y="35" width="4" height="30" rx="2" opacity=".6"/><rect x="31" y="28" width="6.5" height="44" rx="3.25"/>'
+        '<rect x="45" y="20" width="10" height="60" rx="5" class="logo-peak"/><rect x="62.5" y="28" width="6.5" height="44" rx="3.25"/><rect x="76.5" y="35" width="4" height="30" rx="2" opacity=".6"/><rect x="87.6" y="41" width="2.4" height="18" rx="1.2" opacity=".35"/></svg>'
+        '<span class="logo-word"><span class="logo-name">Quantum</span> <span class="logo-sub">Research Center</span></span></a>')
 
 MATHJAX = r"""<script>
 window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
@@ -132,6 +143,8 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{css}">
+<link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{root}assets/logo.css">
 {mathjax}</head>
 <body>
 """
@@ -142,8 +155,8 @@ def node_page(c, traj, dirs, papers, by_id):
     d = dirs.get(c["id"]) or {}
     folder = FOLDERS[c["category"]]
     cat = CATS.get(c["category"], c["category"])
-    out = [HEAD.format(title=esc(plain(c["label"])) + " · Superconductivity", css="../style.css", mathjax=MATHJAX)]
-    out.append('<nav class="crumbs wrap">'
+    out = [HEAD.format(title=esc(plain(c["label"])) + " · Superconductivity", css="../style.css", root="../../", mathjax=MATHJAX)]
+    out.append('<nav class="crumbs wrap">' + LOGO +
                f'<a href="../../index.html?node={esc(c["id"])}">← Show on the map</a>'
                '<a href="../index.html">All problems</a>'
                f'<a href="index.html">{esc(cat)}</a></nav>')
@@ -153,6 +166,9 @@ def node_page(c, traj, dirs, papers, by_id):
     out.append(f'<p class="claim">{esc(c["title"])}</p>')
     out.append(f'<div class="meta-row">{status_pill(c["status"])}'
                f'<span class="hint">{esc(STATUS[c["status"]][1])}</span></div>')
+    if c.get("notes"):
+        out.append(f'<p class="claim" style="margin-top:12px">In the project notes: '
+                   f'<a href="../../{esc(c["notes"])}">{esc(c["notes_title"])}</a></p>')
     toc = [("problem", "The problem"), ("known", "What is known"), ("open", "What is open"),
            ("directions", "Research directions")]
     anim = ANIM / f"{c['id']}.html"
@@ -276,7 +292,7 @@ def node_page(c, traj, dirs, papers, by_id):
             b = [papers[k] for k in x.get("builds_on", []) if k in papers]
             if b:
                 out.append('<div class="src">Start from: ' + "; ".join(
-                    f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p.get("short") or p["title"])}</a>'
+                    f'<a href="{esc(href(p))}" target="_blank" rel="noopener">{esc(p.get("short") or p["title"])}</a>'
                     f' ({esc(p["year"])})' for p in b) + '</div>')
             out.append('</li>')
         out.append('</ol>')
@@ -321,6 +337,7 @@ def redirect_page(c):
     url = esc(page_path(c))
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<title>{esc(plain(c["label"]))} · Superconductivity</title>'
+            f'<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">'
             f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">'
             f'<script>location.replace("{url}" + location.hash)</script></head>'
             f'<body><p>This page is at <a href="{url}">{url}</a>.</p></body></html>\n')
@@ -328,8 +345,8 @@ def redirect_page(c):
 
 def branch_page(cat, lst):
     name = CATS[cat]
-    out = [HEAD.format(title=f"{esc(name)} · Superconductivity", css="../style.css", mathjax=MATHJAX)]
-    out.append('<nav class="crumbs wrap"><a href="../../index.html">← Back to the map</a>'
+    out = [HEAD.format(title=f"{esc(name)} · Superconductivity", css="../style.css", root="../../", mathjax=MATHJAX)]
+    out.append('<nav class="crumbs wrap">' + LOGO + '<a href="../../index.html">← Back to the map</a>'
                '<a href="../index.html">All problems</a></nav>')
     out.append(f'<header class="mast wrap"><div class="eyebrow">Branch</div><h1>{esc(name)}</h1>'
                f'<div class="meta-row"><span class="hint">{len(lst)} problems</span></div></header>')
@@ -340,8 +357,8 @@ def branch_page(cat, lst):
 
 
 def index_page(claims):
-    out = [HEAD.format(title="Problems · Superconductivity", css="style.css", mathjax=MATHJAX)]
-    out.append('<nav class="crumbs wrap"><a href="../index.html">← Back to the map</a></nav>')
+    out = [HEAD.format(title="Problems · Superconductivity", css="style.css", root="../", mathjax=MATHJAX)]
+    out.append('<nav class="crumbs wrap">' + LOGO + '<a href="../index.html">← Back to the map</a></nav>')
     out.append('<header class="mast wrap"><div class="eyebrow">Frontier map · Superconductivity</div>'
                '<h1>Problems</h1><p class="claim">One page per node on the map: the problem, what is known, '
                'what is open, and research directions to take next.</p>'
