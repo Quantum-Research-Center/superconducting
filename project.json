@@ -1,0 +1,11 @@
+{
+  "title": "Superconductivity",
+  "objective": "To understand what makes a material superconduct and what limits its critical temperature, and from that understanding to guide the search for superconductors that work at ordinary temperature and pressure.",
+  "description": "A map of theories of superconductivity, the search for new materials and the limits on their performance.",
+  "places": [
+    "superconductivity",
+    "bcs-theory",
+    "josephson-effect",
+    "superconducting-qubits"
+  ]
+}
