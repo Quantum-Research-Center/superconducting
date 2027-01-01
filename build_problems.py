@@ -74,14 +74,32 @@ def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
+SIGNS = {"eta": "η", "pi": "π", "varepsilon": "ε", "psi": "ψ", "Psi": "Ψ", "phi": "φ", "Phi": "Φ", "rho": "ρ",
+         "sigma": "σ", "tau": "τ", "mu": "μ", "kappa": "κ", "alpha": "α", "beta": "β", "hbar": "ℏ", "ell": "ℓ",
+         "le": "≤", "ge": "≥", "ne": "≠", "approx": "≈", "sim": "~", "times": "×", "cdot": "·", "pm": "±",
+         "otimes": "⊗", "to": "→", "langle": "⟨", "rangle": "⟩", "dagger": "†", "infty": "∞", "lambda": "λ",
+         "gamma": "γ", "Gamma": "Γ", "delta": "δ", "Delta": "Δ", "epsilon": "ε", "theta": "θ", "Theta": "Θ",
+         "Lambda": "Λ", "nu": "ν", "xi": "ξ", "Sigma": "Σ", "chi": "χ", "omega": "ω", "Omega": "Ω", "Pi": "Π",
+         "varphi": "φ", "leq": "≤", "geq": "≥", "neq": "≠", "ll": "≪", "gg": "≫", "equiv": "≡", "cong": "≅",
+         "propto": "∝", "mapsto": "↦", "oplus": "⊕", "circ": "°", "partial": "∂", "nabla": "∇", "sum": "∑",
+         "prod": "∏", "int": "∫", "subset": "⊂", "subseteq": "⊆", "cap": "∩", "cup": "∪", "dots": "…", "ldots": "…",
+         "cdots": "…", "left": "", "right": "", "quad": " ", "displaystyle": "", "in": "∈", "notin": "∉",
+         "sqrt": "√", "vee": "∨", "wedge": "∧", "perp": "⊥", "bigoplus": "⊕", "bigotimes": "⊗", "ce": "", "vec": "", "hat": "",
+         "bar": "", "tilde": "", "big": "", "mathbf": "", "mathfrak": "", "mathcal": "", "mathbb": "", "mathrm": ""}
+
+
 def plain(s):
-    """Text form of a string with TeX in it: \\(\\ce{MgB2}\\) -> MgB₂."""
+    """Text form of a string with TeX in it, where HTML cannot go: \\(1/\\sqrt2\\) -> 1/√2. index.html has the same function."""
     def math(m):
-        t = m[1]
+        t = re.sub(r"(\\[A-Za-z]+)(?=\\)", r"\1 ", m[1])  # \in\mathcal H: a macro ends where the next begins
         if "\\ce" in t:
-            t = re.sub(r"(?<=[A-Za-z)\]])\d+", lambda d: d[0].translate(str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")), t)
-        t = re.sub(r"\\(?:ce|mathbb|mathbf|mathrm)\b", "", t).replace("\\delta", "δ").replace("\\pm", "±")
-        return re.sub(r"[\\{}$_^]", "", t)
+            t = re.sub(r"(?<=[A-Za-z)\]])\d+", lambda d: d[0].translate(str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")), t).replace("^", "")
+        t = re.sub(r"\\[td]?frac ?(\d)(\w)", r"\1/\2", t)
+        t = re.sub(r"\\[td]?frac ?\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t)
+        t = re.sub(r"\\sqrt ?\{?(\w+)\}?", r"√\1", t)
+        t = re.sub(r"\\(?:ce|text|mathrm|mathbb|mathbf|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?", r"\1", t)
+        t = re.sub(r"\\([A-Za-z]+) ?", lambda n: SIGNS.get(n[1], n[1]), t).replace("^*", "*")
+        return re.sub(r"[\\{}_$]", "", re.sub(r"\\[,;]", " ", t))
     return re.sub(r"\\\((.*?)\\\)", math, str(s))
 
 
