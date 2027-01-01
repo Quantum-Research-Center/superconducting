@@ -115,11 +115,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,su
 #smap .rel{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3;pointer-events:none}
 #smap text{font-family:var(--f-body);font-size:16.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
 #smap .hub text{font-family:var(--f-display);font-size:18px;font-weight:600}
-#smap .leaf.ours text{fill:var(--ours)}
+#smap .maths,#rmap .maths{fill:var(--ink)}
+#smap .leaf.ours :is(text,.maths){fill:var(--ours)}
 .ours-key{color:var(--ours)}
 #smap .leaf{cursor:pointer}
-#smap .leaf:hover text{fill:var(--accent)}
-#smap .leaf.sel text{fill:var(--picked)}
+#smap .leaf:hover :is(text,.maths){fill:var(--accent)}
+#smap .leaf.sel :is(text,.maths){fill:var(--picked)}
 #smap .leaf:focus{outline:none}
 #smap .leaf:focus-visible text{text-decoration:underline}
 #smap .leaf.frontier text,#smap .leaf.sel text{font-weight:600}
@@ -173,7 +174,7 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px;border-top:1px 
 <script>
 window.MathJax={loader:{load:["[tex]/mhchem"]},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]],packages:{"[+]":["mhchem"]}}};
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
 <header class="mast wrap">
@@ -309,6 +310,31 @@ const plain=(s,sub=true)=>String(s??"").replace(/\\\((.*?)\\\)/g,(_,t)=>{
 function tex(el){const M=window.MathJax; if(!M?.typesetPromise) return;
   M.startup.promise=M.startup.promise.then(()=>M.typesetPromise([el])).catch(e=>console.error(e))}
 
+// SVG text cannot hold MathJax's output. setLabel() writes the text form, and for a label with maths it then shows in its
+// place a group of the words as SVG text and the formulas as shapes.
+const loaded=new Promise(r=>document.readyState==="complete"?r():addEventListener("load",r,{once:true})), formulas={};
+async function setLabel(el,s){
+  const turn=el.turn=(el.turn||0)+1;
+  el.textContent=plain(s); el.style.visibility=""; el.group?.remove(); el.group=null;
+  if(!s.includes("\\(")) return;
+  await loaded; if(!window.MathJax?.tex2svgPromise) return;
+  await MathJax.startup.promise;
+  const parts=[];
+  for(const t of s.split(/(\\\(.*?\\\))/).filter(Boolean)) parts.push(t.startsWith("\\(")?(formulas[t]??=(await MathJax.tex2svgPromise(t.slice(2,-2),{display:false})).querySelector("svg")).cloneNode(true):t);
+  if(turn!==el.turn) return;
+  const look=getComputedStyle(el), px=parseFloat(look.fontSize), num=k=>+(el.getAttribute(k)||0), g=make("g",{},el.parentNode); let w=0;
+  for(const p of parts){
+    if(typeof p==="string"){const t=make("text",{x:w,y:0,"text-anchor":"start",class:el.getAttribute("class")||"",style:`white-space:pre;font-size:${px}px`},g); t.textContent=p; w+=t.getComputedTextLength(); continue}
+    const m=make("g",{class:"maths",transform:`translate(${w} 0) scale(${px/1000})`},g); m.append(...p.childNodes);
+    m.querySelectorAll('[fill="currentColor"]').forEach(x=>["fill","stroke","stroke-width"].forEach(k=>x.removeAttribute(k)));
+    if(look.stroke!=="none") m.style.cssText=`stroke:${look.stroke};stroke-width:${5000/px};paint-order:stroke;stroke-linejoin:round`;
+    w+=p.viewBox.baseVal.width*px/1000;
+  }
+  const back={middle:w/2,end:w}[el.getAttribute("text-anchor")]||0;
+  g.setAttribute("transform",`${el.getAttribute("transform")||""} translate(${num("x")-back} ${num("y")+(el.hasAttribute("dy")?.34*px:0)})`);
+  g.style.pointerEvents=look.pointerEvents; el.group=g; el.style.visibility="hidden";
+}
+
 const claims = DATA.claims, papers = DATA.papers;
 const byId = Object.fromEntries(claims.map(c=>[c.id,c]));
 const paperBy = Object.fromEntries(papers.map(p=>[p.key,p]));
@@ -417,11 +443,11 @@ for(const c of claims){
 }
 const halo=make("circle",{class:"halo",r:0},svg), nameTag=make("text",{class:"name"},svg);
 function showName(id){                                          // the short name of the dot under the pointer, or of the selected one
-  id=id||current; if(!id){nameTag.textContent="";return}
+  id=id||current; if(!id){setLabel(nameTag,"");return}
   const p=pos[id], left=p.x>view[0]+view[2]*.55, k=view[2]/FULL[2];
-  nameTag.textContent=plain(byId[id].label); nameTag.style.fontSize=`${16*small*k}px`;
+  nameTag.style.fontSize=`${16*small*k}px`;
   nameTag.setAttribute("text-anchor",left?"end":"start");
-  nameTag.setAttribute("x",p.x+(left?-1:1)*(size(byId[id])+8)); nameTag.setAttribute("y",p.y+5*k);
+  nameTag.setAttribute("x",p.x+(left?-1:1)*(size(byId[id])+8)); nameTag.setAttribute("y",p.y+5*k); setLabel(nameTag,byId[id].label);
 }
 
 let current=null, view=[...FULL];
@@ -507,7 +533,7 @@ const slinks={}, snodes={}, sang={};
     const a=sang[c.id], left=a>Math.PI, deg=a*180/Math.PI-90;
     const n=snodes[c.id]=make("g",{class:`leaf ${c.status} ${FRONTIER.has(c.status)?"frontier":""} ${branchOf(c)?"ours":""}`,transform:`translate(${xy(at(a,SR))})`,tabindex:0,role:"button","aria-label":`${plain(c.title)} (${STATUS[c.status].name})`},gn);
     n.innerHTML=mark(c.status,5.5);
-    make("text",{dy:".34em",x:left?-12:12,"text-anchor":left?"end":"start",transform:`rotate(${(left?deg+180:deg).toFixed(2)})`},n).textContent=plain(c.label);
+    setLabel(make("text",{dy:".34em",x:left?-12:12,"text-anchor":left?"end":"start",transform:`rotate(${(left?deg+180:deg).toFixed(2)})`},n),c.label);
     n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openStatus(c.id)}});
   }
   for(const [k,mid] of hubs){
